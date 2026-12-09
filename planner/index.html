@@ -181,7 +181,7 @@ tr.sel td{background:#f1f3f6}
   <label>추가지원금 <span class="note" id="supNote">(목표 마진을 넣으면 자동 · 아니면 직접 입력)</span></label><input type="number" step="1000" id="manual" placeholder="직접 입력">
   <div class="row2">
     <div><label>중고폰 반납 (원)</label><input type="number" step="1000" id="used" value="0"></div>
-    <div><label>선납금 (원)</label><input type="number" step="1000" id="pre" value="0"></div>
+    <div><label>선납금 (원)</label><input type="number" step="1000" id="pre" value="0"><div class="seg sm" id="preMode" style="margin-top:6px"></div></div>
   </div>
   <label>할부</label><div class="seg" id="term"></div>
   <div class="admin-only staff-hide row2">
@@ -391,7 +391,7 @@ function feeOf(car,name,m,plan){const k=car+'|'+name;
   for(const kk in DEF_FEES){if(kk.startsWith(car+'|')&&nz(kk.slice(car.length+1))===nz(name))return{f:DEF_FEES[kk][0],n:''}}}
  return null}
 
-const S={carrier:'SK',jtype:'기변',method:'공시',term:24,buga:true,dealer:null,mgOv:null};
+const S={carrier:'SK',jtype:'기변',method:'공시',term:24,buga:true,dealer:null,mgOv:null,preMode:'할인'};
 /* ★ 2026-11-09 대표 「오류가 없는 안전한 플래너가 최우선」 — 모르면 숫자를 안 보여주고, 기준을 늘 같이 보여준다 */
 const STALE_H=48;   // 공지 확정 후 48시간이 지나면 금액을 막는다 (일요일 건너뛰기 감안)
 function basisDate(){let m;
@@ -563,7 +563,7 @@ function compute(c){
   else if(!g&&!r.gsOk0)r.block.push(`공시지원금 0원 (${c.jtype} · ${p[4]}) — 공시표 원문 확인 필요`)}
  if(c.manual!==''&&c.manual!=null){r.sup=+c.manual;r.supSrc='직접 입력'}else if(c.supManual&&r.sel){r.sup=0;r.supSrc='직접 입력 전 — 목표 마진을 넣으면 자동'}else if(r.sel){r.sup=Math.max(0,Math.floor(r.sel.sup*10)*1000);r.supSrc=r.sel.dealer+' 기준 자동'}else{r.sup=0;r.supSrc='단가 없음'}
  r.raw=r.price-r.gs-r.sup-c.pre-c.used;r.P=Math.max(0,r.raw);
- r.realM=r.sel?(r.sel.R-r.sup/1e4)*0.85-CFG.fee-c.proxy/1e4:null;
+ r.realM=r.sel?(r.sel.R-r.sup/1e4)*0.85-CFG.fee-c.proxy/1e4+(c.preCash||0)/1e4:null;/* 12/10 대표: 선납금을 매장이 받으면(할부원금에 안 넣음) 고객 현금이라 부가세 없이 그대로 마진 */
  r.rate=c.term===24?CFG.r24:c.term===36?CFG.r36:(CFG.r48??CFG.r36);r.im=inst(r.P,c.term,r.rate);
  /* ★ 2026-12-07 대표 결정: 직접 입력이 마진 기준보다 많으면 경고만(막지 않음) · 추가지원금 같은 거래처는 둘 다 알리고 직원이 선택 */
  r.warn=[];{const auto=r.sel?Math.max(0,Math.floor(r.sel.sup*10)*1000):0;
@@ -610,9 +610,9 @@ function compute(c){
  r.bg.forEach(b=>{const d=keepDate(open,b.cond);if(d){r.events.push({d,kind:'부가',text:`부가 「${b.name}」 유지 끝 (${b.cond})`,src:'',info:true});r.events.push({d:next(d),kind:'부가해지',text:`부가 「${b.name}」 해지 안내`,src:'',info:false})}});
  r.events.sort((a,b)=>a.d-b.d);
  const keepM=Math.max(0,Math.min(c.term,Math.round((r.fin-new Date(open))/864e5/30.44)));
- r.keepM=keepM;r.total=r.m1*keepM+r.m2*(c.term-keepM)+c.pre;
+ r.keepM=keepM;r.total=r.m1*keepM+r.m2*(c.term-keepM)+c.pre+(c.preCash||0);
  return r}
-function ctxFromUI(over){const car=S.carrier;const c={car,jtype:S.jtype,method:S.method,term:S.term,buga:S.buga,model:$('model').value,stor:storOf(car,$('model').value)?$('stor').value:undefined,plan:planById(car,$('plan').value),plan2:planById(car,$('plan2').value),dealer:S.dealer,picked:!!S.picked,manual:$('manual').value,pre:+$('pre').value||0,used:+$('used').value||0,proxy:+$('proxy').value||0,disc:+$('disc').value||0,wf:$('wfOn').value,lgFam:$('lgFam').value==='1',lgPrem:$('lgPrem').value==='1',dual:$('dualOn').checked,mil:$('milOn').value==='1',insFee:+$('insFee').value||0,insName:$('insName').value.trim().slice(0,40),usim:$('usim').value,open:$('open').value||today(),
+function ctxFromUI(over){const car=S.carrier;const c={car,jtype:S.jtype,method:S.method,term:S.term,buga:S.buga,model:$('model').value,stor:storOf(car,$('model').value)?$('stor').value:undefined,plan:planById(car,$('plan').value),plan2:planById(car,$('plan2').value),dealer:S.dealer,picked:!!S.picked,manual:$('manual').value,pre:S.preMode==='마진'?0:(+$('pre').value||0),preCash:S.preMode==='마진'?(+$('pre').value||0):0,used:+$('used').value||0,proxy:+$('proxy').value||0,disc:+$('disc').value||0,wf:$('wfOn').value,lgFam:$('lgFam').value==='1',lgPrem:$('lgPrem').value==='1',dual:$('dualOn').checked,mil:$('milOn').value==='1',insFee:+$('insFee').value||0,insName:$('insName').value.trim().slice(0,40),usim:$('usim').value,open:$('open').value||today(),
  mgOv:S.mgOv,combo:$('cbOn').value?{car,k:$('cbOn').value,n:+$('cbN').value||1,net:$('cbNet').value,dist:$('cbDist').value,other:+$('cbOther').value||0,years:+$('cbYears').value||0}:null,
  card:$('cdCard').value?{car,name:$('cdCard').value,opt:$('cdOpt').value,spend:+$('cdTier').value||0,man:+$('cdMan').value||0,promo:$('cdPromo').checked}:null};return Object.assign(c,over||{})}
 
@@ -661,7 +661,7 @@ function fillCard(keep){const car=S.carrier;const L=(DISC&&DISC.cards&&DISC.card
 const MILN={SK:'군인 할인제도',KT:'Y군인 요금할인',LG:'현역병사 요금할인'};
 const DUALN={SK:'마이투넘버',KT:'듀얼번호',LG:'듀얼넘버 플러스'};
 function onCarrier(){$('milL').textContent=MILN[S.carrier]+' (의무복무 현역)';$('dualL').textContent=DUALN[S.carrier];$('lgExW').classList.toggle('hide',S.carrier!=='LG');if(S.carrier!=='LG'){$('lgFam').value='';$('lgPrem').value=''}S.dealer=null;S.picked=false;fillModels();fillStor();$('planQ').value='';$('plan').value='';$('plan2').value='';fillPlans();fillCombo(false);fillCard(false)}
-const SEGS=()=>{seg('carrier',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier',onCarrier);seg('jtype',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');seg('method',[['공시','이통사지원 (공시)'],['선약','선택약정 25%']],'method');seg('term',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');seg('buga',[[true,'유치'],[false,'미유치']],'buga')};
+const SEGS=()=>{seg('carrier',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier',onCarrier);seg('jtype',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');seg('method',[['공시','이통사지원 (공시)'],['선약','선택약정 25%']],'method');seg('term',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');seg('buga',[[true,'유치'],[false,'미유치']],'buga');seg('preMode',[['할인','할인으로 (할부원금↓)'],['마진','마진으로']],'preMode')};
 SEGS();
 ['cbOn','cbN','cbNet','cbDist'].forEach(i=>$(i).addEventListener('change',()=>{fillCombo(true);run()}));
 ['cdCard','cdOpt'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='cdCard')$('cdPromo').checked=false;fillCard(true);run()}));
@@ -686,7 +686,7 @@ function run(){
  $('dev').innerHTML=`<tr><td>출고가</td><td>${won(r.price)}</td></tr>`+
   (c.method==='공시'?`<tr><td>공시지원금 <span class="note">${esc(r.gsNote)}</span></td><td class="minus">${won(-r.gs)}</td></tr>`:'')+
   `<tr><td>추가지원금 <span class="note">${esc(r.supSrc)}</span></td><td class="minus">${won(-r.sup)}</td></tr>`+
-  (c.pre?`<tr><td>선납금</td><td class="minus">${won(-c.pre)}</td></tr>`:'')+(c.used?`<tr><td>중고폰 반납</td><td class="minus">${won(-c.used)}</td></tr>`:'')+
+  (c.pre?`<tr><td>선납금</td><td class="minus">${won(-c.pre)}</td></tr>`:'')+(c.preCash?`<tr><td>선납금 <span class="note">매장이 받음 · 할부원금과 별도</span></td><td>${won(c.preCash)}</td></tr>`:'')+(c.used?`<tr><td>중고폰 반납</td><td class="minus">${won(-c.used)}</td></tr>`:'')+
   `<tr class="tot"><td>할부원금</td><td>${won(r.P)}</td></tr>`+
   `<tr class="admin-only staff-hide"><td>이 조건일 때 현장 마진</td><td class="${r.realM!=null&&r.realM<r.mg.v-0.05?'minus':''}">${r.realM==null?'—':man(r.realM)}</td></tr>`+
   (r.raw<0?`<tr><td colspan=2 class="warn">지원이 기기값보다 ${won(-r.raw)} 큽니다 — 할부원금 0원으로 처리했습니다</td></tr>`:'');
@@ -714,7 +714,7 @@ function run(){
  $('kP').textContent=won(r.P);$('kPs').textContent=`출고가 ${won(r.price)}`;
  $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';
  $('kM2').textContent=won(r.m2);$('kM2s').textContent=c.plan2?c.plan2[1]:'';
- $('kTot').textContent=`${c.term}개월 총 납부 예상 ${won(r.total)} (유지 약 ${r.keepM}개월 + 변경 후 ${c.term-r.keepM}개월${c.pre?' + 선납':''})`+(r.usimFee?` · 첫 달 별도 청구: 유심 ${won(r.usimFee)} (1회)`:'')+(r.ins&&c.insName?` · 보험 ${c.insName}`:'');
+ $('kTot').textContent=`${c.term}개월 총 납부 예상 ${won(r.total)} (유지 약 ${r.keepM}개월 + 변경 후 ${c.term-r.keepM}개월${c.pre||c.preCash?' + 선납':''})`+(r.usimFee?` · 첫 달 별도 청구: 유심 ${won(r.usimFee)} (1회)`:'')+(r.ins&&c.insName?` · 보험 ${c.insName}`:'');
  if(B){['kP','kM1','kM2'].forEach(id=>$(id).textContent='확인 필요');['kPs','kM1s','kM2s'].forEach(id=>$(id).textContent='');$('kTot').textContent='';}
  $('tl').innerHTML=`<div><b>${fmt(new Date(c.open))}</b><span>개통 · ${CNAME[c.car]} ${c.jtype} ${c.method} · ${esc(r.mo?r.mo.pet:'')}</span></div>`+
   r.events.map(e=>`<div><b>${fmt(e.d)}</b><span>${e.info?'':'→ '}${esc(e.text)} ${e.src?`<span class="note">${esc(e.src)}</span>`:''}${!e.info&&e.kind==='요금제변경'&&r.floorWarn?` <span class="warn">${KEEP.carrier[c.car].floor.toLocaleString()}원 미만 요금제라 차액정산 위약금 대상 — 더 높은 요금제를 고르세요</span>`:''}</span></div>`).join('')+
@@ -737,7 +737,7 @@ function nowTx(){const d=new Date();return fmt(d)+' '+String(d.getHours()).padSt
 /* 안내 기록(안전장치 4) — 누가·언제·어떤 기준(차수)·얼마를 안내했는지 */
 function guideRec(kind){const r=LAST,c=r.c,i=info();
  return {at:new Date().toISOString(),kind,store:i.store,who:i.who,cust:i.cust,color:i.color,promise:i.prom,car:c.car,jtype:c.jtype,method:c.method,term:c.term,open:c.open,
-  model:r.mo?r.mo.pet:'',plan:c.plan?c.plan[1]:'',plan2:c.plan2?c.plan2[1]:'',price:Math.round(r.price),gs:Math.round(r.gs||0),sup:Math.round(r.sup||0),pre:c.pre||0,used:c.used||0,
+  model:r.mo?r.mo.pet:'',plan:c.plan?c.plan[1]:'',plan2:c.plan2?c.plan2[1]:'',price:Math.round(r.price),gs:Math.round(r.gs||0),sup:Math.round(r.sup||0),pre:c.pre||0,preCash:c.preCash||0,used:c.used||0,
   P:Math.round(r.P),m1:Math.round(r.m1),m2:Math.round(r.m2),cb:r.cb1?`${r.cbName} ${Math.round(r.cb1)}`:'',cd:r.cd1?`${r.cdName} ${Math.round(r.cd1)}${c.card&&c.card.promo?' 신규발급 프로모션':''}`:'',
   wf:Math.round(r.wf1||0),fam:r.fam1||0,prem:r.prem1||0,dual:r.dual||0,mil:Math.round(r.mil1||0),ins:r.ins?`${c.insName} ${r.ins}`:'',usim:c.usim||'',
   dealer:r.sel?r.sel.dealer:'',basis:r.basis}}
@@ -764,7 +764,7 @@ function custText(r){const c=r.c;const L=[];
  const I=info();L.push(`[청춘대길 ${I.store} 상담 안내] ${nowTx()} · 상담자 ${I.who}`);
  L.push(`고객 ${I.cust} · 개통 예정일 ${fmt(new Date(c.open))}`);
  L.push(`${CNAME[c.car]} ${JT(c)} · ${r.mo?r.mo.pet:''} ${I.color} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · ${c.term}개월`);
- L.push(`출고가 ${won(r.price)}`+(r.gs?` / 공시지원금 ${won(r.gs)}`:'')+(r.sup?` / 추가지원 ${won(r.sup)}`:'')+(c.pre?` / 선납 ${won(c.pre)}`:'')+(c.used?` / 중고반납 ${won(c.used)}`:''));
+ L.push(`출고가 ${won(r.price)}`+(r.gs?` / 공시지원금 ${won(r.gs)}`:'')+(r.sup?` / 추가지원 ${won(r.sup)}`:'')+(c.pre?` / 선납 ${won(c.pre)}`:'')+(c.preCash?` / 매장 현금 결제 ${won(c.preCash)} (할부원금과 별도)`:'')+(c.used?` / 중고반납 ${won(c.used)}`:''));
  L.push(`할부원금 ${won(r.P)} · ${c.term}개월 (월 할부금 ${won(r.im)}, 할부수수료 연 ${r.rate}% 포함)`);
  L.push(`■ 유지기간 월 납부 ${won(r.m1)}${r.bunk.length?' + 부가':''}`);
  L.push(`  요금제 ${c.plan?c.plan[1]:''}`+(r.bg.length?` / 부가 ${r.bg.map(b=>b.name).join(', ')}`:''));
@@ -780,7 +780,7 @@ function custSheet(r){const c=r.c;const I=info();
  return `<h3>${esc(r.mo?r.mo.pet:'')} ${esc(I.color)} 상담서</h3><div style="color:#6b6a66">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div>
  <div style="color:#6b6a66;font-size:13px">상담 ${esc(nowTx())} · 청춘대길 ${esc(I.store)} · 상담자 ${esc(I.who)} · 고객 ${esc(I.cust)}</div>
  <div class="bx"><div>할부원금<b>${won(r.P)}</b></div><div>유지기간 월 납부<b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div>변경 후 월 납부<b>${won(r.m2)}</b></div></div>
- <table style="width:100%;border-collapse:collapse"><tr><td>출고가</td><td style="text-align:right">${won(r.price)}</td></tr>${r.gs?`<tr><td>공시지원금</td><td style="text-align:right">−${won(r.gs)}</td></tr>`:''}${r.sup?`<tr><td>추가지원금</td><td style="text-align:right">−${won(r.sup)}</td></tr>`:''}${c.pre?`<tr><td>선납금</td><td style="text-align:right">−${won(c.pre)}</td></tr>`:''}${c.used?`<tr><td>중고폰 반납</td><td style="text-align:right">−${won(c.used)}</td></tr>`:''}
+ <table style="width:100%;border-collapse:collapse"><tr><td>출고가</td><td style="text-align:right">${won(r.price)}</td></tr>${r.gs?`<tr><td>공시지원금</td><td style="text-align:right">−${won(r.gs)}</td></tr>`:''}${r.sup?`<tr><td>추가지원금</td><td style="text-align:right">−${won(r.sup)}</td></tr>`:''}${c.pre?`<tr><td>선납금</td><td style="text-align:right">−${won(c.pre)}</td></tr>`:''}${c.preCash?`<tr><td>매장 현금 결제 (할부원금과 별도)</td><td style="text-align:right">${won(c.preCash)}</td></tr>`:''}${c.used?`<tr><td>중고폰 반납</td><td style="text-align:right">−${won(c.used)}</td></tr>`:''}
  <tr><td><b>할부원금</b></td><td style="text-align:right"><b>${won(r.P)}</b></td></tr>
  <tr><td>월 할부금 (${c.term}개월, 할부수수료 연 ${r.rate}% 포함)</td><td style="text-align:right">${won(r.im)}</td></tr>
  <tr><td>유지 요금제</td><td style="text-align:right">${esc(c.plan?c.plan[1]:'')} ${won(r.fee1*(1-r.dc))}</td></tr>
