@@ -178,14 +178,14 @@ tr.sel td{background:#f1f3f6}
   <div class="seg" id="jtype"></div>
   <div class="seg" id="method" style="margin-top:6px"></div>
   <table id="dev" class="cust-hide" style="margin-top:8px"></table>
-  <label>추가지원금 <span class="note">(비우면 마진 기준 자동)</span></label><input type="number" step="1000" id="manual" placeholder="자동">
+  <label>추가지원금 <span class="note" id="supNote">(목표 마진을 넣으면 자동 · 아니면 직접 입력)</span></label><input type="number" step="1000" id="manual" placeholder="직접 입력">
   <div class="row2">
     <div><label>중고폰 반납 (원)</label><input type="number" step="1000" id="used" value="0"></div>
     <div><label>선납금 (원)</label><input type="number" step="1000" id="pre" value="0"></div>
   </div>
   <label>할부</label><div class="seg" id="term"></div>
   <div class="admin-only staff-hide row2">
-    <div><label>목표 마진 (만원) <span class="note" id="mSrc"></span></label><input type="number" step="0.5" id="margin"><div id="mgBtns" class="hide" style="margin-top:4px"><button class="btn sm" id="mgReset">기준값으로</button> <button class="btn sm" id="mgSave">이 모델 기본값으로</button></div></div>
+    <div><label>목표 마진 (만원) <span class="note" id="mSrc"></span></label><input type="number" step="0.5" id="margin"><div id="mgBtns" class="hide" style="margin-top:4px"><button class="btn sm" id="mgBase">기준 마진 넣기</button> <button class="btn sm" id="mgReset">지우기 (직접 입력)</button> <button class="btn sm" id="mgSave">이 모델 기본값으로</button></div></div>
     <div><label>요금·부가 대납 (원)</label><input type="number" step="1000" id="proxy" value="0"></div>
   </div>
 </section>
@@ -561,7 +561,7 @@ function compute(c){
   r.gs=g||0;r.gsNote=p[4]+(r.newKey?(r.newKey==='MOM'?' · 몽키 공시':' · 인상 출고가 공시'):'');
   if(g==null)r.block.push(`공시지원금 정보 없음 (${c.jtype} · ${p[4]}) — 공시표 확인 전에는 안내하지 마세요`);
   else if(!g&&!r.gsOk0)r.block.push(`공시지원금 0원 (${c.jtype} · ${p[4]}) — 공시표 원문 확인 필요`)}
- if(c.manual!==''&&c.manual!=null){r.sup=+c.manual;r.supSrc='직접 입력'}else if(r.sel){r.sup=Math.max(0,Math.floor(r.sel.sup*10)*1000);r.supSrc=r.sel.dealer+' 기준 자동'}else{r.sup=0;r.supSrc='단가 없음'}
+ if(c.manual!==''&&c.manual!=null){r.sup=+c.manual;r.supSrc='직접 입력'}else if(c.supManual&&r.sel){r.sup=0;r.supSrc='직접 입력 전 — 목표 마진을 넣으면 자동'}else if(r.sel){r.sup=Math.max(0,Math.floor(r.sel.sup*10)*1000);r.supSrc=r.sel.dealer+' 기준 자동'}else{r.sup=0;r.supSrc='단가 없음'}
  r.raw=r.price-r.gs-r.sup-c.pre-c.used;r.P=Math.max(0,r.raw);
  r.realM=r.sel?(r.sel.R-r.sup/1e4)*0.85-CFG.fee-c.proxy/1e4:null;
  r.rate=c.term===24?CFG.r24:c.term===36?CFG.r36:(CFG.r48??CFG.r36);r.im=inst(r.P,c.term,r.rate);
@@ -671,13 +671,13 @@ $('cdPromo').addEventListener('change',()=>{fillCard(true);run()});
 $('planQ').addEventListener('input',()=>{fillPlans();run()});
 /* 12/10 대표 「마진 칸을 고쳐도 안 바뀐다」 — 칸을 벗어나야만 반영되고, 바꾸면 그 모델 설정이 모두에게 저장되던 것을 고침: 치는 즉시 이번 상담에만 적용, 저장은 버튼으로 */
 $('margin').addEventListener('input',()=>{const v=$('margin').value;S.mgOv=(v===''||isNaN(+v))?null:+v;run()});
-$('mgReset').onclick=()=>{S.mgOv=null;run()};
+$('mgReset').onclick=()=>{S.mgOv=null;run()};$('mgBase').onclick=()=>{S.mgOv=marginFor(S.carrier,$('model').value).v;run()};
 $('mgSave').onclick=()=>{if(S.mgOv==null)return;const k=S.carrier+'|'+$('model').value;if(S.mgOv===CFG.margin)delete CFG.ex[k];else CFG.ex[k]=S.mgOv;S.mgOv=null;save();run()};
 
 let LAST=null;
 function run(){
- const c=ctxFromUI();const r=compute(c);LAST=r;if(r.sel)S.dealer=r.sel.dealer;
- if(document.activeElement!==$('margin'))$('margin').value=r.mg.v;$('mSrc').textContent='('+r.mg.src+')';$('mgBtns').classList.toggle('hide',S.mgOv==null);$('mgSave').classList.toggle('hide',!CAN_SET);
+ const c=ctxFromUI();/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=!document.body.classList.contains('staff')&&S.mgOv==null;const r=compute(c);LAST=r;if(r.sel)S.dealer=r.sel.dealer;
+ const bm=marginFor(c.car,c.model);if(document.activeElement!==$('margin'))$('margin').value=S.mgOv==null?'':S.mgOv;$('margin').placeholder=`비움 · 기준 ${bm.v}만`;$('mSrc').textContent=S.mgOv==null?'(넣으면 추가지원금 자동)':'(이번 상담 · 추가지원금 자동)';$('manual').placeholder=c.supManual?'직접 입력':'자동';$('mgBtns').classList.remove('hide');$('mgBase').classList.toggle('hide',S.mgOv!=null);$('mgReset').classList.toggle('hide',S.mgOv==null);$('mgSave').classList.toggle('hide',!CAN_SET||S.mgOv==null);
  if(!r.list.length)$('rank').innerHTML='<tr><td>이 조건에 단가가 있는 거래처가 없습니다</td></tr>';
  else{$('rank').innerHTML='<tr><th>거래처</th><th>구간</th><th>액면</th><th>히든</th><th>부가</th><th>리베이트</th><th>지원 가능액</th><th class="l">부가 조건</th></tr>'+
   r.list.map(x=>`<tr class="click ${x.dealer===S.dealer?'sel':''}" data-d="${esc(x.dealer)}"><td>${esc(x.dealer)}</td><td>${esc(x.band)}</td><td>${x.face}</td><td>${x.hid}</td><td>${c.buga?x.add:(x.ded||0)}</td><td>${man(x.R)}</td><td class="${x.sup<0?'minus':'plus'}"><b>${man(x.sup)}</b></td><td class="l">${bugaRows(c.car,c.method,x.dealer).filter(b=>b[1]==='추가').map(b=>`<span class="chip">${esc(b[0])} ${esc(b[3])}</span>`).join('')||'—'}</td></tr>`).join('');
@@ -924,7 +924,7 @@ if(window.__PAGES_PL){$('upd').textContent=`· 최신 단가 ${window.__PAGES_PL
 /* ---------- 업무포털 모드 (12/9 서비스화) — 포털(portal.ccdgphone.com)에서 열면 로그인 사용자·단가·기록을 포털 API로 ---------- */
 const PORTAL=(()=>{try{return window.PLANNER_PORTAL===true||new URLSearchParams(location.search).get('portal')==='1'||/(^|\.)ccdgphone\.com$/.test(location.hostname)}catch(e){return false}})();
 const PAPI=window.PLANNER_API||'/api/planner';let ME=null,ROLE='admin';
-function setRole(r){if(window.__forceStaff)r='staff';ROLE=r;document.body.classList.toggle('staff',r==='staff')}
+function setRole(r){if(window.__forceStaff)r='staff';const ch=ROLE!==r;ROLE=r;document.body.classList.toggle('staff',r==='staff');if(ch)try{run()}catch(e){}}
 async function pj(path,opt){const res=await fetch(path,Object.assign({credentials:'include',headers:{'Content-Type':'application/json'}},opt||{}));
  if(res.status===401)throw Object.assign(new Error('업무포털 로그인이 필요합니다'),{code:401});if(!res.ok)throw Object.assign(new Error('포털 오류 '+res.status),{code:res.status});return res.status===204?null:res.json()}
 function portalDB(){const snap=l=>({docs:(l||[]).map(o=>({id:o.id,data:()=>o}))});
