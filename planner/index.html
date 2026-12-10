@@ -290,7 +290,28 @@ tr.sel td{background:#f1f3f6}
  .mk3>.mkFin>.big,.mk3>.mkFin>#kCur,.mk3>.mkFin>.finMon{width:100%;align-self:stretch}.mk3>.mkFin .kpi{width:auto}
  .mk3>.mkCol{display:flex;flex-direction:column}.mk3>.mkCol>.mkFoot{margin-top:auto}}
 @media(max-width:1199px){.mkTabs{grid-template-columns:1fr}.mkTabs #method{grid-column:auto}.mkTabC{display:none}.mkSepG{grid-template-columns:1fr}}
-</style><style>.plInfo{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#444;margin:4px 0}.plInfo b{flex-basis:100%;color:#1c7ed6;font-weight:600}.plInfo.fin{border:1px dashed var(--line);border-radius:6px;padding:6px 8px}.plInfo .plT{flex-basis:100%;font-weight:700;color:#e64980}.plInfo:empty{display:none}</style></head>
+</style><style>.plInfo{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#444;margin:4px 0}.plInfo b{flex-basis:100%;color:#1c7ed6;font-weight:600}.plInfo.fin{border:1px dashed var(--line);border-radius:6px;padding:6px 8px}.plInfo .plT{flex-basis:100%;font-weight:700;color:#e64980}.plInfo:empty{display:none}</style><style id="onePage">
+.svDet.off{display:none!important}
+.opOv{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.opOv.hide{display:none}
+.opBox{background:#fff;border-radius:10px;max-width:1100px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.opHd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.opHd b{font-size:15px}.opBd{padding:4px 14px 14px}.opBd>section{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+.opBtn.need{border-color:var(--warn,#e8590c)!important;color:var(--warn,#e8590c)!important;font-weight:700}
+.mkInA{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.mkInA .row2{grid-template-columns:1fr 1fr!important}
+.mkInB{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.mkInB h3{font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.mkInB .mkSepG{grid-template-columns:1fr!important;gap:6px!important}
+.mkInB .mkSepG>div{display:block}.mkInB .mkSepG label{margin-top:2px}.mkInB .fr{display:block}
+#plInfoF{display:none!important}
+.finFold.off{display:none!important}.finTg{font-size:11px;color:#888;background:none;border:0;padding:2px 0;cursor:pointer;text-align:left}
+@media(min-width:1200px){
+ .mk3>.mkCol label{margin-top:6px}
+ .mk3>.mkCol #dev td{padding-top:3px!important;padding-bottom:3px!important}
+ .mk3>.mkFin .note{line-height:1.35}
+}
+</style></head>
 <body>
 <header>
   <h1>판매 플래너</h1>
@@ -343,7 +364,7 @@ tr.sel td{background:#f1f3f6}
     <div><label>선납금 (원)</label><input type="number" step="1000" id="pre" value="0"><div class="seg sm" id="preMode" style="margin-top:6px"></div></div>
   </div>
   <label>세이브 <span class="note">카드사 선할인 · 할부원금에서 차감</span></label><select id="svOn"><option value="">안 함</option><option value="1">세이브 사용</option></select>
-  <div id="svBox" class="hide sub"><div class="row2">
+  <div id="svBox" class="hide sub"><label class="svChk"><input type="checkbox" id="svShow"> 카드 이자·상환액도 표시 <span class="note">(기본은 숨김)</span></label><div class="row2">
     <div><label>카드 이름</label><input id="svName" maxlength="30" placeholder="예: OO카드 세이브"></div>
     <div><label>세이브 금액 (원)</label><input type="number" step="10000" id="svAmt" placeholder="예: 300000"></div>
     <div><label>상환 개월</label><select id="svTerm"><option>24</option><option selected>36</option><option>12</option></select></div>
@@ -667,7 +688,7 @@ function keepDate(open,cond){const d=new Date(open);if(!cond)return null;let m;
 const fmt=d=>d?`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`:'—';
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 /* 유지 조건을 말로: M+3 → 「M+3 · 개통월부터 3개월째 말일」, D+123 → 「D+123 · 개통일부터 123일」 */
-const svTx=sv=>!sv?'':(sv.pm==null?`세이브 ${won(sv.amt)} — 카드사 이자율 확인 필요`:`세이브 상환 (카드 청구 · 통신 요금과 별도) 월 ${won(sv.pm)} × ${sv.term}개월 · 이자 연 ${sv.rate}% · 총 이자 ${won(sv.it)}`+(sv.pt?` · 포인트 ${won(sv.pt)} 상쇄 시 월 ${won(sv.net)}`:''));
+const svTx=sv=>!sv?'':!window.svShow?`세이브 ${won(sv.amt)} — 할부원금에서 차감`:(sv.pm==null?`세이브 ${won(sv.amt)} — 카드사 이자율 확인 필요`:`세이브 상환 (카드 청구 · 통신 요금과 별도) 월 ${won(sv.pm)} × ${sv.term}개월 · 이자 연 ${sv.rate}% · 총 이자 ${won(sv.it)}`+(sv.pt?` · 포인트 ${won(sv.pt)} 상쇄 시 월 ${won(sv.net)}`:''));
 const keepTxt=k=>{let m;if(!k)return'';if(m=String(k).match(/^M\+(\d+)/))return `M+${m[1]} · 개통월부터 ${m[1]}개월째 말일`;if(m=String(k).match(/^D\+(\d+)/))return `D+${m[1]} · 개통일부터 ${m[1]}일`;return k};
 const next=d=>{const x=new Date(d);x.setDate(x.getDate()+1);return x};
 function bugaRows(car,method,dealer){const seen=new Set();return (D.buga[dealer]||[]).filter(r=>{const k=r[0]+r[1];if(seen.has(k))return false;seen.add(k);
@@ -849,7 +870,7 @@ function compute(c){
    if(p2&&!(p2[2]>0))r.block.push(`변경 후 요금제 「${p2[1]}」 월정액 정보가 없습니다`);
    if(!r.sel&&(c.manual===''||c.manual==null))r.block.push('이 조건(모델·유형·구간)에 거래처 단가가 비어 있습니다 — 추가지원금을 계산할 수 없습니다');
    if(c.term===48&&!(CFG.ok48||{})[c.car])r.block.push(`${CNAME[c.car]} 48개월 할부 가능 여부·이율이 확인되지 않았습니다 — 설정에서 확인 후 체크`);
-   if(r.sv&&r.sv.rate==null)r.warn.push('세이브 이자율(연 %)을 넣어야 월 상환액·이자가 나옵니다 — 카드사 안내값');
+   if(r.sv&&r.sv.rate==null&&window.svShow)r.warn.push('세이브 이자율(연 %)을 넣어야 월 상환액·이자가 나옵니다 — 카드사 안내값');
    if(r.bunk.length)r.block.push(`부가 월 요금 미확인: ${r.bunk.join(', ')} — 설정에서 입력해야 월 납부액이 맞습니다`);
    r.basis=basisText(); }
  // 유지 일정
@@ -1558,7 +1579,43 @@ try{if(window.__FIELD){window.__forceStaff=true;setRole('staff');$('bRep').textC
  window.plInfoTxt=n=>{try{return txt(find(S.carrier,n)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}catch(e){return ''}};
  ['plan','plan2','planQ'].forEach(id=>{const e=document.getElementById(id);if(e){e.addEventListener('change',()=>setTimeout(show,0));e.addEventListener('input',()=>setTimeout(show,0))}});
  const mo=new MutationObserver(()=>show());const k=document.getElementById('kM1');if(k)mo.observe(k,{childList:true,subtree:true,characterData:true});show()})();</script>
-<script>
+<script>/* 한 화면 배치 (12/10 현장 의견) */
+(function(){const $=id=>document.getElementById(id);
+try{
+ /* 세이브 카드 이자·상환 표시 토글 */
+ window.svShow=false;const svDet=['svTerm','svRate','svPt'].map(i=>$(i)&&$(i).parentElement).filter(Boolean);
+ const svN=$('svNote');function svApply(){svDet.forEach(d=>{d.classList.add('svDet');d.classList.toggle('off',!window.svShow)});if(svN)svN.classList.toggle('svDet',true),svN.classList.toggle('off',!window.svShow);
+   const a=$('svAmt');if(a){a.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('change',{bubbles:true}))}}
+ if($('svShow')){$('svShow').addEventListener('change',e=>{window.svShow=e.target.checked;svApply()});svApply()}
+ const bot=document.querySelector('section.mkBottom');const colA=$('mkFootA')&&$('mkFootA').closest('section');const colB=$('mkFootB')&&$('mkFootB').closest('section');
+ /* 목표 마진·대납 → A칸 아래 */
+ const mg=bot&&bot.querySelector('.mgRow');if(mg&&colA){mg.classList.add('mkInA');colA.insertBefore(mg,$('mkFootA'))}
+ /* 별도청구금액 C(유심·보험·부가) → B칸 아래 */
+ const sep=$('mkSep');if(sep&&colB){const w=document.createElement('div');w.className='mkInB';w.id='mkInB';const h=sep.querySelector('h2');const h3=document.createElement('h3');h3.innerHTML=h?h.innerHTML:'별도청구금액 C';w.appendChild(h3);[...sep.children].forEach(ch=>{if(ch!==h)w.appendChild(ch)});colB.insertBefore(w,$('mkFootB'));sep.classList.add('hide');sep.style.display='none'}
+ /* 최종 칸: 긴 설명은 접기 */
+ const fin=document.querySelector('.mkFin');if(fin){const fold=[...fin.querySelectorAll('.finMon .note'),$('kKeep')].filter(Boolean);fold.forEach(e=>e.classList.add('finFold','off'));
+  const tg=document.createElement('button');tg.type='button';tg.className='finTg';tg.textContent='ⓘ 계산 기준·유지 조건 보기';const kt=$('kTot');(kt||fin).insertAdjacentElement(kt?'beforebegin':'beforeend',tg);
+  tg.addEventListener('click',()=>{const on=fold[0]&&fold[0].classList.contains('off');fold.forEach(e=>e.classList.toggle('off',!on));tg.textContent=on?'ⓘ 계산 기준·유지 조건 접기':'ⓘ 계산 기준·유지 조건 보기'})}
+ /* 창(모달) */
+ function modal(id,title){const ov=document.createElement('div');ov.className='opOv hide';ov.id=id;ov.innerHTML=`<div class="opBox"><div class="opHd"><b>${title}</b><button type="button" class="btn sm opX">닫기 ✕</button></div><div class="opBd"></div></div>`;document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('opX'))ov.classList.add('hide')});return ov}
+ const tool=document.querySelector('.mkToolA');
+ function btn(txt,ov,cls){const b=document.createElement('button');b.type='button';b.className='btn opBtn '+(cls||'');b.textContent=txt;b.addEventListener('click',()=>ov.classList.remove('hide'));if(tool)tool.appendChild(b);return b}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.opOv:not(.hide)').forEach(o=>o.classList.add('hide'))});
+ if(bot){
+  /* 신고 칸은 화면에 남김 (⚠ 몽키와 다름 신고 버튼이 엽니다) */
+  const rep=$('repBox');if(rep){const t=document.querySelector('section.mkTool');t&&t.appendChild(rep)}
+  /* 안내 일정 */
+  const tl=$('tl');const ovT=modal('opTl','지켜야 할 조건과 안내 일정');if(tl){const h=tl.previousElementSibling;if(h&&/일정/.test(h.textContent))h.remove();ovT.querySelector('.opBd').appendChild(tl)}
+  /* 상담 정보·약속 */
+  const ovI=modal('opInfo','상담 정보 · 약속 — 상담서·안내 기록에 들어갑니다 (필수)');const hh=bot.querySelector('h2');if(hh)hh.remove();ovI.querySelector('.opBd').appendChild(bot);
+  const bI=btn('📝 상담 정보·약속',ovI);btn('📅 안내 일정',ovT);
+  const req=$('reqMsg');['bImg','bPa','bSj','bTxt','bSave'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>setTimeout(()=>{if(req&&req.textContent.trim())ovI.classList.remove('hide')},50))});const chk=()=>{bI.classList.toggle('need',!!(req&&req.textContent.trim()))};if(req){new MutationObserver(chk).observe(req,{childList:true,subtree:true,characterData:true});chk()}
+ }
+ /* 거래처별 지원 가능액(단가·리베이트) — 관리자만 */
+ const rk=$('rank');const rs=rk&&rk.closest('section');if(rs){const ov=modal('opRank','거래처별 지원 가능액 · 단가·리베이트');const h=rs.querySelector('h2');if(h){const n=h.querySelector('.note');ov.querySelector('.opHd b').insertAdjacentHTML('beforeend',' <span class="note">'+(n?n.textContent:'')+'</span>');h.remove()}ov.querySelector('.opBd').appendChild(rs);const b=btn('💰 단가·리베이트',ov,'admin-only');b.addEventListener('click',()=>{})}
+}catch(e){console.error('onepage',e)}
+})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
