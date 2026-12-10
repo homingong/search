@@ -264,6 +264,15 @@ tr.sel td{background:#f1f3f6}
  .fbI.hot b{color:var(--pink,#e6337a)}
 }
 .myset h3{font-size:13px;margin:14px 0 6px;color:#333}.myset .seg{margin:2px 0 6px}.myg{display:grid;grid-template-columns:80px 1fr;gap:4px 8px;align-items:center}.myg label{margin:0}#promChips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#promChips .btn{font-size:11.5px;padding:2px 8px}
+.mdlW{display:flex;gap:4px;align-items:center}.mdlW input{width:9.5em;flex:none}.mdlW select{flex:1;min-width:0}.mdlW input.nohit{border-color:#d33;background:#fff4f4}
+#paBox{position:fixed;inset:0;background:rgba(40,40,40,.55);z-index:50;overflow:auto;display:none}#paBar{position:sticky;top:0;background:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center;z-index:2}
+.paPg{width:210mm;min-height:297mm;max-height:297mm;margin:12px auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.3);overflow:hidden;box-sizing:border-box;padding:12mm 13mm;font-size:10.5pt;color:#222;line-height:1.35}
+.paPg h1{font-size:17pt;margin:0 0 2mm}.paPg .pm{color:#666;font-size:9pt}.paPg .ph{display:grid;grid-template-columns:52mm minmax(0,1fr);gap:5mm;margin:4mm 0;align-items:start}.paPg .ph img{width:52mm;max-height:62mm;object-fit:contain}
+.paPg table{width:100%;border-collapse:collapse}.paPg td,.paPg th{border-bottom:1px solid #e3e3e3;padding:1.2mm 1.5mm;text-align:left;vertical-align:top}.paPg td.r,.paPg th.r{text-align:right;white-space:nowrap}.paPg th{background:#f4f4f4;font-weight:600}
+.paPg .ph>div{min-width:0}.paPg .sp{table-layout:fixed}.paPg .sp td{font-size:9pt;padding:.8mm 1mm;word-break:keep-all;overflow-wrap:anywhere}.paPg .sp td:first-child{color:#666;width:20mm}.paPg .ab{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}.paPg h2{font-size:11.5pt;margin:0 0 1.5mm;border-left:3px solid #333;padding-left:2mm}
+.paPg .fin{margin-top:4mm;border:2px solid #333;border-radius:2mm;padding:3mm 4mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;text-align:center}.paPg .fin b{display:block;font-size:15pt;margin-top:1mm}.paPg .fin .hot b{color:#c0392b}
+.paPg .tot{text-align:center;font-size:9.5pt;color:#444;margin-top:1.5mm}.paPg .nt{font-size:9pt;margin-top:3mm}.paPg .nt div{margin:.6mm 0}.paPg .sg{margin-top:6mm;display:flex;justify-content:space-between}.paPg .ft{margin-top:4mm;color:#777;font-size:8pt}
+@media print{body.paPrint>*{display:none!important}body.paPrint #paBox{display:block!important;position:static;background:none;overflow:visible}body.paPrint #paBar{display:none!important}body.paPrint .paPg{margin:0;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -289,7 +298,7 @@ tr.sel td{background:#f1f3f6}
 <section class="card mkTop">
   <div class="mkRow">
     <div><label>통신사</label><div class="seg" id="carrier"></div></div>
-    <div class="mkModel"><label>모델</label><select id="model"></select></div>
+    <div class="mkModel"><label>모델</label><div class="mdlW"><input id="modelQ" type="search" placeholder="검색 S26·942·폴드" autocomplete="off"><select id="model"></select></div></div>
      <div id="storW" class="hide"><label>용량·출고가 <span class="note">몽키 출고가</span></label><select id="stor"></select></div>
     <div><label>개통일</label><input type="date" id="open"></div>
   </div>
@@ -375,6 +384,7 @@ tr.sel td{background:#f1f3f6}
   <div class="note warn" id="reqMsg"></div>
   <div class="acts">
     <button class="btn pri" id="bImg">고객용 상담서 이미지 저장</button>
+    <button class="btn" id="bPa">🖨 구매 안내서 (A4)</button>
     <button class="btn" id="bSj">통신사 서식지 출력</button>
     <button class="btn" id="bRep" title="몽키·실제 청구와 금액이 다를 때">⚠ 몽키와 다름 신고</button>
     <button class="btn" id="bTxt">상담 내용 문자로 복사</button>
@@ -487,6 +497,7 @@ tr.sel td{background:#f1f3f6}
 </main>
 
 <div id="custSheet"></div>
+<div id="paBox"><div id="paBar"><b>구매 안내서 (A4 세로 한 장)</b><button class="btn pri" id="paPrintB">인쇄 / PDF 저장</button><button class="btn" id="paClose">닫기</button></div><div class="paPg" id="paPg"></div></div>
 <div id="sjBox"><div id="sjBar"><b id="sjTitle">통신사 서식지</b>
  <label style="margin:0">매장 연락처 <input id="sjTel" placeholder="예: 02-000-0000"></label>
  <label style="margin:0">매장 주소 <input id="sjAddr" placeholder="서식지 판매점 주소" style="min-width:260px"></label>
@@ -782,7 +793,10 @@ function ctxFromUI(over){const car=S.carrier;const c={car,jtype:S.jtype,method:S
 
 /* ---------- 무선 상담 화면 ---------- */
 function seg(id,opts,key,cb){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=S[key]===v?'on':'';b.onclick=()=>{S[key]=v;seg(id,opts,key,cb);cb&&cb();run()};el.appendChild(b)})}
-function fillModels(){const ms=modelsOf(S.carrier);const keep=$('model').value;$('model').innerHTML=ms.map(m=>`<option value="${m.id}">${esc(m.pet)} · ${storOf(S.carrier,m.id)?'용량·출고가 선택':(m.price/1e4).toFixed(1)+'만'}</option>`).join('');if(ms.some(m=>m.id===keep))$('model').value=keep}
+/* 12/10 대표: 모델도 요금제처럼 검색 — 펫네임·모델명(942)·줄임말(S26·폴드·아이폰17프로) */
+function mNorm(t){t=String(t||'').toLowerCase().replace(/\s|[_\-()·]/g,'');[['아이폰','iphone'],['갤럭시','galaxy'],['폴드','fold'],['플립','flip'],['프로','pro'],['맥스','max'],['울트라','ultra'],['플러스','+'],['plus','+'],['엣지','edge'],['에어','air'],['와이드','wide'],['버디','buddy'],['점프','jump'],['퀀텀','quantum']].forEach(([a,b])=>{t=t.split(a).join(b)});return t}
+function mHit(m,q){if(!q)return true;const h=mNorm(m.pet)+'|'+mNorm(m.id)+'|'+mNorm(m.code);return mNorm(q).split(/[,]/).every(w=>!w||h.includes(w))}
+function fillModels(){const q=$('modelQ')?$('modelQ').value.trim():'';const all=modelsOf(S.carrier);let ms=all.filter(m=>mHit(m,q));if($('modelQ'))$('modelQ').classList.toggle('nohit',!!q&&!ms.length);if(!ms.length)ms=all;const keep=$('model').value;$('model').innerHTML=ms.map(m=>`<option value="${m.id}">${esc(m.pet)} · ${storOf(S.carrier,m.id)?'용량·출고가 선택':(m.price/1e4).toFixed(1)+'만'}</option>`).join('');if(ms.some(m=>m.id===keep))$('model').value=keep;else if(ms.length)$('model').value=ms[0].id}
 function fillPlans(){const car=S.carrier;const q=$('planQ').value.replace(/\s/g,'');const ps=D.plans[car].filter(p=>!q||p[1].replace(/\s/g,'').includes(q)).sort((a,b)=>b[2]-a[2]);const keep=$('plan').value;
  $('plan').innerHTML=ps.map(p=>`<option value="${p[0]}">${esc(p[1])} · ${p[2].toLocaleString()}원</option>`).join('');
  if(ps.some(p=>String(p[0])===keep))$('plan').value=keep;else if(ps.length){const d=defPlan(car);$('plan').value=String(ps.some(p=>p===d)?d[0]:ps[0][0])}
@@ -837,6 +851,7 @@ $('cdPromo').addEventListener('change',()=>{fillCard(true);run()});$('cdFixOn').
 ['wfOn','milOn','usim','lgFam','lgPrem','dualOn','stor'].forEach(i=>$(i).addEventListener('change',run));
 ['model','plan','plan2','open','manual','disc','insFee','insName','pre','used','proxy','cbOther','cbYears','cdTier','cdMan'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='model'){S.dealer=null;S.picked=false;fillStor()}run()}));
 $('planQ').addEventListener('input',()=>{fillPlans();run()});
+$('modelQ').addEventListener('input',()=>{const b=$('model').value;fillModels();if($('model').value!==b){S.dealer=null;S.picked=false;fillStor()}run()});
 /* 12/10 대표 「마진 칸을 고쳐도 안 바뀐다」 — 칸을 벗어나야만 반영되고, 바꾸면 그 모델 설정이 모두에게 저장되던 것을 고침: 치는 즉시 이번 상담에만 적용, 저장은 버튼으로 */
 $('margin').addEventListener('input',()=>{const v=$('margin').value;S.mgOv=(v===''||isNaN(+v))?null:+v;run()});
 $('mgReset').onclick=()=>{S.mgOv=null;run()};$('mgBase').onclick=()=>{S.mgOv=marginFor(S.carrier,$('model').value).v;run()};
@@ -957,7 +972,7 @@ function infoMiss(){const i=info(),m=[];if(!i.store)m.push('매장');if(!i.who)m
  if(!i.cust)m.push('고객 구분');else if(i.cust.replace(/\D/g,'').length>4)m.push('고객 구분(전화번호는 끝 4자리만)');
  if(!i.color)m.push('색상');if(!i.prom)m.push('약속 (없으면 「약속 없음」 체크)');
  if(LAST&&!LAST.c.plan)m.push('요금제');if(LAST&&!LAST.c.plan2)m.push('변경할 요금제');return m}
-function gate(B){const m=B?[]:infoMiss();['bImg','bTxt','bSave','bSj'].forEach(id=>$(id).disabled=!!B||m.length>0);$('reqMsg').textContent=(!B&&m.length)?'상담서 필수 항목을 채워 주세요: '+m.join(' · '):''}
+function gate(B){const m=B?[]:infoMiss();['bImg','bTxt','bSave','bSj','bPa'].forEach(id=>$(id).disabled=!!B||m.length>0);$('reqMsg').textContent=(!B&&m.length)?'상담서 필수 항목을 채워 주세요: '+m.join(' · '):''}
 ['iStore','iWho','iCust','iColor','iPromise','iNoProm'].forEach(id=>$(id).addEventListener(id==='iStore'||id==='iNoProm'?'change':'input',()=>{
  if(id==='iNoProm'&&$('iNoProm').checked)$('iPromise').value='';if(id==='iPromise'&&$('iPromise').value)$('iNoProm').checked=false;
  if(id==='iStore'||id==='iWho'){try{localStorage.setItem('planner.'+id,$(id).value)}catch(e){}}gate(!!(LAST&&LAST.block.length))}));
@@ -1066,6 +1081,32 @@ $('bImg').onclick=async()=>{if(!LAST||LAST.block.length||infoMiss().length)retur
  try{const cv=await html2canvas(el,{backgroundColor:'#ffffff',scale:2});const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`상담서_${(LAST.mo?LAST.mo.pet:'').replace(/\s/g,'')}_${today()}.png`;
   if(DL){try{await DL.save({filename:name,data:blob});$('actMsg').textContent='저장했습니다.'+await logGuide('상담서 이미지');return}catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();$('actMsg').textContent='저장했습니다.'+await logGuide('상담서 이미지')}catch(e){$('actMsg').textContent='이미지 저장에 실패했습니다 — 「문자로 복사」를 써 주세요.'}};
+/* ---------- 12/10 대표: 몽키 설명장처럼 A4 세로 한 장 「구매 안내서」 — 사진·스펙 / 단말구매 A / 요금 B / 최종 청구금액 · 내부 정보(마진·거래처·리베이트)는 넣지 않음 ---------- */
+function paSheet(r){const c=r.c,I=info(),mo=r.mo||{};const s=SPECS[devOf(mo.code)];const g=k=>{if(!s)return'';const x=s.spec.find(a=>a[0]===k);return x?x[1]:''};
+ const cols=s?((s.colors&&s.colors.length)?s.colors:(s.color?[{name:s.color,img:s.img}]:[])):[];const ci=Math.min(DEV_CI,Math.max(0,cols.length-1));const img=s?((cols[ci]&&cols[ci].img)||s.img):'';
+ const row=(l,a,b)=>`<tr><td>${l}</td><td class="r">${a}</td>${b===undefined?'':`<td class="r">${b}</td>`}</tr>`;const neg=n=>n?'−'+won(n):'0원';
+ const A=[row('출고가',won(r.price)),r.gs?row('공시지원금',neg(r.gs)):'',r.sup?row('추가지원금',neg(r.sup)):'',c.pre?row('선납금',neg(c.pre)):'',c.used?row('중고폰 반납',neg(c.used)):'',
+  row('<b>할부원금</b>','<b>'+won(r.P)+'</b>'),row(`할부 ${c.term}개월 · 연 ${r.rate}%`,''),row('<b>월 단말 할부금</b>','<b>'+won(r.im)+'</b>'),c.preCash?row('매장 현금 결제 (별도)',won(c.preCash)):''].join('');
+ const t1=r.m1-r.im,t2=r.m2-r.im;
+ const B=[`<tr><th></th><th class="r">유지기간 동안</th><th class="r">유지기간 이후</th></tr>`,row('요금제',esc(c.plan?c.plan[1]:'')+'<br>'+won(r.fee1),esc(c.plan2?c.plan2[1]:'')+'<br>'+won(r.fee2)),
+  r.dc?row('선택약정 25%',neg(r.fee1*r.dc),neg(r.fee2*r.dc)):'',(r.wm1||r.wm2)?row('복지·군인·가족 등 할인',neg(r.wm1),neg(r.wm2)):'',(r.cb1||r.cb2)?row('결합 '+esc(r.cbName||''),neg(r.cb1),neg(r.cb2)):'',
+  (r.cd1||r.cd2)?row('제휴카드 '+esc(r.cdName||'')+'<br><span class="pm">전월 실적 충족 시</span>',neg(r.cd1),neg(r.cd2)):'',c.disc?row('기타 할인',neg(c.disc),neg(c.disc)):'',
+  r.bg.length?row('부가 '+r.bg.map(b=>esc(b.name)).join(', '),won(r.bsum)+(r.bunk.length?'+α':''),'0원'):'',r.ins?row('휴대폰보험 '+esc(c.insName||''),won(r.ins),won(r.ins)):'',r.dual?row(esc(DUALN[c.car]),won(r.dual),won(r.dual)):'',
+  row('<b>월 요금</b>','<b>'+won(t1)+(r.bunk.length?'+α':'')+'</b>','<b>'+won(t2)+'</b>')].join('');
+ const gv=k=>k==='카메라'?(g(k).split(' / ').find(t=>t.startsWith('후면'))||g(k)):g(k);const SP=['출시일','화면','CPU','카메라','배터리','내장메모리','무게'].map(k=>gv(k)?`<tr><td>${k}</td><td>${esc(gv(k))}</td></tr>`:'').join('');
+ return `<h1>구매 안내서</h1><div class="pm">청춘대길 ${esc(I.store)} · 상담자 ${esc(I.who)} · 고객 ${esc(I.cust)} · 상담 ${esc(nowTx())}</div>
+ <div class="ph">${img?`<img src="${esc(img)}" alt="">`:'<div></div>'}<div><div style="font-size:14pt;font-weight:700">${esc(mo.pet||'')}</div><div>${esc(I.color||(cols[ci]&&cols[ci].name)||'')}${cols.length>1?` <span class="pm">(색상: ${cols.map(x=>esc(x.name)).join(' · ')})</span>`:''}</div>
+  <div style="margin:1.5mm 0">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div><table class="sp">${SP}</table></div></div>
+ <div class="ab"><div><h2>Ⓐ 단말 구매 내역</h2><table>${A}</table></div><div><h2>Ⓑ 요금 내역</h2><table>${B}</table></div></div>
+ <div class="fin"><div><span>월 단말 할부금 Ⓐ</span><b>${won(r.im)}</b></div><div class="hot"><span>유지기간${r.keepM?` ${r.keepM}개월`:''} 동안 월 청구금액</span><b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div><span>유지기간 이후 월 청구금액</span><b>${won(r.m2)}</b></div></div>
+ <div class="tot">${c.term}개월 총 납부 예상 ${won(r.total)}${r.usimFee?` · 첫 달 별도: 유심 ${won(r.usimFee)}`:''}</div>
+ <div class="nt"><b>지켜야 할 조건 · 안내 일정</b>${r.events.filter(e=>!e.info).map(e=>`<div>· ${fmt(e.d)} ${esc(e.text.replace(' 안내',''))}</div>`).join('')}</div>
+ <div class="nt"><b>약속</b><div>${esc(I.prom)}</div></div>
+ <div class="sg"><div>위 내용을 안내받았습니다.</div><div>고객 확인 ______________ (서명)</div></div>
+ <div class="ft">${esc(r.basis)} 기준 상담 예상 금액이며, 최종 금액은 개통 시 확정됩니다. 실제 청구액은 통신사 청구서 기준이며 일할 계산 등으로 달라질 수 있습니다. · 청춘대길</div>`}
+$('bPa').onclick=()=>{if(!LAST||LAST.block.length||infoMiss().length)return;$('paPg').innerHTML=paSheet(LAST);$('paBox').style.display='block'};
+$('paClose').onclick=()=>{$('paBox').style.display='none'};
+$('paPrintB').onclick=async()=>{document.body.classList.add('paPrint');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('paPrint'),500)},300);try{$('actMsg').textContent='구매 안내서를 출력했습니다.'+await logGuide('구매 안내서')}catch(e){}};
 $('bTxt').onclick=async()=>{if(!LAST||LAST.block.length||infoMiss().length)return;const t=custText(LAST);try{await navigator.clipboard.writeText(t);$('actMsg').textContent='복사했습니다. 문자·카톡에 붙여 넣으세요.'+await logGuide('문자')}catch(e){prompt('아래 내용을 복사하세요',t);$('actMsg').textContent=(await logGuide('문자')).slice(3)}};
 
 /* ---------- 사후관리 ---------- */
