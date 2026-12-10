@@ -241,6 +241,28 @@ tr.sel td{background:#f1f3f6}
 .dvFt{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid #eceef1;flex-wrap:wrap}
 @media(max-width:700px),(orientation:landscape) and (max-height:600px){.dvBd{flex-direction:row}.dvBox.spec .dvPic img{max-height:50vh;max-width:34vw}.dvSpec{font-size:12.5px}.dvSpec th,.dvSpec td{padding:4px 6px 4px 0}}
 @media(max-width:560px){.dvBd{flex-direction:column;align-items:center}.dvBox.spec .dvPic img{max-width:80vw;max-height:40vh}}
+
+/* 단말 띠 한 줄 (12/10) */
+.devInfo{padding:5px 10px!important}
+.devInfo .dvTop{align-items:center;gap:10px}
+.devInfo .dvImg{height:48px!important;max-width:none}
+.devInfo .dvTx{display:block!important;flex:1;min-width:0}
+.dvL1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dvL1 .dvName{font-size:14px;margin:0}
+.dvCols{display:flex;flex-wrap:wrap;gap:4px}
+.dvL2{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.devInfo .dvBtns{grid-column:auto;margin:0;flex:0 0 auto;display:flex;gap:4px}
+
+/* 아래 붙는 최종 금액 띠 */
+.finBar{display:none}
+@media (orientation:landscape) and (max-height:600px), (min-width:1000px){
+ .finBar{display:flex;position:sticky;bottom:0;z-index:30;gap:8px;align-items:center;background:#fff;border:2px solid var(--pink,#e6337a);border-radius:8px;padding:6px 10px;margin:4px 0;box-shadow:0 -4px 14px rgba(0,0,0,.08);transition:opacity .2s}
+ .finBar.away{opacity:0;pointer-events:none}
+ .fbI{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 8px;border-right:1px solid #eceef1}
+ .fbI span{font-size:12px;color:#555;font-weight:600}
+ .fbI b{font-size:19px;font-variant-numeric:tabular-nums}
+ .fbI.hot b{color:var(--pink,#e6337a)}
+}
 </style>
 </head>
 <body>
@@ -332,6 +354,7 @@ tr.sel td{background:#f1f3f6}
   <div class="basis" id="kBasis"></div>
 </section>
 </div>
+<div id="finBar" class="finBar"><div class="fbI"><span>할부원금</span><b id="fbP">-</b></div><div class="fbI hot"><span>지속 청구금액</span><b id="fbM1">-</b></div><div class="fbI"><span>변경시 청구금액</span><b id="fbM2">-</b></div><button type="button" class="btn sm" id="fbGo">내역 ↓</button></div>
 <section class="card mkBottom">
   <h2 class="mkH">상담 정보 · 약속 <span class="note">— 상담서·안내 기록에 들어갑니다 (필수)</span></h2>
   <div class="admin-only staff-hide row2 mgRow">
@@ -820,10 +843,11 @@ function renderDev(r){const el=document.getElementById('devInfo');if(!el)return;
  const img=(cols[DEV_CI]&&cols[DEV_CI].img)||s.img;
  const cam=g('카메라').split(' / ').find(t=>t.startsWith('후면'))||g('카메라').split(' / ')[0]||'';
  const rows=SPEC_KEY.map(k=>[k,k==='카메라'?cam:g(k)]).filter(a=>a[1]);
- el.innerHTML=`<div class="dvTop">${img?`<img class="dvImg" src="${esc(img)}" alt="" title="누르면 크게 보기" onerror="this.remove()">`:''}<div class="dvTx"><div class="dvName">${esc(s.name)}</div>`+
-  (cols.length?`<div class="dvRow dvCols"><span>색상</span><b>${cols.map((c,i)=>`<button type="button" class="dvChip${i===DEV_CI?' on':''}" data-i="${i}">${esc(c.name)}</button>`).join('')}</b></div>`:'')+
-  rows.map(a=>`<div class="dvRow"><span>${esc(a[0])}</span><b>${esc(a[1])}</b></div>`).join('')+
-  `<div class="dvBtns"><button class="btn sm dvBig" type="button">🔍 사진 크게</button> <button class="btn sm dvMore" type="button">📋 상세 스펙</button></div></div></div>`;
+ const brief=[g('출시일')?g('출시일').slice(0,7).replace('-','.')+' 출시':'',g('화면'),cam.replace(/^후면\s*/,'후면 '),g('배터리').replace(/\s*\(.*\)/,''),g('무게')].filter(Boolean).join(' · ');
+ /* 12/10 대표 「단말 띠 때문에 최종 금액이 잘린다」: 한 줄로 줄임 — 자세한 건 상세 스펙 창 */
+ el.innerHTML=`<div class="dvTop">${img?`<img class="dvImg" src="${esc(img)}" alt="" title="누르면 크게 보기" onerror="this.remove()">`:''}<div class="dvTx"><div class="dvL1"><b class="dvName">${esc(s.name)}</b>`+
+  (cols.length?`<span class="dvCols">${cols.map((c,i)=>`<button type="button" class="dvChip${i===DEV_CI?' on':''}" data-i="${i}">${esc(c.name)}</button>`).join('')}</span>`:'<span class="note">색상 정보 모으는 중</span>')+
+  `</div><div class="dvL2" title="${esc(brief)}">${esc(brief)}</div></div><div class="dvBtns"><button class="btn sm dvBig" type="button">🔍 사진</button><button class="btn sm dvMore" type="button">📋 상세 스펙</button></div></div>`;
  el.querySelectorAll('.dvChip').forEach(b=>b.onclick=()=>{DEV_CI=+b.dataset.i;renderDev(r)});
  const im=el.querySelector('.dvImg');if(im)im.onclick=()=>devModal(s,'img');
  el.querySelector('.dvBig').onclick=()=>devModal(s,'img');el.querySelector('.dvMore').onclick=()=>devModal(s,'spec')}
@@ -839,6 +863,12 @@ function devModal(s,mode){let m=document.getElementById('dvModal');if(!m){m=docu
   m.querySelectorAll('.dvChip').forEach(b=>b.onclick=()=>{DEV_CI=+b.dataset.i;draw();if(LAST)renderDev(LAST)});
   const ts=m.querySelector('.dvToSpec');if(ts)ts.onclick=()=>{mode='spec';draw()};const ti=m.querySelector('.dvToImg');if(ti)ti.onclick=()=>{mode='img';draw()}};
  draw()}
+
+/* 12/10 대표 「최종 금액이 한 화면에 안 들어온다」: 화면 아래에 늘 붙어 있는 최종 금액 띠 — 실제 최종 칸이 보이면 숨김 */
+function syncFinBar(){const f=id=>{const e=document.getElementById(id);return e?e.textContent:''};const s=(a,b)=>{const e=document.getElementById(a);if(e)e.textContent=f(b)||'-'};s('fbP','kP');s('fbM1','kM1');s('fbM2','kM2')}
+(function(){const bar=document.getElementById('finBar'),fin=document.querySelector('#tab-c .mkFin');if(!bar||!fin)return;
+ const go=document.getElementById('fbGo');if(go)go.onclick=()=>fin.scrollIntoView({behavior:'smooth',block:'start'});
+ if('IntersectionObserver' in window){const k2=document.getElementById('kM2')||fin;new IntersectionObserver(es=>{es.forEach(e=>bar.classList.toggle('away',e.intersectionRatio>=0.99))},{threshold:[0,0.5,0.99,1]}).observe(k2)}})();
 let LAST=null;
 function run(){
  const c=ctxFromUI();/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=!document.body.classList.contains('staff')&&S.mgOv==null;const r=compute(c);LAST=r;if(r.sel)S.dealer=r.sel.dealer;
@@ -879,7 +909,7 @@ function run(){
  $('kBasis').textContent=`기준: ${r.basis}${r.sel?` · ${r.sel.dealer}`:''} ${c.method==='선약'&&c.term>24?' · 선택약정 25%는 25개월째 재약정을 가정한 금액':''} · 상담 기준 예상 금액이며 최종 금액은 개통 시 확정됩니다`;
  $('kP').textContent=won(r.P);$('kPs').textContent=`출고가 ${won(r.price)}`;
  $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';
- $('kM2').textContent=won(r.m2);$('kM2s').textContent=c.plan2?c.plan2[1]:'';
+ $('kM2').textContent=won(r.m2);try{syncFinBar()}catch(e){}$('kM2s').textContent=c.plan2?c.plan2[1]:'';
  $('kTot').textContent=`${c.term}개월 총 납부 예상 ${won(r.total)} (유지 약 ${r.keepM}개월 + 변경 후 ${c.term-r.keepM}개월${c.pre||c.preCash?' + 선납':''})`+(r.usimFee?` · 첫 달 별도 청구: 유심 ${won(r.usimFee)} (1회)`:'')+(r.ins&&c.insName?` · 보험 ${c.insName}`:'');
  if(B){['kP','kM1','kM2'].forEach(id=>$(id).textContent='확인 필요');['kPs','kM1s','kM2s'].forEach(id=>$(id).textContent='');$('kTot').textContent='';}
  $('tl').innerHTML=`<div><b>${fmt(new Date(c.open))}</b><span>개통 · ${CNAME[c.car]} ${c.jtype} ${c.method} · ${esc(r.mo?r.mo.pet:'')}</span></div>`+
