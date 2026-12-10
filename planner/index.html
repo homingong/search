@@ -345,7 +345,7 @@ tr.sel td{background:#f1f3f6}
   <h2 class="mkH">최종 청구금액 <span class="bdg a">A</span>+<span class="bdg b">B</span></h2>
   <div class="blk hide" id="blk"></div>
   <div class="big mkBig">
-    <div class="kpi"><div class="l">할부원금</div><div class="v" id="kP"></div><div class="s" id="kPs"></div></div>
+    <div class="kpi"><div class="l">월 단말 할부금 <span class="bdg a">A</span></div><div class="v" id="kP"></div><div class="s" id="kPs"></div></div>
     <div class="kpi hot"><div class="l">지속 청구금액 (유지기간 월 납부)</div><div class="v" id="kM1"></div><div class="s" id="kM1s"></div></div>
     <div class="kpi"><div class="l">변경시 청구금액</div><div class="v" id="kM2"></div><div class="s" id="kM2s"></div></div>
   </div>
@@ -354,7 +354,7 @@ tr.sel td{background:#f1f3f6}
   <div class="basis" id="kBasis"></div>
 </section>
 </div>
-<div id="finBar" class="finBar"><div class="fbI"><span>할부원금</span><b id="fbP">-</b></div><div class="fbI hot"><span>지속 청구금액</span><b id="fbM1">-</b></div><div class="fbI"><span>변경시 청구금액</span><b id="fbM2">-</b></div><button type="button" class="btn sm" id="fbGo">내역 ↓</button></div>
+<div id="finBar" class="finBar"><div class="fbI"><span>월 할부금</span><b id="fbP">-</b></div><div class="fbI hot"><span>지속 청구금액</span><b id="fbM1">-</b></div><div class="fbI"><span>변경시 청구금액</span><b id="fbM2">-</b></div><button type="button" class="btn sm" id="fbGo">내역 ↓</button></div>
 <section class="card mkBottom">
   <h2 class="mkH">상담 정보 · 약속 <span class="note">— 상담서·안내 기록에 들어갑니다 (필수)</span></h2>
   <div class="admin-only staff-hide row2 mgRow">
@@ -907,7 +907,7 @@ function run(){
  gate(!!B);
  $('wrn').classList.toggle('hide',!(r.warn&&r.warn.length));$('wrn').innerHTML=(r.warn||[]).map(x=>`<div class="warn" style="font-size:13px">⚠ ${esc(x)}</div>`).join('');
  $('kBasis').textContent=`기준: ${r.basis}${r.sel?` · ${r.sel.dealer}`:''} ${c.method==='선약'&&c.term>24?' · 선택약정 25%는 25개월째 재약정을 가정한 금액':''} · 상담 기준 예상 금액이며 최종 금액은 개통 시 확정됩니다`;
- $('kP').textContent=won(r.P);$('kPs').textContent=`출고가 ${won(r.price)}`;
+ /* 12/10 대표: 몽키처럼 최종 칸은 「월」 금액 — 할부원금(총액)은 작게 */$('kP').textContent=won(r.im);$('kPs').textContent=`할부원금 ${won(r.P)} · ${c.term}개월`;
  $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';
  $('kM2').textContent=won(r.m2);try{syncFinBar()}catch(e){}$('kM2s').textContent=c.plan2?c.plan2[1]:'';
  $('kTot').textContent=`${c.term}개월 총 납부 예상 ${won(r.total)} (유지 약 ${r.keepM}개월 + 변경 후 ${c.term-r.keepM}개월${c.pre||c.preCash?' + 선납':''})`+(r.usimFee?` · 첫 달 별도 청구: 유심 ${won(r.usimFee)} (1회)`:'')+(r.ins&&c.insName?` · 보험 ${c.insName}`:'');
