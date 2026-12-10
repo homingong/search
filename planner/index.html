@@ -453,7 +453,7 @@ tr.sel td{background:#f1f3f6}
   <label>부가서비스</label><div class="seg" id="myBuga"></div>
   <label>선납금</label><div class="seg" id="myPre"></div></div>
   <h3>거래처</h3>
-  <div class="note">평소에는 추가지원이 가장 큰 거래처를 먼저 고릅니다. 통신사별로 먼저 고를 거래처를 정해 두면 그 거래처에 단가가 있을 때 그쪽으로 시작합니다 (없으면 가장 큰 곳).</div>
+  <div class="note">평소에는 <b>리베이트(액면+히든+부가)가 가장 높은 거래처</b>를 먼저 고릅니다. 통신사별로 먼저 고를 거래처를 정해 두면 그 거래처에 단가가 있을 때 그쪽으로 시작합니다 (없으면 리베이트가 가장 높은 곳).</div>
   <div class="row2" id="myDl"></div>
   <h3>약속 문구 즐겨쓰기</h3>
   <label>한 줄에 하나씩 <span class="note">— 상담 화면 약속 칸 아래에 버튼으로 나와서 누르면 들어갑니다</span></label>
@@ -701,7 +701,7 @@ function dealers(c){const p=c.plan;if(!p)return[];const t=c.jtype+c.method;const
    if(c.bugaPick&&add>0){const rs=bugaRows(c.car,c.method,x[1]);const A=rs.filter(r=>r[1]==='추가'),sA=A.reduce((a,r)=>a+r[2],0);const nm=[...new Set(rs.map(r=>r[0]))];
     bv=nm.reduce((a,n)=>{const on=(c.bugaPick[n]||'유치')==='유치';if(on){const ad=A.filter(r=>r[0]===n).reduce((s,r)=>s+r[2],0);return a+(sA>0?add*ad/sA:0)}return a+rs.filter(r=>r[0]===n&&r[1]==='차감').reduce((s,r)=>s+r[2],0)},0)}
    const R=face+hid+bv;const sup=R-(mg+CFG.fee+c.proxy/1e4)/0.85;out.push({dealer:x[1],band,face,hid,add,ded,bv,R,sup})});
- return out.sort((a,b)=>b.sup-a.sup)}
+ return out.sort((a,b)=>b.R-a.R||b.sup-a.sup)}/* 12/10 대표: 리베이트(액면+히든+부가) 가장 높은 거래처 먼저 */
 const SD=(()=>{try{return JSON.parse(document.getElementById('STOR').textContent)}catch(e){return{STOR:{},NEWGS:{}}}})();
 function storOf(car,m){return SD.STOR[car+'|'+m]||null}
 function fillStor(){const sv=storOf(S.carrier,$('model').value);$('storW').classList.toggle('hide',!sv);if(!sv){$('stor').innerHTML='';return}
@@ -732,7 +732,7 @@ function compute(c){
  /* ★ 2026-12-07 대표 결정: 직접 입력이 마진 기준보다 많으면 경고만(막지 않음) · 추가지원금 같은 거래처는 둘 다 알리고 직원이 선택 */
  r.warn=[];{const auto=r.sel?Math.max(0,Math.floor(r.sel.sup*10)*1000):0;
   if(c.manual!==''&&c.manual!=null&&r.sel&&+c.manual>auto)r.warn.push(`추가지원금 직접 입력이 목표 마진 기준 자동값(${won(auto)})보다 ${won(+c.manual-auto)} 많습니다 — ${r.sel.dealer} 예상 마진 ${r.realM.toFixed(1)}만원`);
-  if((!c.dealer||c.picked===false)&&r.list&&r.list.length>1){const top=Math.floor(r.list[0].sup*10);const ties=r.list.filter(x=>Math.floor(x.sup*10)===top);if(ties.length>1)r.warn.push(`추가지원금이 같은 거래처: ${ties.map(x=>x.dealer).join(' · ')} — 유지기간·부가 조건이 다르니 위 표에서 거래처를 직접 고르세요`)}}
+  if((!c.dealer||c.picked===false)&&r.list&&r.list.length>1){const top=Math.floor(r.list[0].sup*10);const ties=r.list.filter(x=>Math.floor(x.sup*10)===top);if(ties.length>1)r.warn.push(`리베이트가 같은 거래처: ${ties.map(x=>x.dealer).join(' · ')} — 유지기간·부가 조건이 다르니 위 표에서 거래처를 직접 고르세요`)}}
  r.fee1=p?p[2]:0;r.fee2=p2?p2[2]:0;r.dc=c.method==='선약'?0.25:0;
  r.bg=(r.sel&&c.buga?bugaRows(c.car,c.method,r.sel.dealer).filter(x=>x[1]==='추가'&&(!c.bugaPick||(c.bugaPick[x[0]]||'유치')==='유치')):[]).map(x=>({name:x[0],cond:x[3],fee:feeOf(c.car,x[0],c.model,p)}));
  r.bsum=r.bg.reduce((a,b)=>a+(b.fee?b.fee.f:0),0);r.bunk=r.bg.filter(b=>!b.fee).map(b=>b.name);
@@ -1136,7 +1136,7 @@ function fillMy(keep){if(!keep)MY_T=JSON.parse(JSON.stringify(MY));const T=MY_T;
  mySeg('myAuto',[[false,'직접 입력 (기본)'],[true,'목표 마진으로 자동']],'supAuto');$('myMgW').classList.toggle('hide',!T.supAuto);if(!keep)$('myMg').value=T.mg==null?'':T.mg;
  mySeg('myCar',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier');mySeg('myJt',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');mySeg('myMe',[['공시','공시'],['선약','선택약정']],'method');
  mySeg('myTerm',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');mySeg('myBuga',[['all','필수 부가 전체 유치'],['pick','골라서'],['none','미유치']],'bugaMode');mySeg('myPre',[['할인','할인으로'],['마진','마진으로']],'preMode');
- if(!keep){$('myDl').innerHTML=['SK','KT','LG'].map(car=>{const ds=[...new Set(D.cells.filter(x=>x[0]===car).map(x=>x[1]))].sort();return `<div><label>${CNAME[car]} 먼저 고를 거래처</label><select data-car="${car}"><option value="">추가지원 가장 큰 곳 (기본)</option>${ds.map(d=>`<option${T.dealerFix[car]===d?' selected':''}>${esc(d)}</option>`).join('')}</select></div>`}).join('');
+ if(!keep){$('myDl').innerHTML=['SK','KT','LG'].map(car=>{const ds=[...new Set(D.cells.filter(x=>x[0]===car).map(x=>x[1]))].sort();return `<div><label>${CNAME[car]} 먼저 고를 거래처</label><select data-car="${car}"><option value="">리베이트 가장 높은 곳 (기본)</option>${ds.map(d=>`<option${T.dealerFix[car]===d?' selected':''}>${esc(d)}</option>`).join('')}</select></div>`}).join('');
   $('myProms').value=(T.proms||[]).join('\n');
   $('myStore').innerHTML=$('iStore').innerHTML;$('myStore').value=$('iStore').value;$('myWho').value=$('iWho').value;myLoadSj()}}
 function myLoadSj(){let s={};try{s=JSON.parse(localStorage.getItem('planner.sj.'+($('myStore').value||''))||'{}')}catch(e){}$('myTel').value=s.tel||'';$('myAddr').value=s.addr||''}
