@@ -145,6 +145,39 @@ tr.sel td{background:#f1f3f6}
 #mon tbody,#rank tbody{display:table;width:100%}
 #bugaPick .seg button{padding:6px 10px;white-space:nowrap;font-size:13px}#bugaPick .bpRow{border-bottom:1px solid #eceef1;padding-bottom:4px}
 #bugaPick .seg{display:flex;width:auto}#bugaPick .seg button{flex:0 0 auto;min-width:0;width:auto}
+
+/* ===== 12/10 대표: 휴대폰 가로 — 몽키처럼 A·B·최종 세 칸을 한 화면에 (칸마다 따로 스크롤) ===== */
+@media (orientation:landscape) and (max-height:560px){
+ body{font-size:12.5px}
+ header{padding:4px 10px!important;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;position:sticky;top:0;z-index:20}
+ header h1{font-size:14px!important;margin:0!important}
+ header .meta{font-size:10.5px!important}
+ header #upd,header #sync{display:none!important}
+ header .tabs{margin:0 0 0 auto!important;gap:4px!important}
+ header .tabs button{padding:3px 8px!important;font-size:11.5px!important;border-radius:5px!important}
+ main{padding:6px!important;gap:6px!important}
+ .mk{gap:6px!important}
+ .card{padding:8px 9px!important;border-radius:6px!important}
+ .mkTop .mkRow{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,.8fr)!important;gap:8px!important}
+ .mkTop label{display:none}
+ .mk3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .mk3>.mkCol{height:var(--colH,calc(100vh - 110px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .mkH{font-size:13.5px!important;padding-bottom:5px!important;margin-bottom:6px!important}
+ .mkCol h2.mkH[style*="margin-top"]{margin-top:12px!important;padding-top:8px!important}
+ label{font-size:11px!important;margin:6px 0 2px!important}
+ select,input{min-height:30px!important;padding:4px 7px!important;font-size:12.5px!important;border-radius:4px!important}
+ .seg button{padding:5px 3px!important;font-size:12px!important}
+ .btn{padding:5px 8px!important;font-size:12px!important}
+ td,th{padding:4px 3px!important;font-size:12px!important}
+ #dev td,#mon td{padding:4px 2px!important}
+ .note{font-size:10.5px!important}
+ .row2{gap:6px!important}
+ .big{grid-template-columns:1fr!important;gap:6px!important}
+ .kpi{padding:6px 8px!important}.kpi .l{font-size:11px!important}.kpi .v{font-size:17px!important}.kpi .s{font-size:10.5px!important}
+ .acts{gap:4px!important}
+ .sub{padding-left:6px!important}
+ #dev{table-layout:fixed;width:100%}#dev td:last-child{width:84px;white-space:nowrap;text-align:right}#dev td:first-child{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -692,6 +725,11 @@ function renderBugaPick(c,r){const el=$('bugaPick');if(S.bugaMode!=='pick'){el.c
   return `<div class="bpRow" style="display:flex;align-items:center;gap:8px;margin:4px 0"><div style="flex:1;min-width:0">${esc(n)} <span class="note">${a?'유치 +'+a:''}${a&&d?' · ':''}${d?'안 하면 '+d:''}${!a&&!d?'이 거래처 정책 없음':''}</span></div><div class="seg sm" style="flex:0 0 auto">${['유치','안 함','기존 가입'].map(t=>`<button data-n="${esc(n)}" data-v="${t}" class="${v===t?'on':''}">${t}</button>`).join('')}</div></div>`}).join('')+
   '<div class="note">기존 가입 중인 부가는 새로 유치한 것으로 보지 않아 「안 함」과 같게 계산합니다 (요금에도 새로 더하지 않음)</div>';
  el.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{S.bugaPick[b.dataset.n]=b.dataset.v;run()})}
+
+/* 12/10 휴대폰 가로: 세 칸 높이를 화면 남은 높이에 맞춤 */
+(function(){if(typeof matchMedia!=='function')return;const mq=matchMedia('(orientation:landscape) and (max-height:560px)');function fit(){const g=document.querySelector('#tab-c .mk3');if(!g)return;if(!mq.matches){document.documentElement.style.removeProperty('--colH');return}
+ const hd=document.querySelector('header');const top=(hd?hd.offsetHeight:0)+(document.querySelector('#tab-c .mkTop')||{offsetHeight:0}).offsetHeight+18;document.documentElement.style.setProperty('--colH',Math.max(200,innerHeight-top)+'px')}
+ addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(mq.addEventListener)mq.addEventListener('change',fit);setTimeout(fit,0);setTimeout(fit,800)})();
 let LAST=null;
 function run(){
  const c=ctxFromUI();/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=!document.body.classList.contains('staff')&&S.mgOv==null;const r=compute(c);LAST=r;if(r.sel)S.dealer=r.sel.dealer;
