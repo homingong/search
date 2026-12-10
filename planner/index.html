@@ -277,7 +277,20 @@ tr.sel td{background:#f1f3f6}
 .wBox{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}.wBox h3{margin:0 0 6px;font-size:14px}.wBox select,.wBox input{width:100%;margin-top:4px}.wTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.wTop .seg{min-width:360px}.wMain{display:grid;grid-template-columns:150px minmax(250px,1.1fr) 1fr 1fr;gap:8px;align-items:stretch}.wSlots{display:grid;grid-template-rows:repeat(5,minmax(84px,1fr));gap:6px}.wSlot{border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:12px;padding:4px;background:#fff}.wSlot b{color:#e1306c}.wSlot .plus{font-size:22px;line-height:1;color:#333}.wTiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,minmax(84px,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}.wTile{border:1px solid #eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px;text-align:center;background:#fff}.wTile:hover,.wSlot:hover{background:#fafafa}.wTile .v{font-size:12px;color:#aaa}.wTile .v.on{color:#222}.wTile .v.on:before{content:"• ";color:#e1306c}.wBill .tot{margin-top:auto}.wBill{display:flex;flex-direction:column}.wFoot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.wTips{margin:0;padding-left:18px}.wFoot textarea{width:100%}.wModal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:60}.wModal.hide{display:none}.wDlg{background:#fff;border-radius:10px;width:min(820px,94vw);max-height:90vh;display:flex;flex-direction:column}.wDlg.sm{width:min(480px,94vw)}.wDlg.lg{width:min(1000px,96vw)}.wDlgH{padding:12px 16px;border-bottom:1px solid #eee;font-weight:700;text-align:center}.wDlgB{padding:12px 16px;overflow:auto}.wDlgB select[size]{width:100%;font-size:14px}.wDlgF{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px;border-top:1px solid #eee}.btn.pri{background:#333;color:#fff}@media(max-width:1100px){.wMain{grid-template-columns:130px 1fr}.wMain .wBill{grid-column:span 1}}@media(max-width:700px){.wMain,.wFoot{grid-template-columns:1fr}}.wHt{font-weight:800;font-size:13px;margin:10px 0 2px;border-bottom:1px solid #ddd}.wPhR{margin:4px 0}.wPhR label{font-size:12px;font-weight:600}.wHc{font-weight:700;font-size:12px;margin:8px 0 2px;color:#444}.wHr{display:grid;grid-template-columns:1fr 56px 150px;gap:4px;align-items:center;font-size:12px;padding:2px 0;border-bottom:1px dashed #eee}.wHr select{margin:0}.wMh,.wMr{display:grid;grid-template-columns:26px 44px 1fr 80px 80px;gap:4px;align-items:center;font-size:12px;padding:3px 0;border-bottom:1px solid #eee}.wMh{font-weight:700;color:#555}.wMr .minus{text-align:right}.wMp input,.wMp select{margin:1px 0}.wSum .ln{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}.wSum .hot{color:#e1306c;font-weight:700}.wLines{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:8px}.wLines h3{margin:0 0 4px;font-size:14px}.wLn{font-size:13px;padding:2px 0}.wSec{margin-bottom:6px}.wSec>b{display:block;font-size:13px;margin-top:4px}#wDist{margin:6px 0}
 .wGrid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.2fr);gap:14px}.wL label{display:block;margin:8px 0 3px;font-weight:600;font-size:13px}.wL select{width:100%}.wL .seg{flex-wrap:wrap}.wR{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.wBill{border:1px solid var(--line);border-radius:8px;padding:10px}.wBill.hot{border-color:#e1306c}.wBill h3{margin:0 0 6px;font-size:15px}.wBill .ln{display:flex;justify-content:space-between;gap:6px;padding:3px 0;font-size:13px;border-bottom:1px dashed #eee}.wBill .ln span:first-child{color:#555}.wBill .tot{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:18px;color:#e1306c}@media(max-width:760px){.wGrid,.wR{grid-template-columns:1fr}}
 </style>
-</head>
+<style id="mkMonkey">/* 12/10 대표 「모바일도 몽키처럼」: 몽키 무선상담 배치 — 넓은 화면(1200px 이상)에서 A | B | 최종 세 칸 나란히, 위에 공통지원/선택약정 탭, 아래 별도청구금액 C */
+.mkTool{padding:6px 8px!important}.mkTool .acts{margin:0;display:flex;flex-wrap:wrap;gap:6px}.mkTool .note:empty{display:none}
+.mkTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 -6px}.mkTabs #method{grid-column:span 2;margin:0}.mkTabs #method button{font-size:15px;padding:10px;font-weight:700}.mkTabC{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:700;color:#555}
+.bdg.c{background:#2f9e44}
+.mkSep{grid-column:1/-1}.mkSepG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mkSepG>div{min-width:0}
+.mkFoot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--line);margin-top:10px;padding-top:8px;font-weight:700}.mkFoot b{font-size:20px}
+.mkChg{margin-top:6px}
+@media(min-width:1200px){.mk3{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+ .mk3>.mkFin{grid-column:auto!important;display:flex!important;flex-direction:column;gap:6px}.mk3>.mkFin>*{grid-column:auto!important;grid-row:auto!important}
+ .mk3>.mkFin>h2{order:-3}.mk3>.mkFin>#kCur{order:-2}.mk3>.mkFin>#blk{order:-4}.mk3>.mkSep{grid-column:1/-1}
+ .mk3>.mkFin>.big,.mk3>.mkFin>#kCur,.mk3>.mkFin>.finMon{width:100%;align-self:stretch}.mk3>.mkFin .kpi{width:auto}
+ .mk3>.mkCol{display:flex;flex-direction:column}.mk3>.mkCol>.mkFoot{margin-top:auto}}
+@media(max-width:1199px){.mkTabs{grid-template-columns:1fr}.mkTabs #method{grid-column:auto}.mkTabC{display:none}.mkSepG{grid-template-columns:1fr}}
+</style></head>
 <body>
 <header>
   <h1>판매 플래너</h1>
@@ -309,11 +322,20 @@ tr.sel td{background:#f1f3f6}
 </section>
 
 <div id="devInfo" class="card devInfo hide"></div>
+<section class="card mkTool"><div class="acts mkToolA">
+    <button class="btn pri" id="bImg">고객용 상담서 이미지 저장</button>
+    <button class="btn" id="bPa">🖨 구매 안내서 (A4)</button>
+    <button class="btn" id="bSj">통신사 서식지 출력</button>
+    <button class="btn" id="bRep" title="몽키·실제 청구와 금액이 다를 때">⚠ 몽키와 다름 신고</button>
+    <button class="btn" id="bTxt">상담 내용 문자로 복사</button>
+    <button class="btn" id="bSave">개통 저장 → 사후관리 등록</button>
+  </div><div class="note warn" id="reqMsg"></div><div class="note" id="actMsg"></div></section>
+<div class="mkTabs" id="mkTabs"><div class="seg" id="method"></div><div class="mkTabC">요금제 상담 · 최종 청구금액</div></div>
 <div class="mk3">
 <section class="card mkCol">
   <h2 class="mkH">단말구매내역 <span class="bdg a">A</span></h2>
   <div class="seg" id="jtype"></div>
-  <div class="seg" id="method" style="margin-top:6px"></div>
+  
   <table id="dev" class="cust-hide" style="margin-top:8px"></table>
   <label>추가지원금 <span class="note" id="supNote">(목표 마진을 넣으면 자동 · 아니면 직접 입력)</span></label><input type="number" step="1000" id="manual" placeholder="직접 입력">
   <div class="row2">
@@ -321,13 +343,14 @@ tr.sel td{background:#f1f3f6}
     <div><label>선납금 (원)</label><input type="number" step="1000" id="pre" value="0"><div class="seg sm" id="preMode" style="margin-top:6px"></div></div>
   </div>
   <label>할부</label><div class="seg" id="term"></div>
+<div class="mkFoot" id="mkFootA"><span>월 단말기 할부금</span><b>-</b></div>
 </section>
 
 <section class="card mkCol">
   <h2 class="mkH">요금내역 <span class="bdg b">B</span></h2>
   <label>요금제 <span class="note">· 처음엔 많이 팔린 요금제</span></label><input id="planQ" placeholder="요금제 이름 검색"><select id="plan" size="5" style="margin-top:6px"></select>
-  <label>변경할 요금제 <span class="note">(유지기간 이후 바꿀 요금제)</span></label><select id="plan2"></select>
-  <label>부가서비스</label><div class="seg" id="buga"></div><div id="bugaPick" class="sub hide" style="margin-top:6px"></div>
+  
+  
   <label>결합할인 <span class="note" id="cbName"></span></label><select id="cbOn"></select>
   <div id="cbBox" class="hide sub"><div class="row2">
     <div><label>휴대폰 회선 수 (이 회선 포함)</label><select id="cbN"></select></div>
@@ -344,10 +367,8 @@ tr.sel td{background:#f1f3f6}
     <div><label>프리미어 요금제 약정할인 <span class="note warn">7/31부터 신규 가입 불가</span></label><select id="lgPrem"><option value="">없음</option><option value="1">기존 약정 유지 고객 (월 5,250)</option></select></div></div>
   <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="dualOn" style="width:auto"> <span id="dualL">듀얼번호</span> <span class="note">월 8,800원 · 이 번호에는 약정·결합 할인 없음</span></label>
   <label>기타 할인 (월, 원) <span class="note">위에 없는 할인만</span></label><input type="number" step="100" id="disc" value="0">
-  <label>휴대폰보험 <span class="note">몽키 보험 목록 · 월 이용료 VAT 포함</span></label><div class="mdlW"><select id="insPick"></select><label class="note" style="display:flex;gap:4px;align-items:center;margin:0;white-space:nowrap"><input type="checkbox" id="insAll" style="width:auto"> 전체 보기</label></div>
-  <div class="note" id="insNote"></div>
-  <div class="row2 hide" id="insManW"><div><label>휴대폰보험 (상품명)</label><input id="insName" placeholder="예: T ALL 케어 플러스6 폴드"></div>
-    <div><label>보험 월 요금 (원, VAT 포함)</label><input type="number" step="100" id="insFee" value="0"></div></div>
+    
+  
   <label>세이브 (카드 선할인)</label><select id="svOn"><option value="">안 함</option><option value="1">세이브 사용</option></select>
   <div id="svBox" class="hide sub"><div class="row2">
     <div><label>카드 이름</label><input id="svName" maxlength="30" placeholder="예: OO카드 세이브"></div>
@@ -356,7 +377,7 @@ tr.sel td{background:#f1f3f6}
     <div><label>이자 연 (%) <span class="note">카드사 안내값</span></label><input type="number" step="0.1" id="svRate" placeholder="예: 5.9"></div>
     <div><label>월 포인트 상쇄 (원) <span class="note">선택</span></label><input type="number" step="1000" id="svPt" placeholder="0"></div></div>
     <div class="note" id="svNote"></div></div>
-  <label>유심 <span class="note">첫 달 별도 청구</span></label><select id="usim"><option value="">미정</option><option value="keep">기존 유심 사용 (0원)</option><option value="nano">Nano 유심 (7,700원)</option><option value="esim">eSIM (2,750원)</option><option value="agent">대리점 대납 (0원)</option></select>
+  
   <label>제휴카드 <span class="note">청구할인 · 할부형</span></label><select id="cdCard"></select>
   <div id="cdBox" class="hide sub"><div>
     <div id="cdOptW"><label>카드 조건</label><select id="cdOpt"></select></div>
@@ -364,6 +385,7 @@ tr.sel td{background:#f1f3f6}
     <div id="cdPromoW" class="hide"><label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="cdPromo" style="width:auto"> 신규 발급 프로모션 <span class="note" id="cdPromoTx"></span></label></div>
     <div id="cdManW"><label>할인율 카드 — 이번 달 할인액 (원, 카드사 기준)</label><input type="number" step="100" id="cdMan" value=""></div>
     <div id="cdFixW"><label id="cdFixL" style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="cdFixOn" style="width:auto"> 할인액 직접 입력 <span class="note">(정해진 금액 대신)</span></label><div id="cdFixIn" class="row2 hide"><div id="cdFixNameW"><label>카드 이름</label><input id="cdFixName" maxlength="30" placeholder="예: OO카드"></div><div><label>월 할인액 (원)</label><input type="number" step="100" id="cdFix" placeholder="0"></div></div></div><div class="note" id="cdNote"></div></div>
+<div class="mkFoot" id="mkFootB"><span>월 납부 요금</span><b>-</b></div>
 </section>
 
 <section class="card mkCol mkFin">
@@ -374,10 +396,14 @@ tr.sel td{background:#f1f3f6}
     <div class="kpi hot"><div class="l" id="kM1l">유지기간 동안 월 청구금액</div><div class="v" id="kM1"></div><div class="s" id="kM1s"></div></div>
     <div class="kpi"><div class="l" id="kM2l">유지기간 이후 월 청구금액</div><div class="v" id="kM2"></div><div class="s" id="kM2s"></div></div>
   </div>
+  <div class="mkChg"><label>변경시 요금제 <span class="note">(유지기간 이후)</span></label><select id="plan2"></select></div>
   <div class="cust-hide finMon"><div class="scroll"><table id="mon"></table></div><div class="note" id="monNote"></div></div>
   <div id="kCur" class="kCur"></div><div class="note" id="kKeep" style="margin-top:6px"></div><div class="note" id="kTot" style="margin-top:4px"></div>
   <div class="basis" id="kBasis"></div>
 </section>
+<section class="card mkCol mkSep" id="mkSep"><h2 class="mkH">별도청구금액 <span class="bdg c">C</span> <span class="note">유심 · 휴대폰보험 · 부가서비스</span></h2><div class="mkSepG"><div><label>유심 <span class="note">첫 달 별도 청구</span></label><select id="usim"><option value="">미정</option><option value="keep">기존 유심 사용 (0원)</option><option value="nano">Nano 유심 (7,700원)</option><option value="esim">eSIM (2,750원)</option><option value="agent">대리점 대납 (0원)</option></select></div><div><label>휴대폰보험 <span class="note">몽키 보험 목록 · 월 이용료 VAT 포함</span></label><div class="mdlW"><select id="insPick"></select><label class="note" style="display:flex;gap:4px;align-items:center;margin:0;white-space:nowrap"><input type="checkbox" id="insAll" style="width:auto"> 전체 보기</label></div>
+<div class="note" id="insNote"></div><div class="row2 hide" id="insManW"><div><label>휴대폰보험 (상품명)</label><input id="insName" placeholder="예: T ALL 케어 플러스6 폴드"></div>
+    <div><label>보험 월 요금 (원, VAT 포함)</label><input type="number" step="100" id="insFee" value="0"></div></div></div><div><label>부가서비스</label><div class="seg" id="buga"></div><div id="bugaPick" class="sub hide" style="margin-top:6px"></div></div></div></section>
 </div>
 <div id="finBar" class="finBar"><div class="fbI"><span>월 할부금</span><b id="fbP">-</b></div><div class="fbI hot"><span id="fbL1">유지기간 동안</span><b id="fbM1">-</b></div><div class="fbI"><span id="fbL2">유지기간 이후</span><b id="fbM2">-</b></div><button type="button" class="btn sm" id="fbGo">내역 ↓</button></div>
 <section class="card mkBottom">
@@ -395,19 +421,12 @@ tr.sel td{background:#f1f3f6}
   </div>
   <label>약속 (사은품·환급·케이스 등 고객에게 말한 것)</label><input id="iPromise" placeholder="예: 케이스+필름, 1개월 뒤 5만원 환급"><div id="promChips"></div>
   <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="iNoProm" style="width:auto"> 약속 없음</label>
-  <div class="note warn" id="reqMsg"></div>
-  <div class="acts">
-    <button class="btn pri" id="bImg">고객용 상담서 이미지 저장</button>
-    <button class="btn" id="bPa">🖨 구매 안내서 (A4)</button>
-    <button class="btn" id="bSj">통신사 서식지 출력</button>
-    <button class="btn" id="bRep" title="몽키·실제 청구와 금액이 다를 때">⚠ 몽키와 다름 신고</button>
-    <button class="btn" id="bTxt">상담 내용 문자로 복사</button>
-    <button class="btn" id="bSave">개통 저장 → 사후관리 등록</button>
-  </div>
+  
+  
   <div id="repBox" class="hide" style="margin-top:8px"><label>무엇이 다른가요? <span class="note">지금 상담 조건이 같이 보내집니다 · 고객 정보는 빼고 적어 주세요</span></label>
     <textarea id="repMemo" rows="3" placeholder="예: 몽키는 월 납부 81,750원인데 플래너는 82,000원 / 이 카드가 몽키 목록에 없음"></textarea>
     <button class="btn pri sm" id="repSend">신고 보내기</button> <button class="btn sm hide" id="repShare">카톡 등으로 보내기</button> <button class="btn sm hide" id="repCopy">내용 복사</button> <button class="btn sm" id="repCancel">취소</button></div>
-  <div class="note" id="actMsg"></div>
+  
   <h2 class="mkH" style="margin-top:14px">지켜야 할 조건과 안내 일정</h2><div class="tl" id="tl"></div>
 </section>
 
@@ -1519,7 +1538,10 @@ async function pullPortal(){const u=$('upd');u.textContent='· 업무포털에�
 try{if(new URLSearchParams(location.search).get('role')==='staff'){window.__forceStaff=true;setRole('staff')}}catch(e){}
 try{if(window.__FIELD){window.__forceStaff=true;setRole('staff');$('bRep').textContent='💬 피드백 보내기 (오류·의견)';$('bRep').title='틀린 금액, 불편한 점, 있었으면 하는 기능 무엇이든';$('repMemo').placeholder='예: 몽키는 월 81,750원인데 플래너는 82,000원 / 이 카드가 목록에 없음 / 이 버튼이 헷갈림';document.querySelector('#repBox label').firstChild.textContent='무엇이 틀렸거나 불편한가요? ';$('repSend').textContent='피드백 보내기';const a=document.createElement('a');a.href='./guide.html';a.target='_blank';a.className='meta';a.style.cssText='margin-left:8px;font-weight:600;color:#e6337a';a.textContent='📖 사용 설명서 · 시험 버전';$('upd').after(a)}}catch(e){}
 </script>
-<script>
+<script>/* 12/10 몽키 배치: A·B 아래 합계 줄 */
+(function(){const num=t=>+(String(t||'').replace(/[^0-9-]/g,''))||0;function foot(){try{const P=document.getElementById('kP'),M=document.getElementById('kM1');if(!P||!M)return;const a=num(P.textContent),m=num(M.textContent);
+ document.querySelector('#mkFootA b').textContent=P.textContent||'-';document.querySelector('#mkFootB b').textContent=(m?(m-a).toLocaleString('ko-KR')+'원':'-')}catch(e){}}
+ const mo=new MutationObserver(foot);['kP','kM1'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true})});foot()})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
