@@ -160,8 +160,15 @@ tr.sel td{background:#f1f3f6}
  .card{padding:6px 8px!important;border-radius:5px!important}
  .mkTop .mkRow{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,.8fr)!important;gap:6px!important}
  .mkTop label{display:none}
- .mk3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
- .mk3>.mkCol{height:calc(100vh - var(--topOff,100px));height:calc(100svh - var(--topOff,100px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .mk3{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ /* 12/10 대표: A·B 를 넓게 좌우로, 최종(A+B)은 그 아래 — 왼쪽 금액, 오른쪽 유지기간·변경 후 내역 */
+ .mk3>.mkFin{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4px 12px;align-items:start}
+ .mk3>.mkFin>*{grid-column:1/-1}
+ .mk3>.mkFin>.big{grid-column:1;grid-row:3}
+ .mk3>.mkFin>.finMon{grid-column:2;grid-row:3}
+ .mk3>.mkFin>#kTot{grid-row:4}
+ .mk3>.mkFin>#kBasis{grid-row:5}
+ /* 12/10 대표 「PC에서 칸 안 스크롤이 어색」: 칸마다 따로 스크롤하던 것을 없애고 화면 하나로 자연스럽게 스크롤 */
  .mk3 #dev .note{display:none}
  .mkFin .kpi{grid-template-columns:minmax(0,1fr) auto!important}.mkFin .kpi .v{white-space:nowrap}.mkFin .kpi .l{font-size:11.5px!important;line-height:1.25}
  .mkH{font-size:13px!important;padding-bottom:4px!important;margin-bottom:4px!important}
@@ -177,7 +184,7 @@ tr.sel td{background:#f1f3f6}
  .row2{gap:0 6px!important}
  .sub{padding-left:6px!important;margin-top:2px!important}
  /* 이름 | 값 한 줄 (몽키 방식) */
- .mk3 .fr{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:6px;margin:3px 0}
+ .mk3 .fr{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:6px;margin:3px 0}
  .mk3 .fr>label{margin:0!important;font-weight:600;color:#333;line-height:1.2}
  .mk3 .fr>.seg{margin:0!important}
  .mk3 .row2{display:block!important}
@@ -272,7 +279,6 @@ tr.sel td{background:#f1f3f6}
     <div id="cdPromoW" class="hide"><label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="cdPromo" style="width:auto"> 신규 발급 프로모션 <span class="note" id="cdPromoTx"></span></label></div>
     <div id="cdManW"><label>할인율 카드 — 이번 달 할인액 (원, 카드사 기준)</label><input type="number" step="100" id="cdMan" value=""></div>
     <div id="cdFixW"><label id="cdFixL" style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="cdFixOn" style="width:auto"> 할인액 직접 입력 <span class="note">(정해진 금액 대신)</span></label><div id="cdFixIn" class="row2 hide"><div id="cdFixNameW"><label>카드 이름</label><input id="cdFixName" maxlength="30" placeholder="예: OO카드"></div><div><label>월 할인액 (원)</label><input type="number" step="100" id="cdFix" placeholder="0"></div></div></div><div class="note" id="cdNote"></div></div>
-  <div class="cust-hide" style="margin-top:10px"><div class="scroll"><table id="mon"></table></div><div class="note" id="monNote"></div></div>
 </section>
 
 <section class="card mkCol mkFin">
@@ -283,6 +289,7 @@ tr.sel td{background:#f1f3f6}
     <div class="kpi hot"><div class="l">지속 청구금액 (유지기간 월 납부)</div><div class="v" id="kM1"></div><div class="s" id="kM1s"></div></div>
     <div class="kpi"><div class="l">변경시 청구금액</div><div class="v" id="kM2"></div><div class="s" id="kM2s"></div></div>
   </div>
+  <div class="cust-hide finMon"><div class="scroll"><table id="mon"></table></div><div class="note" id="monNote"></div></div>
   <div class="note" id="kTot" style="margin-top:8px"></div>
   <div class="basis" id="kBasis"></div>
 </section>
