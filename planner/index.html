@@ -273,6 +273,7 @@ tr.sel td{background:#f1f3f6}
 .paPg .fin{margin-top:4mm;border:2px solid #333;border-radius:2mm;padding:3mm 4mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;text-align:center}.paPg .fin b{display:block;font-size:15pt;margin-top:1mm}.paPg .fin .hot b{color:#c0392b}
 .paPg .tot{text-align:center;font-size:9.5pt;color:#444;margin-top:1.5mm}.paPg .nt{font-size:9pt;margin-top:3mm}.paPg .nt div{margin:.6mm 0}.paPg .sg{margin-top:6mm;display:flex;justify-content:space-between}.paPg .ft{margin-top:4mm;color:#777;font-size:8pt}
 @media print{body.paPrint>*{display:none!important}body.paPrint #paBox{display:block!important;position:static;background:none;overflow:visible}body.paPrint #paBar{display:none!important}body.paPrint .paPg{margin:0;box-shadow:none}}
+.kCur{margin-top:6px;padding:6px 10px;border:1px dashed #c9c9c9;border-radius:6px;font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.kCur b{font-size:15px}
 </style>
 </head>
 <body>
@@ -371,7 +372,7 @@ tr.sel td{background:#f1f3f6}
     <div class="kpi"><div class="l" id="kM2l">유지기간 이후 월 청구금액</div><div class="v" id="kM2"></div><div class="s" id="kM2s"></div></div>
   </div>
   <div class="cust-hide finMon"><div class="scroll"><table id="mon"></table></div><div class="note" id="monNote"></div></div>
-  <div class="note" id="kKeep" style="margin-top:6px"></div><div class="note" id="kTot" style="margin-top:4px"></div>
+  <div id="kCur" class="kCur"></div><div class="note" id="kKeep" style="margin-top:6px"></div><div class="note" id="kTot" style="margin-top:4px"></div>
   <div class="basis" id="kBasis"></div>
 </section>
 </div>
@@ -807,6 +808,9 @@ function compute(c){
  r.bg.forEach(b=>{const d=keepDate(open,b.cond);if(d){r.events.push({d,kind:'부가',text:`부가 「${b.name}」 유지 끝 (${b.cond})`,src:'',info:true});r.events.push({d:next(d),kind:'부가해지',text:`부가 「${b.name}」 해지 안내`,src:'',info:false})}});
  r.events.sort((a,b)=>a.d-b.d);
  const keepM=Math.max(0,Math.min(c.term,Math.round((r.fin-new Date(open))/864e5/30.44)));
+ /* 12/10 대표: 몽키 「당월 예상금액」 — 개통일~그 달 말일을 일할(월 청구금액 × 남은 날 ÷ 그 달 날수), 10원 미만 버림.
+    몽키 실측 12/10 개통 SK 폴드8 Ultra 1TB 선약 베스트109: 166,470 · 폴드8 1TB: 157,070 과 같음 */
+ {const o=new Date(open),dim=new Date(o.getFullYear(),o.getMonth()+1,0).getDate(),rem=dim-o.getDate()+1;r.curDays=rem;r.curDim=dim;r.curEnd=new Date(o.getFullYear(),o.getMonth(),dim);r.cur=Math.floor(r.m1*rem/dim/10)*10}
  r.keepM=keepM;r.total=r.m1*keepM+r.m2*(c.term-keepM)+c.pre+(c.preCash||0);
  return r}
 function ctxFromUI(over){const car=S.carrier;const c={car,jtype:S.jtype,method:S.method,term:S.term,buga:S.bugaMode!=='none',bugaPick:S.bugaMode==='pick'?Object.assign({},S.bugaPick):null,model:$('model').value,stor:storOf(car,$('model').value)?$('stor').value:undefined,plan:planById(car,$('plan').value),plan2:planById(car,$('plan2').value),dealer:S.dealer,picked:!!S.picked,manual:$('manual').value,pre:S.preMode==='마진'?0:(+$('pre').value||0),preCash:S.preMode==='마진'?(+$('pre').value||0):0,used:+$('used').value||0,save:$('svOn').value?{name:$('svName').value.trim().slice(0,30),amt:Math.max(0,+$('svAmt').value||0),term:+$('svTerm').value||36,rate:$('svRate').value===''?null:+$('svRate').value,pt:Math.max(0,+$('svPt').value||0)}:null,proxy:+$('proxy').value||0,disc:+$('disc').value||0,wf:$('wfOn').value,lgFam:$('lgFam').value==='1',lgPrem:$('lgPrem').value==='1',dual:$('dualOn').checked,mil:$('milOn').value==='1',insFee:+$('insFee').value||0,insName:$('insName').value.trim().slice(0,40),usim:$('usim').value,open:$('open').value||today(),
@@ -991,10 +995,10 @@ function run(){
  $('wrn').classList.toggle('hide',!(r.warn&&r.warn.length));$('wrn').innerHTML=(r.warn||[]).map(x=>`<div class="warn" style="font-size:13px">⚠ ${esc(x)}</div>`).join('');
  $('kBasis').textContent=`기준: ${r.basis}${r.sel?` · ${r.sel.dealer}`:''} ${c.method==='선약'&&c.term>24?' · 선택약정 25%는 25개월째 재약정을 가정한 금액':''} · 상담 기준 예상 금액이며 최종 금액은 개통 시 확정됩니다`;
  /* 12/10 대표: 몽키처럼 최종 칸은 「월」 금액 — 할부원금(총액)은 작게 */$('kP').textContent=won(r.im);$('kPs').textContent=`할부원금 ${won(r.P)} · ${c.term}개월`;
- $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';$('kM1l').textContent=`유지기간 ~${fmt(r.fin)}${r.finCode?' ('+r.finCode+')':''} 월 청구금액`;$('kM2l').textContent=`${fmt(next(r.fin))}부터 월 청구금액`;$('kKeep').innerHTML=`유지 기준 (${c.car==='SK'?'SK는 월 단위':CNAME[c.car]+'는 일 단위'}): `+r.keepWhy.map(x=>`${esc(x.t)} ${esc(keepTxt(x.k))} → ~${fmt(x.d)}`+(+x.d===+r.fin?' <b>← 이 날짜까지 유지</b>':'')).join(' · ');
+ $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';$('kCur').innerHTML=`<span>당월 예상금액 <span class="note">개통 ${fmt(new Date(c.open)).slice(5)} ~ ${fmt(r.curEnd).slice(5)} · ${r.curDays}일/${r.curDim}일 일할${r.usimFee?` · 유심 ${won(r.usimFee)} 별도`:''}</span></span><b>${won(r.cur)}${r.bunk.length?'+α':''}</b>`;$('kM1l').textContent=`유지기간 ~${fmt(r.fin)}${r.finCode?' ('+r.finCode+')':''} 월 청구금액`;$('kM2l').textContent=`${fmt(next(r.fin))}부터 월 청구금액`;$('kKeep').innerHTML=`유지 기준 (${c.car==='SK'?'SK는 월 단위':CNAME[c.car]+'는 일 단위'}): `+r.keepWhy.map(x=>`${esc(x.t)} ${esc(keepTxt(x.k))} → ~${fmt(x.d)}`+(+x.d===+r.fin?' <b>← 이 날짜까지 유지</b>':'')).join(' · ');
  $('kM2').textContent=won(r.m2);try{$('fbL1').textContent='~'+fmt(r.fin).slice(5);$('fbL2').textContent=fmt(next(r.fin)).slice(5)+'~';syncFinBar()}catch(e){}$('kM2s').textContent=c.plan2?c.plan2[1]:'';
  $('svNote').textContent=svTx(r.sv);{const el=document.getElementById('cdLite');if(el){const cd=cardOf(c);const L=cd&&cardKind(cd)!=='bill'?liteCalc(r.P,c.term):null;el.innerHTML=cd&&cardKind(cd)!=='bill'?(L?`<br>이 할부원금 ${won(r.P)}을 카드 라이트할부 ${c.term}개월(연 ${L.rt}%)로 내면: 월 ${won(L.pm)} (이자 포함) · 총 이자 ${won(L.it)}`+(L.rt!==r.rate?` <span class="warn">— 화면의 월 할부금은 통신사 할부(연 ${r.rate}%) 기준이라 다릅니다</span>`:' — 화면의 월 할부금과 같은 이율'):`<br>${c.term}개월 라이트할부 이율은 카드사에 확인하세요`):''}}$('svBox').classList.toggle('hide',!$('svOn').value);$('kTot').textContent=(r.sv?svTx(r.sv)+' / ':'')+`${c.term}개월 총 납부 예상 ${won(r.total)} (유지기간 약 ${r.keepM}개월 + 유지기간 이후 ${c.term-r.keepM}개월${c.pre||c.preCash?' + 선납':''})`+(r.usimFee?` · 첫 달 별도 청구: 유심 ${won(r.usimFee)} (1회)`:'')+(r.ins&&c.insName?` · 보험 ${c.insName}`:'');
- if(B){['kP','kM1','kM2'].forEach(id=>$(id).textContent='확인 필요');['kPs','kM1s','kM2s'].forEach(id=>$(id).textContent='');$('kTot').textContent='';$('kKeep').textContent='';}
+ if(B){['kP','kM1','kM2'].forEach(id=>$(id).textContent='확인 필요');['kPs','kM1s','kM2s'].forEach(id=>$(id).textContent='');$('kTot').textContent='';$('kKeep').textContent='';$('kCur').textContent='';}
  $('tl').innerHTML=`<div><b>${fmt(new Date(c.open))}</b><span>개통 · ${CNAME[c.car]} ${c.jtype} ${c.method} · ${esc(r.mo?r.mo.pet:'')}</span></div>`+
   r.events.map(e=>`<div><b>${fmt(e.d)}</b><span>${e.info?'':'→ '}${esc(e.text)} ${e.src?`<span class="note">${esc(e.src)}</span>`:''}${!e.info&&e.kind==='요금제변경'&&r.floorWarn?` <span class="warn">${KEEP.carrier[c.car].floor.toLocaleString()}원 미만 요금제라 차액정산 위약금 대상 — 더 높은 요금제를 고르세요</span>`:''}</span></div>`).join('')+
   `<div><b></b><span class="note">안내일 당일 사후관리 탭에 「오늘」로 뜹니다. 담당자가 직접 전화 / 고객 안내 문자 중 선택해 처리합니다.</span></div>`;
@@ -1052,6 +1056,7 @@ function custText(r){const c=r.c;const L=[];
  L.push(`출고가 ${won(r.price)}`+(r.gs?` / 공시지원금 ${won(r.gs)}`:'')+(r.sup?` / 추가지원 ${won(r.sup)}`:'')+(c.pre?` / 선납 ${won(c.pre)}`:'')+(c.preCash?` / 매장 현금 결제 ${won(c.preCash)} (할부원금과 별도)`:'')+(c.used?` / 중고반납 ${won(c.used)}`:'')+(r.sv?` / 세이브 ${won(r.sv.amt)}`:''));
  if(r.sv)L.push('  '+svTx(r.sv));
  L.push(`할부원금 ${won(r.P)} · ${c.term}개월 (월 할부금 ${won(r.im)}, 할부수수료 연 ${r.rate}% 포함)`);
+ L.push(`■ 당월 예상금액 (${fmt(new Date(c.open))} ~ ${fmt(r.curEnd)}, ${r.curDays}일 일할) ${won(r.cur)}${r.usimFee?` + 유심 ${won(r.usimFee)}`:''}`);
  L.push(`■ ${fmt(r.fin)}까지 요금제 유지${r.finCode?` (${keepTxt(r.finCode).split(' · ')[1]||''})`:''} — 월 납부 ${won(r.m1)}${r.bunk.length?' + 부가':''}`);
  L.push(`  요금제 ${c.plan?c.plan[1]:''}`+(r.bg.length?` / 부가 ${r.bg.map(b=>b.name).join(', ')}`:''));
   if(r.cb1||r.cd1||c.disc||r.wf1||r.mil1||r.fam1||r.prem1)L.push(`  할인 포함: `+[r.wf1?`복지할인 −${won(r.wf1)}`:'',r.mil1?`${MILN[c.car]} −${won(r.mil1)}`:'',r.fam1?`플러스플랜130 가족할인 −${won(r.fam1)}`:'',r.prem1?`프리미어 약정할인 −${won(r.prem1)}`:'',r.cb1?`결합 ${r.cbName} −${won(r.cb1)}`:'',r.cd1?`제휴카드 ${r.cdName} −${won(r.cd1)}(전월 실적 충족 시)`:'',c.disc?`기타 −${won(c.disc)}`:''].filter(Boolean).join(' / '));
@@ -1065,7 +1070,7 @@ function custText(r){const c=r.c;const L=[];
 function custSheet(r){const c=r.c;const I=info();
  return `<h3>${esc(r.mo?r.mo.pet:'')} ${esc(I.color)} 상담서</h3><div style="color:#6b6a66">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div>
  <div style="color:#6b6a66;font-size:13px">상담 ${esc(nowTx())} · 청춘대길 ${esc(I.store)} · 상담자 ${esc(I.who)} · 고객 ${esc(I.cust)}</div>
- <div class="bx"><div>할부원금<b>${won(r.P)}</b></div><div>유지기간 (~${fmt(r.fin)}) 월 납부<b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div>${fmt(next(r.fin))}부터 월 납부<b>${won(r.m2)}</b></div></div>
+ <div class="bx"><div>당월 예상 (${r.curDays}일 일할)<b>${won(r.cur)}</b></div><div>할부원금<b>${won(r.P)}</b></div><div>유지기간 (~${fmt(r.fin)}) 월 납부<b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div>${fmt(next(r.fin))}부터 월 납부<b>${won(r.m2)}</b></div></div>
  <table style="width:100%;border-collapse:collapse"><tr><td>출고가</td><td style="text-align:right">${won(r.price)}</td></tr>${r.gs?`<tr><td>공시지원금</td><td style="text-align:right">−${won(r.gs)}</td></tr>`:''}${r.sup?`<tr><td>추가지원금</td><td style="text-align:right">−${won(r.sup)}</td></tr>`:''}${c.pre?`<tr><td>선납금</td><td style="text-align:right">−${won(c.pre)}</td></tr>`:''}${c.preCash?`<tr><td>매장 현금 결제 (할부원금과 별도)</td><td style="text-align:right">${won(c.preCash)}</td></tr>`:''}${c.used?`<tr><td>중고폰 반납</td><td style="text-align:right">−${won(c.used)}</td></tr>`:''}${r.sv?`<tr><td>세이브 ${esc(r.sv.name)} (카드사 선할인)</td><td style="text-align:right">−${won(r.sv.amt)}</td></tr>`:''}
  <tr><td><b>할부원금</b></td><td style="text-align:right"><b>${won(r.P)}</b></td></tr>
  <tr><td>월 할부금 (${c.term}개월, 할부수수료 연 ${r.rate}% 포함)</td><td style="text-align:right">${won(r.im)}</td></tr>
@@ -1135,7 +1140,7 @@ function paSheet(r){const c=r.c,I=info(),mo=r.mo||{};const s=SPECS[devOf(mo.code
   <div style="margin:1.5mm 0">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div><table class="sp">${SP}</table></div></div>
  <div class="ab"><div><h2>Ⓐ 단말 구매 내역</h2><table>${A}</table></div><div><h2>Ⓑ 요금 내역</h2><table>${B}</table></div></div>
  <div class="fin"><div><span>월 단말 할부금 Ⓐ</span><b>${won(r.im)}</b></div><div class="hot"><span>${fmt(r.fin)}까지 월 청구금액<br><small>(요금제 유지기간)</small></span><b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div><span>${fmt(next(r.fin))}부터 월 청구금액<br><small>(요금제 변경 후)</small></span><b>${won(r.m2)}</b></div></div>
- ${r.sv?`<div class="tot"><b>${esc(svTx(r.sv))}</b></div>`:''}<div class="tot">${c.term}개월 총 납부 예상 ${won(r.total)}${r.usimFee?` · 첫 달 별도: 유심 ${won(r.usimFee)}`:''}</div>
+ ${r.sv?`<div class="tot"><b>${esc(svTx(r.sv))}</b></div>`:''}<div class="tot">당월 예상금액 (${fmt(new Date(c.open))} ~ ${fmt(r.curEnd)}, ${r.curDays}일 일할) <b>${won(r.cur)}</b>${r.usimFee?` + 유심 ${won(r.usimFee)}`:''}</div><div class="tot">${c.term}개월 총 납부 예상 ${won(r.total)}${r.usimFee?` · 첫 달 별도: 유심 ${won(r.usimFee)}`:''}</div>
  <div class="nt"><b>지켜야 할 조건 · 안내 일정</b><div>· <b>${fmt(r.fin)}까지 요금제 유지</b>${r.finCode?` (${esc(keepTxt(r.finCode).split(' · ')[1]||'')})`:''}</div>${r.events.filter(e=>!e.info).map(e=>`<div>· ${fmt(e.d)} ${esc(e.text.replace(' 안내',''))}</div>`).join('')}</div>
  <div class="nt"><b>약속</b><div>${esc(I.prom)}</div></div>
  <div class="sg"><div>위 내용을 안내받았습니다.</div><div>고객 확인 ______________ (서명)</div></div>
