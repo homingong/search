@@ -263,6 +263,7 @@ tr.sel td{background:#f1f3f6}
  .fbI b{font-size:19px;font-variant-numeric:tabular-nums}
  .fbI.hot b{color:var(--pink,#e6337a)}
 }
+.myset h3{font-size:13px;margin:14px 0 6px;color:#333}.myset .seg{margin:2px 0 6px}.myg{display:grid;grid-template-columns:80px 1fr;gap:4px 8px;align-items:center}.myg label{margin:0}#promChips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#promChips .btn{font-size:11.5px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -277,6 +278,7 @@ tr.sel td{background:#f1f3f6}
     <button data-t="v">비교 상담</button>
     <button data-t="f">맞춤 검색</button>
     <button data-t="a">사후관리</button>
+    <button data-t="m">⚙ 내 설정</button>
     <button data-t="s" class="admin-only staff-hide">설정</button>
     <button id="tView">고객용 보기</button>
   </div>
@@ -368,7 +370,7 @@ tr.sel td{background:#f1f3f6}
     <div><label>고객 구분 <span class="note">이름 일부·끝 4자리</span></label><input id="iCust" placeholder="예: 홍*동 1234"></div>
     <div><label>색상</label><input id="iColor" placeholder="예: 실버 섀도우"></div>
   </div>
-  <label>약속 (사은품·환급·케이스 등 고객에게 말한 것)</label><input id="iPromise" placeholder="예: 케이스+필름, 1개월 뒤 5만원 환급">
+  <label>약속 (사은품·환급·케이스 등 고객에게 말한 것)</label><input id="iPromise" placeholder="예: 케이스+필름, 1개월 뒤 5만원 환급"><div id="promChips"></div>
   <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="iNoProm" style="width:auto"> 약속 없음</label>
   <div class="note warn" id="reqMsg"></div>
   <div class="acts">
@@ -436,6 +438,32 @@ tr.sel td{background:#f1f3f6}
 </main>
 
 <!-- 설정 -->
+<main id="tab-m" class="one hide">
+<section class="card myset">
+  <h2>⚙ 내 설정 <span class="note">— 이 기기에만 저장됩니다. 플래너를 열 때마다 이 값으로 시작합니다</span></h2>
+  <h3>추가지원금</h3>
+  <div class="seg" id="myAuto"></div>
+  <div class="row2" id="myMgW"><div><label>내 목표 마진 (만원) <span class="note">비우면 회사 기준 마진</span></label><input type="number" step="0.5" id="myMg" placeholder="예: 10"></div></div>
+  <div class="note">「직접 입력」이면 추가지원금 칸이 비어서 시작하고, 넣은 만큼만 들어갑니다. 「자동」이면 목표 마진을 남기는 만큼 자동으로 채웁니다. 상담 중에는 언제든 직접 입력한 값이 우선합니다.</div>
+  <h3>상담 기본값</h3>
+  <div class="myg"><label>통신사</label><div class="seg" id="myCar"></div>
+  <label>가입유형</label><div class="seg" id="myJt"></div>
+  <label>지원방식</label><div class="seg" id="myMe"></div>
+  <label>할부</label><div class="seg" id="myTerm"></div>
+  <label>부가서비스</label><div class="seg" id="myBuga"></div>
+  <label>선납금</label><div class="seg" id="myPre"></div></div>
+  <h3>거래처</h3>
+  <div class="note">평소에는 추가지원이 가장 큰 거래처를 먼저 고릅니다. 통신사별로 먼저 고를 거래처를 정해 두면 그 거래처에 단가가 있을 때 그쪽으로 시작합니다 (없으면 가장 큰 곳).</div>
+  <div class="row2" id="myDl"></div>
+  <h3>약속 문구 즐겨쓰기</h3>
+  <label>한 줄에 하나씩 <span class="note">— 상담 화면 약속 칸 아래에 버튼으로 나와서 누르면 들어갑니다</span></label>
+  <textarea id="myProms" rows="4" placeholder="케이스+필름&#10;1개월 뒤 5만원 환급&#10;충전기 증정"></textarea>
+  <h3>매장 · 서식지</h3>
+  <div class="row2"><div><label>기본 매장</label><select id="myStore"></select></div><div><label>상담자</label><input id="myWho" placeholder="예: 김OO"></div>
+  <div><label>매장 전화 <span class="note">서식지에 들어감</span></label><input id="myTel"></div><div><label>매장 주소 <span class="note">서식지에 들어감</span></label><input id="myAddr"></div></div>
+  <div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="btn pri" id="mySave">저장</button><button class="btn" id="myReset">처음 값으로</button><span class="note" id="myMsg"></span></div>
+</section>
+</main>
 <main id="tab-s" class="one hide">
 <section class="card">
   <h2>설정 <span class="note" id="setNote"></span></h2>
@@ -520,6 +548,11 @@ function feeOf(car,name,m,plan){const k=car+'|'+name;
  return null}
 
 const S={carrier:'SK',jtype:'기변',method:'공시',term:24,buga:true,bugaMode:'all',bugaPick:{},dealer:null,mgOv:null,preMode:'할인'};
+/* 12/10 대표: 「내 설정」 — 추가지원금은 기본 직접 입력, 기본 할부·부가·선납·거래처·약속 문구·매장 정보를 이 기기에 저장 */
+const MY_DEF={supAuto:false,mg:'',carrier:'SK',jtype:'기변',method:'공시',term:24,bugaMode:'all',preMode:'할인',dealerFix:{SK:'',KT:'',LG:''},proms:[]};
+let MY=JSON.parse(JSON.stringify(MY_DEF));try{const o=JSON.parse(localStorage.getItem('planner.my')||'{}');Object.assign(MY,o);MY.dealerFix=Object.assign({SK:'',KT:'',LG:''},o.dealerFix||{})}catch(e){}
+function myApply(){Object.assign(S,{carrier:MY.carrier,jtype:MY.jtype,method:MY.method,term:+MY.term,bugaMode:MY.bugaMode,preMode:MY.preMode,dealer:null,picked:false})}
+myApply();
 /* ★ 2026-11-09 대표 「오류가 없는 안전한 플래너가 최우선」 — 모르면 숫자를 안 보여주고, 기준을 늘 같이 보여준다 */
 const STALE_H=48;   // 공지 확정 후 48시간이 지나면 금액을 막는다 (일요일 건너뛰기 감안)
 function basisDate(){let m;
@@ -675,8 +708,8 @@ function fillStor(){const sv=storOf(S.carrier,$('model').value);$('storW').class
  const k=S.carrier+'|'+$('model').value,keep=$('stor').dataset.k===k?$('stor').value:'';$('stor').innerHTML='<option value="">— 고르세요 —</option>'+sv.map((v,i)=>`<option value="${i}">${esc(v[0])} · ${won(v[1])}</option>`).join('');$('stor').value=keep;$('stor').dataset.k=k}
 function compute(c){
  const r={c};let mo=D.models[c.car+'|'+c.model];r.mo=mo;const p=c.plan,p2=c.plan2;
- r.mg=c.mgOv!=null?{v:c.mgOv,src:'이번 상담만'}:marginFor(c.car,c.model);r.list=dealers(c);
- r.sel=r.list.find(x=>x.dealer===c.dealer)||r.list[0]||null;
+ r.mg=c.mgOv!=null?{v:c.mgOv,src:c.mgSrc||'이번 상담만'}:marginFor(c.car,c.model);r.list=dealers(c);
+ r.sel=r.list.find(x=>x.dealer===c.dealer)||(c.prefDealer&&r.list.find(x=>x.dealer===c.prefDealer))||r.list[0]||null;
  r.price=mo?mo.price:0;r.gs=0;r.gsNote='';
  r.block=[];
  /* 12/9 26단계 — 아이폰 용량·갤럭시 S26 인상 출고가 (몽키 목록 기준). c.stor 가 undefined 면(찾기 화면) 단가표 출고가 */
@@ -692,7 +725,7 @@ function compute(c){
   r.gs=g||0;r.gsNote=p[4]+(r.newKey?(r.newKey==='MOM'?' · 몽키 공시':' · 인상 출고가 공시'):'');
   if(g==null)r.block.push(`공시지원금 정보 없음 (${c.jtype} · ${p[4]}) — 공시표 확인 전에는 안내하지 마세요`);
   else if(!g&&!r.gsOk0)r.block.push(`공시지원금 0원 (${c.jtype} · ${p[4]}) — 공시표 원문 확인 필요`)}
- if(c.manual!==''&&c.manual!=null){r.sup=+c.manual;r.supSrc='직접 입력'}else if(c.supManual&&r.sel){r.sup=0;r.supSrc='직접 입력 전 — 목표 마진을 넣으면 자동'}else if(r.sel){r.sup=Math.max(0,Math.floor(r.sel.sup*10)*1000);r.supSrc=r.sel.dealer+' 기준 자동'}else{r.sup=0;r.supSrc='단가 없음'}
+ if(c.manual!==''&&c.manual!=null){r.sup=+c.manual;r.supSrc='직접 입력'}else if(c.supManual&&r.sel){r.sup=0;r.supSrc='직접 입력 전'}else if(r.sel){r.sup=Math.max(0,Math.floor(r.sel.sup*10)*1000);r.supSrc=r.sel.dealer+' 기준 자동'}else{r.sup=0;r.supSrc='단가 없음'}
  r.raw=r.price-r.gs-r.sup-c.pre-c.used;r.P=Math.max(0,r.raw);
  r.realM=r.sel?(r.sel.R-r.sup/1e4)*0.85-CFG.fee-c.proxy/1e4+(c.preCash||0)/1e4:null;/* 12/10 대표: 선납금을 매장이 받으면(할부원금에 안 넣음) 고객 현금이라 부가세 없이 그대로 마진 */
  r.rate=c.term===24?CFG.r24:c.term===36?CFG.r36:(CFG.r48??CFG.r36);r.im=inst(r.P,c.term,r.rate);
@@ -744,7 +777,7 @@ function compute(c){
  r.keepM=keepM;r.total=r.m1*keepM+r.m2*(c.term-keepM)+c.pre+(c.preCash||0);
  return r}
 function ctxFromUI(over){const car=S.carrier;const c={car,jtype:S.jtype,method:S.method,term:S.term,buga:S.bugaMode!=='none',bugaPick:S.bugaMode==='pick'?Object.assign({},S.bugaPick):null,model:$('model').value,stor:storOf(car,$('model').value)?$('stor').value:undefined,plan:planById(car,$('plan').value),plan2:planById(car,$('plan2').value),dealer:S.dealer,picked:!!S.picked,manual:$('manual').value,pre:S.preMode==='마진'?0:(+$('pre').value||0),preCash:S.preMode==='마진'?(+$('pre').value||0):0,used:+$('used').value||0,proxy:+$('proxy').value||0,disc:+$('disc').value||0,wf:$('wfOn').value,lgFam:$('lgFam').value==='1',lgPrem:$('lgPrem').value==='1',dual:$('dualOn').checked,mil:$('milOn').value==='1',insFee:+$('insFee').value||0,insName:$('insName').value.trim().slice(0,40),usim:$('usim').value,open:$('open').value||today(),
- mgOv:S.mgOv,combo:$('cbOn').value?{car,k:$('cbOn').value,n:+$('cbN').value||1,net:$('cbNet').value,dist:$('cbDist').value,other:+$('cbOther').value||0,years:+$('cbYears').value||0}:null,
+ mgOv:S.mgOv!=null?S.mgOv:(MY.supAuto&&MY.mg!==''&&MY.mg!=null&&!isNaN(+MY.mg)?+MY.mg:null),mgSrc:S.mgOv==null&&MY.supAuto&&MY.mg!==''&&MY.mg!=null?'내 설정':'',prefDealer:(MY.dealerFix||{})[car]||'',combo:$('cbOn').value?{car,k:$('cbOn').value,n:+$('cbN').value||1,net:$('cbNet').value,dist:$('cbDist').value,other:+$('cbOther').value||0,years:+$('cbYears').value||0}:null,
  card:$('cdCard').value?{car,name:$('cdCard').value,opt:$('cdOpt').value,spend:+$('cdTier').value||0,man:+$('cdMan').value||0,promo:$('cdPromo').checked,fix:($('cdCard').value==='__man'||$('cdFixOn').checked)?(+$('cdFix').value||0):null,fixName:$('cdFixName').value.trim()}:null};return Object.assign(c,over||{})}
 
 /* ---------- 무선 상담 화면 ---------- */
@@ -871,7 +904,7 @@ function syncFinBar(){const f=id=>{const e=document.getElementById(id);return e?
  if('IntersectionObserver' in window){const k2=document.getElementById('kM2')||fin;new IntersectionObserver(es=>{es.forEach(e=>bar.classList.toggle('away',e.intersectionRatio>=0.99))},{threshold:[0,0.5,0.99,1]}).observe(k2)}})();
 let LAST=null;
 function run(){
- const c=ctxFromUI();/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=!document.body.classList.contains('staff')&&S.mgOv==null;const r=compute(c);LAST=r;if(r.sel)S.dealer=r.sel.dealer;
+ const c=ctxFromUI();/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=S.mgOv==null&&!MY.supAuto;$('supNote').textContent=c.supManual?'(직접 입력 · ⚙ 내 설정에서 자동으로 바꿀 수 있음)':(S.mgOv!=null?'(이번 상담 목표 마진으로 자동)':'(⚙ 내 설정 기준 자동)');const r=compute(c);LAST=r;if(r.sel)S.dealer=r.sel.dealer;
  renderBugaPick(c,r);{const dk=r&&r.mo?devOf(r.mo.code):'';if(dk!==DEV_LAST){DEV_CI=0;DEV_LAST=dk}}renderDev(r);
  const bm=marginFor(c.car,c.model);if(document.activeElement!==$('margin'))$('margin').value=S.mgOv==null?'':S.mgOv;$('margin').placeholder=`비움 · 기준 ${bm.v}만`;$('mSrc').textContent=S.mgOv==null?'(넣으면 추가지원금 자동)':'(이번 상담 · 추가지원금 자동)';$('manual').placeholder=c.supManual?'직접 입력':'자동';$('mgBtns').classList.remove('hide');$('mgBase').classList.toggle('hide',S.mgOv!=null);$('mgReset').classList.toggle('hide',S.mgOv==null);$('mgSave').classList.toggle('hide',!CAN_SET||S.mgOv==null);
  if(!r.list.length)$('rank').innerHTML='<tr><td>이 조건에 단가가 있는 거래처가 없습니다</td></tr>';
@@ -1096,8 +1129,30 @@ $('exVal').onchange=()=>{const k=$('exModel').value;if($('exVal').value==='')del
 
 /* ---------- 탭 ---------- */
 let CUR='c';
-function tab(t){CUR=t;['c','v','f','a','s'].forEach(x=>$('tab-'+x).classList.toggle('hide',x!==t));document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.className=b.dataset.t===t?'on':'');
- if(t==='c')run();if(t==='v')renderV();if(t==='f')renderF();if(t==='a')renderA();if(t==='s')fillSet()}
+/* ---------- 내 설정 ---------- */
+function mySeg(id,opts,key){const el=$(id);el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=String(MY_T[key])===String(v)?'on':'';b.onclick=()=>{MY_T[key]=v;fillMy(true)};el.appendChild(b)})}
+let MY_T=null;
+function fillMy(keep){if(!keep)MY_T=JSON.parse(JSON.stringify(MY));const T=MY_T;
+ mySeg('myAuto',[[false,'직접 입력 (기본)'],[true,'목표 마진으로 자동']],'supAuto');$('myMgW').classList.toggle('hide',!T.supAuto);if(!keep)$('myMg').value=T.mg==null?'':T.mg;
+ mySeg('myCar',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier');mySeg('myJt',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');mySeg('myMe',[['공시','공시'],['선약','선택약정']],'method');
+ mySeg('myTerm',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');mySeg('myBuga',[['all','필수 부가 전체 유치'],['pick','골라서'],['none','미유치']],'bugaMode');mySeg('myPre',[['할인','할인으로'],['마진','마진으로']],'preMode');
+ if(!keep){$('myDl').innerHTML=['SK','KT','LG'].map(car=>{const ds=[...new Set(D.cells.filter(x=>x[0]===car).map(x=>x[1]))].sort();return `<div><label>${CNAME[car]} 먼저 고를 거래처</label><select data-car="${car}"><option value="">추가지원 가장 큰 곳 (기본)</option>${ds.map(d=>`<option${T.dealerFix[car]===d?' selected':''}>${esc(d)}</option>`).join('')}</select></div>`}).join('');
+  $('myProms').value=(T.proms||[]).join('\n');
+  $('myStore').innerHTML=$('iStore').innerHTML;$('myStore').value=$('iStore').value;$('myWho').value=$('iWho').value;myLoadSj()}}
+function myLoadSj(){let s={};try{s=JSON.parse(localStorage.getItem('planner.sj.'+($('myStore').value||''))||'{}')}catch(e){}$('myTel').value=s.tel||'';$('myAddr').value=s.addr||''}
+$('myStore').addEventListener('change',myLoadSj);
+$('mySave').onclick=()=>{const T=MY_T;T.mg=$('myMg').value;T.term=+T.term;T.supAuto=T.supAuto===true||T.supAuto==='true';
+ $('myDl').querySelectorAll('select').forEach(x=>T.dealerFix[x.dataset.car]=x.value);T.proms=$('myProms').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30);
+ MY=JSON.parse(JSON.stringify(T));try{localStorage.setItem('planner.my',JSON.stringify(MY))}catch(e){}
+ const st=$('myStore').value;try{localStorage.setItem('planner.iStore',st);localStorage.setItem('planner.iWho',$('myWho').value);if(st)localStorage.setItem('planner.sj.'+st,JSON.stringify({tel:$('myTel').value,addr:$('myAddr').value}))}catch(e){}
+ $('iStore').value=st;$('iWho').value=$('myWho').value;
+ myApply();onCarrier();SEGS();renderProms();$('myMsg').textContent='저장했습니다 — 지금 상담에도 적용';setTimeout(()=>$('myMsg').textContent='',3000)};
+$('myReset').onclick=()=>{MY_T=JSON.parse(JSON.stringify(MY_DEF));MY_T.proms=MY.proms;fillMy(true);$('myMgW').classList.add('hide');$('myMg').value='';$('myDl').querySelectorAll('select').forEach(x=>x.value='');$('myMsg').textContent='처음 값으로 바꿨습니다 — 저장을 눌러야 적용';};
+function renderProms(){const el=$('promChips');el.innerHTML=(MY.proms||[]).map((p,i)=>`<button type="button" class="btn sm" data-i="${i}">+ ${esc(p)}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=MY.proms[+b.dataset.i];const v=$('iPromise').value.trim();if(v.split(/\s*,\s*/).includes(p))return;$('iPromise').value=v?v+', '+p:p;$('iPromise').dispatchEvent(new Event('input'))})}
+renderProms();
+function tab(t){CUR=t;['c','v','f','a','s','m'].forEach(x=>$('tab-'+x).classList.toggle('hide',x!==t));document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.className=b.dataset.t===t?'on':'');
+ if(t==='c')run();if(t==='v')renderV();if(t==='f')renderF();if(t==='a')renderA();if(t==='s')fillSet();if(t==='m')fillMy()}
 document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('tView').onclick=()=>{document.body.classList.toggle('cust');const c=document.body.classList.contains('cust');$('tView').className=c?'on':'';$('tView').textContent=c?'고객용 보기 끄기':'고객용 보기';if(c&&CUR==='s')tab('c')};
 onCarrier();run();
