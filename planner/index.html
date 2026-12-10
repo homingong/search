@@ -409,7 +409,7 @@ tr.sel td{background:#f1f3f6}
   
   
   
-  <label>제휴카드 <span class="note">청구할인 · 할부형</span></label><select id="cdCard"></select>
+  <label>청구할인카드 <span class="note">매달 요금에서 할인 · 몽키 청구할인 목록</span></label><select id="cdCard"></select>
   <div id="cdBox" class="hide sub"><div>
     <div id="cdOptW"><label>카드 조건</label><select id="cdOpt"></select></div>
     <div id="cdTierW"><label>전월 실적</label><select id="cdTier"></select></div></div>
@@ -697,7 +697,7 @@ function keepDate(open,cond){const d=new Date(open);if(!cond)return null;let m;
 const fmt=d=>d?`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`:'—';
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 /* 유지 조건을 말로: M+3 → 「M+3 · 개통월부터 3개월째 말일」, D+123 → 「D+123 · 개통일부터 123일」 */
-const svTx=sv=>!sv?'':!window.svShow?`세이브 ${won(sv.amt)} — 할부원금에서 차감`:(sv.pm==null?`세이브 ${won(sv.amt)} — 카드사 이자율 확인 필요`:`세이브 상환 (카드 청구 · 통신 요금과 별도) 월 ${won(sv.pm)} × ${sv.term}개월 · 이자 연 ${sv.rate}% · 총 이자 ${won(sv.it)}`+(sv.pt?` · 포인트 ${won(sv.pt)} 상쇄 시 월 ${won(sv.net)}`:''));
+const svTx=sv=>!sv?'':!window.svShow?`${(window.SVL?SVL():'세이브')} ${won(sv.amt)} — 할부원금에서 차감`:(sv.pm==null?`${(window.SVL?SVL():'세이브')} ${won(sv.amt)} — 카드사 이자율 확인 필요`:`${(window.SVL?SVL():'세이브')} 상환 (카드 청구 · 통신 요금과 별도) 월 ${won(sv.pm)} × ${sv.term}개월 · 이자 연 ${sv.rate}% · 총 이자 ${won(sv.it)}`+(sv.pt?` · 포인트 ${won(sv.pt)} 상쇄 시 월 ${won(sv.net)}`:''));
 const keepTxt=k=>{let m;if(!k)return'';if(m=String(k).match(/^M\+(\d+)/))return `M+${m[1]} · 개통월부터 ${m[1]}개월째 말일`;if(m=String(k).match(/^D\+(\d+)/))return `D+${m[1]} · 개통일부터 ${m[1]}일`;return k};
 const next=d=>{const x=new Date(d);x.setDate(x.getDate()+1);return x};
 function bugaRows(car,method,dealer){const seen=new Set();return (D.buga[dealer]||[]).filter(r=>{const k=r[0]+r[1];if(seen.has(k))return false;seen.add(k);
@@ -879,7 +879,7 @@ function compute(c){
    if(p2&&!(p2[2]>0))r.block.push(`변경 후 요금제 「${p2[1]}」 월정액 정보가 없습니다`);
    if(!r.sel&&(c.manual===''||c.manual==null))r.block.push('이 조건(모델·유형·구간)에 거래처 단가가 비어 있습니다 — 추가지원금을 계산할 수 없습니다');
    if(c.term===48&&!(CFG.ok48||{})[c.car])r.block.push(`${CNAME[c.car]} 48개월 할부 가능 여부·이율이 확인되지 않았습니다 — 설정에서 확인 후 체크`);
-   if(r.sv&&r.sv.rate==null&&window.svShow)r.warn.push('세이브 이자율(연 %)을 넣어야 월 상환액·이자가 나옵니다 — 카드사 안내값');
+   if(r.sv&&r.sv.rate==null&&window.svShow)r.warn.push((window.SVL?SVL():'세이브')+' 이자율(연 %)을 넣어야 월 상환액·이자가 나옵니다 — 카드사 안내값');
    if(r.bunk.length)r.block.push(`부가 월 요금 미확인: ${r.bunk.join(', ')} — 설정에서 입력해야 월 납부액이 맞습니다`);
    r.basis=basisText(); }
  // 유지 일정
@@ -948,7 +948,7 @@ function cardRate(x){const t=String(x.cond||'');const m=[...t.matchAll(/(\d{2})\
 const LITE_RATE={24:5.9,36:7.0};
 /* 월 청구액은 신한카드 원문 예시(50만·24개월 → 월 22,138원 · 총 이자 31,307원)와 같은 계산 */
 function liteCalc(P,n){const rt=LITE_RATE[n];if(!rt||!(P>0))return null;const i=rt/1200;const pm=P*i/(1-Math.pow(1+i,-n));return{rt,pm,it:pm*n-P}}
-function fillCard(keep){const car=S.carrier;const L=(DISC&&DISC.cards&&DISC.cards[car])||[];
+function fillCard(keep){const car=S.carrier;const L=(window.BILLF&&BILLF(car))||(DISC&&DISC.cards&&DISC.cards[car])||[];
  /* 12/10 현장: 청구할인카드와 할부형(라이트할부·장기할부) 카드를 나눠서 */
  {const el=$('cdCard'),k0=keep?el.value:'';const o=x=>`<option value="${esc(x.name)}"${x.ready?'':' disabled'}>${esc(x.name)}${x.ready?'':' (확인 중)'}</option>`;
   const G=[['bill','청구할인카드 — 매달 요금 할인'],['inst','할부형 카드 — 단말 할부를 카드로 결제할 때 할인'],['both','요금·할부 둘 다 되는 카드']];
@@ -1059,7 +1059,7 @@ function run(){
  $('dev').innerHTML=`<tr><td>출고가</td><td>${won(r.price)}</td></tr>`+
   (c.method==='공시'?`<tr><td>공시지원금 <span class="note">${esc(r.gsNote)}</span></td><td class="minus">${won(-r.gs)}</td></tr>`:'')+
   `<tr><td>추가지원금 <span class="note">${esc(r.supSrc)}</span></td><td class="minus">${won(-r.sup)}</td></tr>`+
-  (c.pre?`<tr><td>선납금</td><td class="minus">${won(-c.pre)}</td></tr>`:'')+(c.preCash?`<tr><td>선납금 <span class="note">매장이 받음 · 할부원금과 별도</span></td><td>${won(c.preCash)}</td></tr>`:'')+(c.used?`<tr><td>중고폰 반납</td><td class="minus">${won(-c.used)}</td></tr>`:'')+(r.sv?`<tr><td>세이브 ${esc(r.sv.name)} <span class="note">카드사 선할인 · 상환은 카드로 별도</span></td><td class="minus">${won(-r.sv.amt)}</td></tr>`:'')+
+  (c.pre?`<tr><td>선납금</td><td class="minus">${won(-c.pre)}</td></tr>`:'')+(c.preCash?`<tr><td>선납금 <span class="note">매장이 받음 · 할부원금과 별도</span></td><td>${won(c.preCash)}</td></tr>`:'')+(c.used?`<tr><td>중고폰 반납</td><td class="minus">${won(-c.used)}</td></tr>`:'')+(r.sv?`<tr><td>${(window.SVL?SVL():'세이브')} ${esc(r.sv.name)} <span class="note">${window.SVN?SVN(r.sv):'카드사 선할인 · 상환은 카드로 별도'}</span></td><td class="minus">${won(-r.sv.amt)}</td></tr>`:'')+
   `<tr class="tot"><td>할부원금</td><td>${won(r.P)}</td></tr>`+
   `<tr class="admin-only staff-hide"><td>이 조건일 때 현장 마진</td><td class="${r.realM!=null&&r.realM<r.mg.v-0.05?'minus':''}">${r.realM==null?'—':man(r.realM)}</td></tr>`+
   (r.raw<0?`<tr><td colspan=2 class="warn">지원이 기기값보다 ${won(-r.raw)} 큽니다 — 할부원금 0원으로 처리했습니다</td></tr>`:'');
@@ -1143,7 +1143,7 @@ function custText(r){const c=r.c;const L=[];
  const I=info();L.push(`[청춘대길 ${I.store} 상담 안내] ${nowTx()} · 상담자 ${I.who}`);
  L.push(`고객 ${I.cust} · 개통 예정일 ${fmt(new Date(c.open))}`);
  L.push(`${CNAME[c.car]} ${JT(c)} · ${r.mo?r.mo.pet:''} ${I.color} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · ${c.term}개월`);
- L.push(`출고가 ${won(r.price)}`+(r.gs?` / 공시지원금 ${won(r.gs)}`:'')+(r.sup?` / 추가지원 ${won(r.sup)}`:'')+(c.pre?` / 선납 ${won(c.pre)}`:'')+(c.preCash?` / 매장 현금 결제 ${won(c.preCash)} (할부원금과 별도)`:'')+(c.used?` / 중고반납 ${won(c.used)}`:'')+(r.sv?` / 세이브 ${won(r.sv.amt)}`:''));
+ L.push(`출고가 ${won(r.price)}`+(r.gs?` / 공시지원금 ${won(r.gs)}`:'')+(r.sup?` / 추가지원 ${won(r.sup)}`:'')+(c.pre?` / 선납 ${won(c.pre)}`:'')+(c.preCash?` / 매장 현금 결제 ${won(c.preCash)} (할부원금과 별도)`:'')+(c.used?` / 중고반납 ${won(c.used)}`:'')+(r.sv?` / ${(window.SVL?SVL():'세이브')} ${won(r.sv.amt)}`:''));
  if(r.sv)L.push('  '+svTx(r.sv));
  L.push(`할부원금 ${won(r.P)} · ${c.term}개월 (월 할부금 ${won(r.im)}, 할부수수료 연 ${r.rate}% 포함)`);
  L.push(`■ 당월 예상금액 (${fmt(new Date(c.open))} ~ ${fmt(r.curEnd)}, ${r.curDays}일 일할) ${won(r.cur)}${r.usimFee?` + 유심 ${won(r.usimFee)}`:''}`);
@@ -1161,7 +1161,7 @@ function custSheet(r){const c=r.c;const I=info();
  return `<h3>${esc(r.mo?r.mo.pet:'')} ${esc(I.color)} 상담서</h3><div style="color:#6b6a66">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div>
  <div style="color:#6b6a66;font-size:13px">상담 ${esc(nowTx())} · 청춘대길 ${esc(I.store)} · 상담자 ${esc(I.who)} · 고객 ${esc(I.cust)}</div>
  <div class="bx"><div>당월 예상 (${r.curDays}일 일할)<b>${won(r.cur)}</b></div><div>할부원금<b>${won(r.P)}</b></div><div>유지기간 (~${fmt(r.fin)}) 월 납부<b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div>${fmt(next(r.fin))}부터 월 납부<b>${won(r.m2)}</b></div></div>
- <table style="width:100%;border-collapse:collapse"><tr><td>출고가</td><td style="text-align:right">${won(r.price)}</td></tr>${r.gs?`<tr><td>공시지원금</td><td style="text-align:right">−${won(r.gs)}</td></tr>`:''}${r.sup?`<tr><td>추가지원금</td><td style="text-align:right">−${won(r.sup)}</td></tr>`:''}${c.pre?`<tr><td>선납금</td><td style="text-align:right">−${won(c.pre)}</td></tr>`:''}${c.preCash?`<tr><td>매장 현금 결제 (할부원금과 별도)</td><td style="text-align:right">${won(c.preCash)}</td></tr>`:''}${c.used?`<tr><td>중고폰 반납</td><td style="text-align:right">−${won(c.used)}</td></tr>`:''}${r.sv?`<tr><td>세이브 ${esc(r.sv.name)} (카드사 선할인)</td><td style="text-align:right">−${won(r.sv.amt)}</td></tr>`:''}
+ <table style="width:100%;border-collapse:collapse"><tr><td>출고가</td><td style="text-align:right">${won(r.price)}</td></tr>${r.gs?`<tr><td>공시지원금</td><td style="text-align:right">−${won(r.gs)}</td></tr>`:''}${r.sup?`<tr><td>추가지원금</td><td style="text-align:right">−${won(r.sup)}</td></tr>`:''}${c.pre?`<tr><td>선납금</td><td style="text-align:right">−${won(c.pre)}</td></tr>`:''}${c.preCash?`<tr><td>매장 현금 결제 (할부원금과 별도)</td><td style="text-align:right">${won(c.preCash)}</td></tr>`:''}${c.used?`<tr><td>중고폰 반납</td><td style="text-align:right">−${won(c.used)}</td></tr>`:''}${r.sv?`<tr><td>${(window.SVL?SVL():'세이브')} ${esc(r.sv.name)} (${window.SVN?SVN(r.sv):'카드사 선할인'})</td><td style="text-align:right">−${won(r.sv.amt)}</td></tr>`:''}
  <tr><td><b>할부원금</b></td><td style="text-align:right"><b>${won(r.P)}</b></td></tr>
  <tr><td>월 할부금 (${c.term}개월, 할부수수료 연 ${r.rate}% 포함)</td><td style="text-align:right">${won(r.im)}</td></tr>
  <tr><td>유지 요금제</td><td style="text-align:right">${esc(c.plan?c.plan[1]:'')} ${won(r.fee1*(1-r.dc))}</td></tr>
@@ -1216,7 +1216,7 @@ $('bImg').onclick=async()=>{if(!LAST||LAST.block.length||infoMiss().length)retur
 function paSheet(r){const c=r.c,I=info(),mo=r.mo||{};const s=SPECS[devOf(mo.code)];const g=k=>{if(!s)return'';const x=s.spec.find(a=>a[0]===k);return x?x[1]:''};
  const cols=s?((s.colors&&s.colors.length)?s.colors:(s.color?[{name:s.color,img:s.img}]:[])):[];const ci=Math.min(DEV_CI,Math.max(0,cols.length-1));const img=s?((cols[ci]&&cols[ci].img)||s.img):'';
  const row=(l,a,b)=>`<tr><td>${l}</td><td class="r">${a}</td>${b===undefined?'':`<td class="r">${b}</td>`}</tr>`;const neg=n=>n?'−'+won(n):'0원';
- const A=[row('출고가',won(r.price)),r.gs?row('공시지원금',neg(r.gs)):'',r.sup?row('추가지원금',neg(r.sup)):'',c.pre?row('선납금',neg(c.pre)):'',c.used?row('중고폰 반납',neg(c.used)):'',r.sv?row('세이브 '+esc(r.sv.name)+'<br><span class="pm">카드사 선할인</span>',neg(r.sv.amt)):'',
+ const A=[row('출고가',won(r.price)),r.gs?row('공시지원금',neg(r.gs)):'',r.sup?row('추가지원금',neg(r.sup)):'',c.pre?row('선납금',neg(c.pre)):'',c.used?row('중고폰 반납',neg(c.used)):'',r.sv?row((window.SVL?SVL():'세이브')+' '+esc(r.sv.name)+'<br><span class="pm">'+(window.SVN?SVN(r.sv):'카드사 선할인')+'</span>',neg(r.sv.amt)):'',
   row('<b>할부원금</b>','<b>'+won(r.P)+'</b>'),row(`할부 ${c.term}개월 · 연 ${r.rate}%`,''),row('<b>월 단말 할부금</b>','<b>'+won(r.im)+'</b>'),c.preCash?row('매장 현금 결제 (별도)',won(c.preCash)):''].join('');
  const t1=r.m1-r.im,t2=r.m2-r.im;
  const B=[`<tr><th></th><th class="r">~${fmt(r.fin)}</th><th class="r">${fmt(next(r.fin))}부터</th></tr>`,row('요금제',esc(c.plan?c.plan[1]:'')+'<br>'+won(r.fee1),esc(c.plan2?c.plan2[1]:'')+'<br>'+won(r.fee2)),
@@ -1650,6 +1650,47 @@ try{
  b.addEventListener('click',()=>{paintList();ov.classList.remove('hide');setTimeout(()=>$('bgQ').focus(),50)});
  const chk=()=>{if(mine.dataset.car!==car()){mine.dataset.car=car();paintMine()}};document.addEventListener('click',()=>setTimeout(chk,0),true);document.addEventListener('change',()=>setTimeout(chk,0),true);
  paintMine();
+})();</script><script id="LITE" type="application/json">{"SK": {"lbl": "라이트할부카드", "cards": [{"n": "T 라이트 KB국민카드", "d": "T 라이트 KB국민카드", "co": "국민", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 25000], [700000, 26000], [1000000, 27000]]], ["기본할인", [[300000, 8000], [700000, 12000], [1000000, 14000]]]]}, {"n": "T PREMIUM 삼성카드", "d": "T PREMIUM 삼성카드", "co": "삼성", "note": "", "g": [["프로모션 (최초 신규 발급)", [[800000, 35000], [1600000, 50000], [2500000, 70000]]], ["기본할인", [[800000, 25000], [1600000, 40000], [2500000, 60000]]]]}, {"n": "SK T나는혜택 삼성카드", "d": "T나는혜택 삼성카드", "co": "삼성", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 20000], [700000, 21000], [1200000, 22000]]], ["기본할인", [[300000, 7000], [700000, 10000], [1200000, 13000]]]]}, {"n": "T라이트 삼성카드", "d": "T 라이트 삼성카드", "co": "삼성", "note": "삼성 단말기 전용", "g": [["프로모션 (최초 신규 발급)", [[400000, 22000], [800000, 23000], [1200000, 24000]]], ["기본할인", [[400000, 10000], [800000, 15000], [1200000, 20000]]]]}, {"n": "현대카드 M Edition3 (통신할인형 2.0)", "d": "현대카드 M.Ed3 통신할인형 2.0", "co": "현대", "note": "", "g": [["프로모션 (최초 신규 발급)", [[500000, 29000], [1000000, 31000]]], ["기본할인", [[500000, 15000], [1000000, 25000]]]]}, {"n": "현대카드 M Edition3 (라이트할부형 2.0)", "d": "현대카드 M.Ed3 라이트 할부형 2.0", "co": "현대", "note": "", "g": [["프로모션 (최초 신규 발급)", [[500000, 29000], [1000000, 31000]]], ["기본할인", [[500000, 15000], [1000000, 25000]]]]}, {"n": "SK T&Life 신한카드", "d": "SKT T&Life 신한카드", "co": "신한", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 19000], [700000, 20000], [1200000, 21000]]], ["기본할인", [[300000, 6000], [700000, 8000], [1200000, 10000]]]]}, {"n": "신한카드 파인애플", "d": "신한카드 파인애플 (iPhone 전용)", "co": "신한", "note": "아이폰 전용", "g": [["프로모션 (최초 신규 발급)", [[300000, 22000], [700000, 24000]]], ["기본할인", [[300000, 10000], [700000, 15000]]]]}, {"n": "T라이트 신한카드", "d": "신한카드 T라이트", "co": "신한", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 22000], [700000, 24000]]], ["기본할인", [[300000, 10000], [700000, 15000]]]]}, {"n": "T라이트 카드", "d": "T라이트 롯데카드", "co": "롯데", "note": "", "g": [["프로모션 (최초 신규 발급)", [[500000, 35000], [1000000, 36000]]], ["기본할인", [[500000, 8000], [1000000, 10000]]]]}, {"n": "T라이트 우리카드", "d": "T라이트 우리카드", "co": "우리", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 21000], [800000, 26000], [1200000, 28000]]], ["기본할인", [[400000, 10000], [800000, 15000], [1200000, 20000]]]]}, {"n": "NH농협 T라이트카드", "d": "NH농협 T라이트 카드", "co": "농협", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 23000], [800000, 29000]]], ["기본할인", [[400000, 11000], [800000, 17000]]]]}]}, "KT": {"lbl": "슈퍼할부카드", "cards": [{"n": "KT 할부 Plus KB국민카드", "d": "KT 할부 Plus KB국민카드", "co": "국민", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 25000], [700000, 26000], [1000000, 27000]]], ["기본할인", [[300000, 8000], [700000, 12000], [1000000, 14000]]]]}, {"n": "KT 할부 S 삼성카드", "d": "KT 할부 S 삼성카드", "co": "삼성", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 22000], [800000, 23000], [1200000, 24000]]], ["기본할인", [[400000, 10000], [800000, 15000], [1200000, 20000]]]]}, {"n": "KT 삼성카드", "d": "KT 삼성카드", "co": "삼성", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 20000], [700000, 21000], [1200000, 22000]]], ["기본할인", [[300000, 7000], [700000, 10000], [1200000, 13000]]]]}, {"n": "현대카드 M Edition3 (통신할인형 2.0)", "d": "KT 현대카드M Edition3 (통신할인형2.0)", "co": "현대", "note": "", "g": [["프로모션 (최초 신규 발급)", [[500000, 29000], [1000000, 31000]]], ["기본할인", [[500000, 15000], [1000000, 25000]]]]}, {"n": "KT 가족만족 할부 신한카드", "d": "KT 가족만족 할부 신한카드", "co": "신한", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 25000], [700000, 27000]]], ["기본할인", [[300000, 10000], [700000, 15000]]]]}, {"n": "KT SUPER DC BC 바로카드", "d": "KT SUPER DC BC바로카드", "co": "BC", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 13000], [800000, 14000], [1200000, 15000]]], ["기본할인", [[400000, 5000], [800000, 7000], [1200000, 9000]]]]}, {"n": "KT 할부 롯데카드", "d": "KT 할부 롯데카드", "co": "롯데", "note": "", "g": [["프로모션 (최초 신규 발급)", [[500000, 35000], [1000000, 36000]]], ["기본할인", [[500000, 8000], [1000000, 10000]]]]}, {"n": "KT 36 Plus 우리카드", "d": "KT 36 Plus 우리카드", "co": "우리", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 21000], [800000, 26000], [1200000, 28000]]], ["기본할인", [[400000, 8000], [800000, 13000], [1200000, 18000]]]]}, {"n": "KT 할부 Plus NH농협카드", "d": "KT 할부 Plus NH농협카드", "co": "농협", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 22000], [800000, 24000], [1200000, 27000]]], ["기본할인", [[400000, 10000], [800000, 12000], [1200000, 15000]]]]}, {"n": "현대카드 M Edition3 (청구할인형 2.0)", "d": "KT 현대카드M Edition3 (청구할인형2.0)", "co": "현대", "note": "", "g": [["기본할인", [[1000000, 22000], [1500000, 40000]]]]}, {"n": "현대카드 M Edition3 (청구할인형)", "d": "KT 현대카드M Edition3 (청구할인형)", "co": "현대", "note": "", "g": [["기본할인", [[300000, 13000], [700000, 18000]]]]}, {"n": "KT Plus 우리카드", "d": "KT Plus 우리카드", "co": "우리", "note": "", "g": [["기본할인", [[400000, 10000], [800000, 15000], [1200000, 20000]]]]}]}, "LG": {"lbl": "장기할부카드", "cards": [{"n": "LGU+ 라이트할부 Ⅱ KB국민카드", "d": null, "co": "국민", "note": "", "g": [["몽키 목록 할인액 (신규 발급 프로모션 포함일 수 있음)", [[300000, 25000], [700000, 26000], [1000000, 27000]]]]}, {"n": "U+ 라이트 삼성카드", "d": null, "co": "삼성", "note": "", "g": [["몽키 목록 할인액 (신규 발급 프로모션 포함일 수 있음)", [[400000, 22000], [800000, 23000], [1200000, 24000]]]]}, {"n": "LG U+ 삼성카드", "d": "LG U⁺ 삼성카드", "co": "삼성", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 20000], [700000, 21000], [1200000, 22000]]], ["기본할인", [[300000, 7000], [700000, 10000], [1200000, 13000]]]]}, {"n": "현대카드 M Edition3 (통신할인형 2.0)", "d": "LG U⁺ 현대카드M Edition3 (통신할인형2.0)", "co": "현대", "note": "", "g": [["프로모션 (최초 신규 발급)", [[500000, 29000], [1000000, 31000]]], ["기본할인", [[500000, 15000], [1000000, 25000]]]]}, {"n": "LG U+ 스마트플랜 Plus 신한카드", "d": null, "co": "신한", "note": "", "g": [["몽키 목록 할인액 (신규 발급 프로모션 포함일 수 있음)", [[300000, 22000], [700000, 24000]]]]}, {"n": "LG U+ Bora 신한카드 BigPlus", "d": "LG U+ Bora 신한카드 BigPlus", "co": "신한", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 22000], [800000, 24000]]], ["기본할인", [[400000, 10000], [800000, 15000]]]]}, {"n": "LG U+ x LOCA 롯데카드", "d": "LG U⁺ X LOCA 롯데카드", "co": "롯데", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 21000], [700000, 22000], [1200000, 23000]]], ["기본할인", [[300000, 10000], [700000, 15000], [1200000, 20000]]]]}, {"n": "LG U+ x LOCA 라이트할부 롯데카드", "d": null, "co": "롯데", "note": "", "g": [["몽키 목록 할인액 (신규 발급 프로모션 포함일 수 있음)", [[500000, 34000], [1000000, 35000]]]]}, {"n": "U+Family 하나카드", "d": "LG U+ FAMILY 하나카드 (U+Family 하나카드)", "co": "하나", "note": "", "g": [["프로모션 (최초 신규 발급)", [[300000, 24000], [700000, 25000]]], ["기본할인", [[300000, 17000], [700000, 25000]]]]}, {"n": "LG U+ X 36 우리카드", "d": "LG U+ X 36 우리카드", "co": "우리", "note": "", "g": [["프로모션 (최초 신규 발급)", [[400000, 21000], [800000, 26000], [1200000, 28000]]], ["기본할인", [[400000, 8000], [800000, 13000], [1200000, 18000]]]]}, {"n": "LG U+ 애플리즘 신한카드", "d": null, "co": "신한", "note": "아이폰 전용", "g": [["몽키 목록 할인액 (신규 발급 프로모션 포함일 수 있음)", [[300000, 10000], [700000, 15000]]]]}, {"n": "더 심플 하나카드", "d": "더 심플 하나카드", "co": "하나", "note": "", "g": [["기본할인", [[300000, 10000], [800000, 15000]]]]}, {"n": "LG U+ X 우리카드", "d": "LG U+ X 우리카드", "co": "우리", "note": "", "g": [["기본할인", [[400000, 10000], [800000, 15000], [1200000, 20000]]]]}]}}</script><script id="BILLN" type="application/json">{"SK": ["SKT T&Life 신한카드", "T-economy KB국민카드", "T나는혜택 삼성카드", "현대카드 M.Ed3 통신할인형 2.0", "TELLO NE 롯데카드", "하나 CLUB SK(모바일)", "하나 CLUB SK(카드) 일반", "하나 CLUB SK(카드) LTE"], "KT": ["KT 삼성카드", "KT 현대카드M Edition3 (통신할인형2.0)", "KT 가족만족 DC 신한카드", "KT 으랏차차 신한카드", "KT DC 롯데카드", "KT DC Plus BC바로카드", "KT SUPER DC BC바로카드", "KT 36 Plus 우리카드", "KT 할부 Plus NH농협카드", "KT DC Plus KB국민카드", "KT 현대카드M Edition3 (청구할인형2.0)", "KT 현대카드M Edition3 (청구할인형)", "KT DC Plus 고객용 더 심플 하나카드", "KT Plus 우리카드", "olleh super DC IBK카드", "olleh Super DC iM뱅크카드", "KT 신한 체크카드", "KT멤버십×케이뱅크 더블혜택 체크카드"], "LG": ["LG U⁺ 삼성카드", "LG U⁺ 현대카드M Edition3 (통신할인형2.0)", "LG U+ Bora 신한카드 BigPlus", "U+ DC 롯데카드", "LG U⁺ X LOCA 롯데카드", "LG U+ FAMILY 하나카드 (U+Family 하나카드)", "LG U+ X 36 우리카드", "NH올원 LG U⁺ 카드", "LG U+ KB 심플라이트2 카드", "LG U+ 사장님 통할인 신한카드", "더 심플 하나카드", "LG U+ X 우리카드", "U+ KB국민 체크카드"]}</script>
+<style>.ltBox{margin:4px 0 6px}.ltBox .row2{display:grid;grid-template-columns:2fr 1fr;gap:6px}.ltBox label,#svBox label{margin-top:2px}.svChk{display:flex!important;gap:6px;align-items:center;font-weight:600}.svChk input{width:auto!important;height:auto!important;margin:0}.ltBox .note b{color:var(--acc)}#svOn optgroup{font-style:normal}</style>
+<script>/* 12/10 밤 대표: 몽키처럼 할부형 카드(A)와 청구할인카드(B)를 나눔 */
+(function(){const $=id=>document.getElementById(id);
+let LT={},BN={};try{LT=JSON.parse($('LITE').textContent);BN=JSON.parse($('BILLN').textContent)}catch(e){}
+const won=n=>(Math.round(+n||0)).toLocaleString('ko-KR')+'원';const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const car=()=>{try{return S.carrier}catch(e){return 'SK'}};
+window.BILLF=c=>{try{const all=(DISC&&DISC.cards&&DISC.cards[c])||[];const n=BN[c];if(!n||!n.length)return null;return n.map(x=>all.find(y=>y.name===x)).filter(Boolean)}catch(e){return null}};
+const isCard=()=>/^c\d+$/.test(($('svOn')||{}).value||'');
+const curCard=()=>{const v=($('svOn')||{}).value||'';if(!/^c\d+$/.test(v))return null;return ((LT[car()]||{}).cards||[])[+v.slice(1)]||null};
+window.SVL=()=>isCard()?((LT[car()]||{}).lbl||'할부카드'):'세이브';
+window.SVN=sv=>isCard()?`${sv&&sv.term||24}개월 할부 · 카드사 할부 할인`:'카드사 선할인 · 상환은 카드로 별도';
+const sel=$('svOn');if(!sel)return;const lab=sel.previousElementSibling;
+const nameIn=$('svName'),amtIn=$('svAmt'),nameW=nameIn&&nameIn.parentElement,amtL=amtIn&&amtIn.previousElementSibling;
+const box=document.createElement('div');box.id='ltBox';box.className='ltBox hide';
+box.innerHTML='<div class="row2"><div><label>전월 실적</label><select id="ltTier"></select></div><div><label>할인 기간</label><select id="ltM"><option value="24">24개월</option><option value="36">36개월</option></select></div></div><div class="note" id="ltTx"></div>';
+const sb=$('svBox');if(sb)sb.insertBefore(box,sb.firstChild);
+let man=false,lastCar=null;
+function rerun(){try{amtIn.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}try{if(typeof run==='function')run()}catch(e){}}
+function fill(){const c=car();lastCar=c;const L=LT[c]||{cards:[]};
+ if(lab)lab.innerHTML=`<span id="ltL">${esc(L.lbl||'세이브')}</span> <span class="note">할부금 일부를 카드로 결제 · 카드사 할인만큼 할부원금에서 차감</span>`;
+ const k=sel.value;sel.innerHTML='<option value="">미적용</option>'+(L.cards.length?`<optgroup label="${esc(L.lbl)} (몽키 목록)">`+L.cards.map((x,i)=>`<option value="c${i}">${esc(x.n)}${x.note?' · '+esc(x.note):''}</option>`).join('')+'</optgroup>':'')+'<optgroup label="기타"><option value="1">직접 입력 (목록에 없는 카드·세이브)</option></optgroup>';
+ sel.value=[...sel.options].some(o=>o.value===k)?k:''}
+function tiers(){const x=curCard();const t=$('ltTier');if(!x){t.innerHTML='';return}
+ t.innerHTML='<option value="">사용 금액을 선택해 주세요</option>'+x.g.map(([h,L],gi)=>`<optgroup label="${esc(h)}">`+L.map(([m,a],ti)=>`<option value="${gi}:${ti}">전월실적 ${won(m)} 이상 — 월 ${won(a)} 할인</option>`).join('')+'</optgroup>').join('')}
+function upd(fromUser){const x=curCard();const card=!!x;box.classList.toggle('hide',!card);
+ if(nameIn){nameIn.readOnly=card;if(nameW)nameW.classList.toggle('hide',card)}
+ if(amtL)amtL.innerHTML=card?'결제금액 (원) <span class="note">기본 = 총 할인액 · 할부원금에서 차감</span>':'세이브 금액 (원)';
+ if(!card){$('ltTx').textContent='';return}
+ if(nameIn)nameIn.value=x.n;
+ const tv=$('ltTier').value;const m=+$('ltM').value||24;const tm=$('svTerm');if(tm&&[...tm.options].some(o=>+o.value===m||+o.text===m))tm.value=String(m);
+ let a=0,lbl='';if(tv){const [gi,ti]=tv.split(':').map(Number);const g=x.g[gi];if(g&&g[1][ti]){a=g[1][ti][1];lbl=g[0]}}
+ const tot=a*m;if(!man)amtIn.value=tot?String(tot):'';
+ $('ltTx').innerHTML=(a?`<b>월 ${won(a)} × ${m}개월 = 총 ${won(tot)} 할인</b>${lbl?' · '+esc(lbl):''} · 결제금액만큼 할부원금에서 빠집니다`+(man?` <span class="warn">(결제금액 직접 수정함)</span>`:''):'<span class="warn">전월 실적을 고르면 할인액이 들어갑니다 (지금 0원)</span>')+(x.note?` · <span class="warn">${esc(x.note)}</span>`:'')+(x.d?'':' · <span class="warn">카드사 원문 확인 전 카드 — 몽키 목록 값</span>');
+ if(fromUser)rerun()}
+sel.addEventListener('change',()=>{man=false;tiers();const tm=$('ltM');try{const t=S.term;if(t===36||t===24)tm.value=String(t)}catch(e){}upd(true)});
+$('ltTier').addEventListener('change',()=>{man=false;upd(true)});$('ltM').addEventListener('change',()=>{man=false;upd(true)});
+if(amtIn)amtIn.addEventListener('input',e=>{if(e.isTrusted&&isCard()){man=true;upd(false)}});
+const chk=()=>{if(car()!==lastCar){sel.value='';if(amtIn)amtIn.value='';fill();man=false;tiers();upd(false);try{if(typeof fillCard==='function')fillCard(false)}catch(e){};rerun()}};
+document.addEventListener('click',()=>setTimeout(chk,0),true);document.addEventListener('change',()=>setTimeout(chk,0),true);
+fill();upd(false);try{if(typeof fillCard==='function'){fillCard(true);rerun()}}catch(e){}
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
