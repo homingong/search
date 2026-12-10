@@ -353,6 +353,7 @@ tr.sel td{background:#f1f3f6}
 
 <div id="devInfo" class="card devInfo hide"></div>
 <section class="card mkTool"><div class="acts mkToolA">
+    <button class="btn" id="bNew" title="지금 상담 입력을 모두 지우고 처음부터">🔄 새 상담 (초기화)</button>
     <button class="btn pri" id="bImg">고객용 상담서 이미지 저장</button>
     <button class="btn" id="bPa">🖨 구매 안내서 (A4)</button>
     <button class="btn" id="bSj">통신사 서식지 출력</button>
@@ -1691,6 +1692,83 @@ if(amtIn)amtIn.addEventListener('input',e=>{if(e.isTrusted&&isCard()){man=true;u
 const chk=()=>{if(car()!==lastCar){sel.value='';if(amtIn)amtIn.value='';fill();man=false;tiers();upd(false);try{if(typeof fillCard==='function')fillCard(false)}catch(e){};rerun()}};
 document.addEventListener('click',()=>setTimeout(chk,0),true);document.addEventListener('change',()=>setTimeout(chk,0),true);
 fill();upd(false);try{if(typeof fillCard==='function'){fillCard(true);rerun()}}catch(e){}
+})();</script><style>#bNew{border-color:var(--bad);color:var(--bad);font-weight:700}#bNew.arm{background:var(--bad);color:#fff}</style>
+<script>/* 12/10 대표: 새 상담(초기화) — 두 번 눌러야 지워짐 */
+(function(){const b=document.getElementById('bNew');if(!b)return;const t0=b.textContent;let tm=null;
+ b.addEventListener('click',()=>{if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더 누르면 지금 상담 입력이 모두 지워집니다';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('arm');b.textContent=t0},3000);return}
+  clearTimeout(tm);b.textContent='초기화 중…';
+  /* 브라우저가 다시 불러올 때 예전 값을 되살리지 않게 먼저 비움 */
+  try{document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.type==='checkbox'||e.type==='radio')e.checked=e.defaultChecked;else if(e.tagName==='SELECT'){[...e.options].forEach(o=>o.selected=o.defaultSelected)}else if(e.type!=='file'&&e.type!=='button'&&e.type!=='submit')e.value=e.defaultValue})}catch(e){}(window.__plReload||(()=>location.reload()))()});
+})();</script><script id="FAM" type="application/json">{"F976": ["갤럭시 Z 폴드8 Ultra", "삼성", "2026-08-07", "256GB"], "F971": ["갤럭시 Z 폴드8", "삼성", "2026-08-07", "256GB"], "F966": ["갤럭시 Z 폴드7", "삼성", "2025-07-25", "256GB"], "F776": ["갤럭시 Z 플립8", "삼성", "2026-08-07", "256GB"], "F766": ["갤럭시 Z 플립7", "삼성", "2025-07-25", "256GB"], "F761": ["갤럭시 Z 플립7 FE", "삼성", "2025-07-25", "256GB"], "F741": ["갤럭시 Z 플립6", "삼성", "2024-07-19", "256GB"], "S948": ["갤럭시 S26 Ultra", "삼성", "2026-02-20", "256GB"], "S947": ["갤럭시 S26+", "삼성", "2026-02-20", "256GB"], "S942": ["갤럭시 S26", "삼성", "2026-02-20", "256GB"], "S741": ["갤럭시 S26 FE", "삼성", "2026-09-04", ""], "S938": ["갤럭시 S25 Ultra", "삼성", "2025-02-07", "256GB"], "S936": ["갤럭시 S25+", "삼성", "2025-02-07", "256GB"], "S931": ["갤럭시 S25", "삼성", "2025-02-07", "256GB"], "S937": ["갤럭시 S25 엣지", "삼성", "2025-05-21", "256GB"], "S731": ["갤럭시 S25 FE", "삼성", "2025-09-04", ""], "S918": ["갤럭시 S23 Ultra", "삼성", "2023-02-17", "256GB"], "A576": ["갤럭시 퀀텀7", "삼성", "2026-04-01", ""], "A566": ["갤럭시 퀀텀6", "삼성", "2025-04-01", ""], "A376": ["갤럭시 A37", "삼성", "2026-03-01", ""], "A366": ["갤럭시 A36", "삼성", "2025-03-01", ""], "A276": ["갤럭시 점프5", "삼성", "2026-03-01", ""], "M366": ["갤럭시 점프4", "삼성", "2025-02-01", ""], "A185": ["갤럭시 A18", "삼성", "2026-03-01", ""], "A175": ["갤럭시 A17", "삼성", "2025-09-01", ""], "A165": ["갤럭시 A16", "삼성", "2024-12-01", ""], "A176": ["갤럭시 버디5", "삼성", "2026-03-01", ""], "A166": ["갤럭시 버디4", "삼성", "2025-03-01", ""], "A156": ["갤럭시 버디3", "삼성", "2024-03-01", ""], "M176": ["갤럭시 와이드9", "삼성", "2026-03-01", ""], "M166": ["갤럭시 와이드8", "삼성", "2025-03-01", ""], "X236": ["갤럭시 탭 A11+", "기타", "2025-11-01", ""], "IP18PM": ["아이폰18 프로맥스", "애플", "2026-09-18", ""], "IP18P": ["아이폰18 프로", "애플", "2026-09-18", ""], "IPD": ["아이폰 DUO", "애플", "2026-10-23", ""], "IP17": ["아이폰17", "애플", "2025-09-19", ""], "IP17PM": ["아이폰17 프로맥스", "애플", "2025-09-19", ""], "IP17P": ["아이폰17 프로", "애플", "2025-09-19", ""], "IP17E": ["아이폰17e", "애플", "2026-02-27", ""], "IPA": ["아이폰 에어", "애플", "2025-09-19", ""], "IP16PM": ["아이폰16 프로맥스", "애플", "2024-09-20", ""], "IP16P": ["아이폰16 프로", "애플", "2024-09-20", ""], "IP16PL": ["아이폰16 플러스", "애플", "2024-09-20", ""], "IP16": ["아이폰16", "애플", "2024-09-20", ""], "IP16E": ["아이폰16e", "애플", "2025-02-28", ""], "IP15PM": ["아이폰15 프로맥스", "애플", "2023-10-13", ""], "IP15P": ["아이폰15 프로", "애플", "2023-10-13", ""], "IP15PL": ["아이폰15 플러스", "애플", "2023-10-13", ""], "L505": ["갤럭시 워치 (SM-L505N)", "기타", "", ""], "L335": ["갤럭시 워치 (SM-L335N)", "기타", "", ""], "L325": ["갤럭시 워치 (SM-L325N)", "기타", "", ""], "Z2339": ["클래식 폴더", "기타", "2025-03-25", ""], "M150": ["ZEM폰 포켓몬 에디션3", "기타", "2024-12-27", ""], "M130": ["시나모롤 키즈폰", "기타", "2024-01-10", ""], "M140": ["스타일폴더2", "기타", "2025-01-24", ""]}</script>
+<style>
+.mdlW:has(#mpW){display:block!important}.mpW{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.mpW .seg{flex:0 0 auto;display:flex}.mpW .seg button{white-space:nowrap}
+.mpW .seg.sm button{padding:4px 8px}
+.mpW select,.mpW input{width:auto}
+#mpFam{min-width:0;flex:1 1 300px}#mpCap{flex:0 0 210px}#mpSort{flex:0 0 120px}#modelQ{flex:0 1 140px;min-width:90px}
+.mpHide{display:none!important}#mpCap.multi{border-color:var(--acc);font-weight:700}#mpCap.need{border-color:var(--bad);color:var(--bad)}
+</style>
+<script>/* 12/10 대표: 모델명 하나 + 오른쪽 용량 · 제조사별 · 정렬 */
+(function(){const $=id=>document.getElementById(id);const ms=$('model');if(!ms)return;
+let FAM={};try{FAM=JSON.parse($('FAM').textContent)}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>(Math.round(+n||0)).toLocaleString('ko-KR')+'원',man=n=>((+n||0)/1e4).toFixed(1)+'만';
+const car=()=>{try{return S.carrier}catch(e){return 'SK'}};
+let MK='전체',SORT='new';try{const o=JSON.parse(localStorage.getItem('planner.mpick')||'{}');if(o.mk)MK=o.mk;if(o.sort)SORT=o.sort}catch(e){}
+const save=()=>{try{localStorage.setItem('planner.mpick',JSON.stringify({mk:MK,sort:SORT}))}catch(e){}};
+/* 단가표 모델 → 기본 코드 · 용량 */
+function parse(m){let id=m.id;const special=/[-_](MOM|KP|UM|UC)$/i.test(id)||/^A1(65|75)L$/.test(id);
+ let cap='';const mm=id.match(/_(1T|512G|256G|128G)$/);if(mm){cap=mm[1]==='1T'?'1TB':mm[1].replace('G','GB');id=id.slice(0,-mm[0].length)}
+ let base=id.replace(/_계열$/,'');if(base==='IP_DUO')base='IPD';base=base.replace(/^AT-/,'');
+ const k=(base.match(/^IP[0-9A-Z]*/)||base.match(/^[A-Z]+\d+/)||[base])[0];
+ const f=FAM[k];return {key:special?'P:'+(m.pet||id):k,f:special?null:f,cap};}
+function fams(){const c=car();let all=[];try{all=modelsOf(c)}catch(e){}const G={};
+ all.forEach(m=>{const p=parse(m);const pet=(m.pet&&m.pet!==m.id)?m.pet:(m.code||m.id);
+  const name=p.f?p.f[0]:pet;const mk=/키즈/.test(name)?'기타':p.f?p.f[1]:(/^IP/.test(m.id)?'애플':/^SM-/.test(m.code||'')?'삼성':'기타');
+  const g=G[p.key]||(G[p.key]={key:p.key,name,mk,rel:p.f?p.f[2]:'',v:[]});
+  let sv=null;try{sv=storOf(c,m.id)}catch(e){}
+  const capB=p.cap||(p.f&&p.f[3])||((m.code||'').match(/(\d+)\s*(GB|G|TB|T)\b/i)?(m.code.match(/(\d+)\s*(GB|G|TB|T)\b/i)[1]+(/T/i.test(m.code.match(/(\d+)\s*(GB|G|TB|T)\b/i)[2])?'TB':'GB')):'');
+  if(sv&&sv.length)sv.forEach((x,i)=>{const lb=/^\d/.test(x[0])?x[0].replace(/G$/,'GB').replace(/G /,'GB '):((capB?capB+' ':'')+x[0]);g.v.push({id:m.id,s:String(i),lb,price:x[1]})});
+  else g.v.push({id:m.id,s:'',lb:capB||'기본',price:m.price})});
+ const cs=l=>{const n=parseFloat(l)||0;return (/TB/.test(l)?n*1024:n)};
+ const L=Object.values(G);L.forEach(g=>{const seen={};g.v.forEach(v=>{seen[v.lb]=(seen[v.lb]||0)+1});g.v.forEach(v=>{if(seen[v.lb]>1)v.lb+=' ('+v.id+')'});g.v.sort((a,b)=>cs(a.lb)-cs(b.lb)||a.price-b.price);g.min=Math.min(...g.v.map(x=>x.price));g.max=Math.max(...g.v.map(x=>x.price))});
+ return L}
+function sorted(L){const by={new:(a,b)=>(b.rel||'0').localeCompare(a.rel||'0')||b.max-a.max,hi:(a,b)=>b.max-a.max,lo:(a,b)=>a.min-b.min,name:(a,b)=>a.name.localeCompare(b.name,'ko')}[SORT]||(()=>0);return L.slice().sort(by)}
+function hit(g,q){if(!q)return true;const n=s=>String(s||'').toLowerCase().replace(/\s/g,'');const Q=n(q);if(n(g.name).includes(Q))return true;
+ try{const all=modelsOf(car());return g.v.some(v=>{const m=all.find(x=>x.id===v.id);return m&&mHit(m,q)})}catch(e){return false}}
+/* 화면 만들기 */
+const mdl=ms.closest('.mdlW')||ms.parentElement;const q=$('modelQ');
+const w=document.createElement('div');w.className='mpW';w.id='mpW';
+w.innerHTML='<div class="seg sm" id="mpMk"></div><select id="mpSort" title="정렬"><option value="new">최신순</option><option value="hi">출고가 높은순</option><option value="lo">출고가 낮은순</option><option value="name">이름순</option></select><select id="mpFam"></select><select id="mpCap" title="용량"></select>';
+mdl.appendChild(w);if(q)w.insertBefore(q,$('mpFam'));
+ms.classList.add('mpHide');const sw=$('storW');if(sw)sw.classList.add('mpHide');
+const lab=mdl.parentElement&&mdl.parentElement.querySelector('label');if(lab)lab.innerHTML='모델 <span class="note">제조사 · 정렬 · 모델 · 용량</span>';
+$('mpSort').value=SORT;
+let LIST=[],busy=false;
+function mkBtns(){$('mpMk').innerHTML=['전체','삼성','애플','기타'].map(k=>`<button type="button" data-k="${k}" title="${k==='기타'?'키즈폰·폴더폰·워치·태블릿':''}" class="${k===MK?'on':''}">${k}</button>`).join('');
+ $('mpMk').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();MK=b.dataset.k;save();mkBtns();render(true)})}
+function cur(){const id=ms.value;const st=$('stor')?$('stor').value:'';for(const g of LIST){const v=g.v.find(x=>x.id===id&&(x.s===''||x.s===st));if(v)return {g,v}}for(const g of LIST){const v=g.v.find(x=>x.id===id);if(v)return {g,v:null}}return null}
+function render(pick){LIST=fams();const qq=q?q.value.trim():'';let L=sorted(LIST).filter(g=>(MK==='전체'||g.mk===MK)&&hit(g,qq));
+ const c=cur();const fs=$('mpFam');
+ fs.innerHTML=L.length?L.map(g=>`<option value="${esc(g.key)}">${g.mk==='기타'||MK!=='전체'?'':(g.mk==='애플'?'[애플] ':'[삼성] ')}${esc(g.name)} · ${g.min===g.max?man(g.min):man(g.min)+'~'+man(g.max)}</option>`).join(''):'<option value="">찾는 모델 없음</option>';
+ if(c&&L.some(g=>g.key===c.g.key))fs.value=c.g.key;else if(pick&&L.length){fs.value=L[0].key;choose(L[0],null);return}
+ caps()}
+function caps(){const g=LIST.find(x=>x.key===$('mpFam').value);const cs=$('mpCap');if(!g){cs.innerHTML='';return}
+ const c=cur();const multi=g.v.length>1;
+ cs.innerHTML=(c&&c.g.key===g.key&&!c.v&&multi?'<option value="">— 용량 고르세요 —</option>':'')+g.v.map((v,i)=>`<option value="${i}">${esc(v.lb)} · ${won(v.price)}</option>`).join('');
+ if(c&&c.g.key===g.key&&c.v)cs.value=String(g.v.indexOf(c.v));cs.disabled=!multi;cs.classList.toggle('multi',multi);cs.classList.toggle('need',!!(c&&c.g.key===g.key&&!c.v&&multi))}
+function fire(el){['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})))}
+function choose(g,v){/* 용량이 여럿이면 가장 작은 용량을 먼저 고름 — 단, 기존/인상 출고가가 갈리는 모델은 직접 고르게(안전) */if(!v&&!g.v.some(x=>/인상/.test(x.lb)))v=g.v[0];
+ busy=true;try{const tgt=v||g.v[0];if(ms.value!==tgt.id){ms.value=tgt.id;fire(ms)}
+  const st=$('stor');if(st){if(v&&v.s!==''){st.value=v.s;fire(st)}else if(!v){st.value='';fire(st)}}}finally{busy=false}
+ caps()}
+$('mpFam').addEventListener('change',e=>{e.stopPropagation();const g=LIST.find(x=>x.key===$('mpFam').value);if(g)choose(g,null)});
+$('mpCap').addEventListener('change',e=>{e.stopPropagation();const g=LIST.find(x=>x.key===$('mpFam').value);const i=$('mpCap').value;if(g&&i!=='')choose(g,g.v[+i])});
+$('mpSort').addEventListener('change',e=>{e.stopPropagation();SORT=$('mpSort').value;save();render(false)});
+if(q)q.addEventListener('input',()=>setTimeout(()=>render(true),0));
+let last='';const sync=()=>{if(busy)return;const k=car()+'|'+ms.value+'|'+($('stor')?$('stor').value:'')+'|'+ms.options.length;if(k!==last){last=k;render(false)}};
+document.addEventListener('click',()=>setTimeout(sync,0),true);document.addEventListener('change',()=>setTimeout(sync,0),true);
+window.mpRender=()=>{last='';sync()};
+mkBtns();render(false);
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
