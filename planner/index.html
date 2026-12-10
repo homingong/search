@@ -361,11 +361,11 @@ tr.sel td{background:#f1f3f6}
     <div class="kpi"><div class="l" id="kM2l">유지기간 이후 월 청구금액</div><div class="v" id="kM2"></div><div class="s" id="kM2s"></div></div>
   </div>
   <div class="cust-hide finMon"><div class="scroll"><table id="mon"></table></div><div class="note" id="monNote"></div></div>
-  <div class="note" id="kTot" style="margin-top:8px"></div>
+  <div class="note" id="kKeep" style="margin-top:6px"></div><div class="note" id="kTot" style="margin-top:4px"></div>
   <div class="basis" id="kBasis"></div>
 </section>
 </div>
-<div id="finBar" class="finBar"><div class="fbI"><span>월 할부금</span><b id="fbP">-</b></div><div class="fbI hot"><span>유지기간 동안</span><b id="fbM1">-</b></div><div class="fbI"><span>유지기간 이후</span><b id="fbM2">-</b></div><button type="button" class="btn sm" id="fbGo">내역 ↓</button></div>
+<div id="finBar" class="finBar"><div class="fbI"><span>월 할부금</span><b id="fbP">-</b></div><div class="fbI hot"><span id="fbL1">유지기간 동안</span><b id="fbM1">-</b></div><div class="fbI"><span id="fbL2">유지기간 이후</span><b id="fbM2">-</b></div><button type="button" class="btn sm" id="fbGo">내역 ↓</button></div>
 <section class="card mkBottom">
   <h2 class="mkH">상담 정보 · 약속 <span class="note">— 상담서·안내 기록에 들어갑니다 (필수)</span></h2>
   <div class="admin-only staff-hide row2 mgRow">
@@ -486,6 +486,7 @@ tr.sel td{background:#f1f3f6}
     <div><label>48개월 할부 가능 통신사 (확인한 곳만 체크)</label><div class="seg" id="s48"></div></div>
     <div><label>원문에 조건 없는 거래처 요금제 유지 — 공시 (일)</label><input type="number" id="sKeepG"></div>
     <div><label>원문에 조건 없는 거래처 요금제 유지 — 선약 (일)</label><input type="number" id="sKeepS"></div>
+    <div><label>추가지원금 받으면 요금제 유지 (일) <span class="note">통신사 규정이 없을 때 · 기본 183일(6개월)</span></label><input type="number" id="sKeepSup"></div>
   </div>
   <label>모델별 마진 예외 (모델 선택 후 금액, 비우면 삭제)</label>
   <div class="row2" style="max-width:640px"><select id="exModel"></select><input type="number" step="0.5" id="exVal" placeholder="만원"></div>
@@ -523,7 +524,7 @@ const won=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원
 const man=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'만';
 const CNAME={SK:'SK',KT:'KT',LG:'LG U+'};
 const LS='planner.v1';
-let CFG={margin:10,fee:4,r24:5.9,r36:5.9,r48:5.9,ok48:{},keepG:183,keepS:93,ex:{},fees:{}};
+let CFG={margin:10,fee:4,r24:5.9,r36:5.9,r48:5.9,ok48:{},keepG:183,keepS:93,keepSup:183,ex:{},fees:{}};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 let DB=null,CAN_SET=true;
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(CFG))}catch(e){}};
@@ -778,9 +779,12 @@ function compute(c){
  if(!kd){const dd=c.method==='공시'?CFG.keepG:CFG.keepS;kd=new Date(open);kd.setDate(kd.getDate()+dd);kcond=`D+${dd}`;ksrc='원문에 조건 없음 — 설정값 사용'}
  const cr=KEEP.carrier[c.car];let cd=null;
  if(cr&&((c.car==='SK'&&(c.method==='공시'||r.sup>0))||(c.car==='KT'&&c.method==='공시'))){cd=new Date(open);cd.setDate(cd.getDate()+cr.days)}
- r.fin=cd&&cd>kd?cd:kd;r.floorWarn=!!(cr&&p2&&p2[2]<cr.floor);
+ /* 12/10 대표: 추가지원금을 넣으면 보통 6개월 유지 — 통신사 규정(SK 추가지원 180일 등)이 없을 때 설정값(기본 183일) */
+ let sd=null;const sdays=CFG.keepSup==null?183:+CFG.keepSup;if(r.sup>0&&!cd&&sdays>0){sd=new Date(open);sd.setDate(sd.getDate()+sdays)}
+ r.fin=[kd,cd,sd].filter(Boolean).reduce((a,b)=>b>a?b:a);r.keepWhy=[{d:kd,t:'요금제 유지 조건'},cd?{d:cd,t:`통신사 ${c.method==='공시'?'공시':'추가지원금'} 위약금 기간 ${cr.days}일`}:null,sd?{d:sd,t:`추가지원금 유지 ${Math.round(sdays/30.4)}개월`}:null].filter(Boolean);r.floorWarn=!!(cr&&p2&&p2[2]<cr.floor);
  r.events=[{d:kd,kind:'요금제',text:`거래처 요금제 유지 끝 (${kcond})`,src:ksrc,info:true}];
  if(cd)r.events.push({d:cd,kind:'요금제',text:`통신사 위약금 기간 끝 (${cr.days}일, ${cr.when})`,src:cr.src,info:true});
+ if(sd)r.events.push({d:sd,kind:'요금제',text:`추가지원금 요금제 유지 끝 (${sdays}일)`,src:'대표 기준 — 설정 「추가지원금 받으면 요금제 유지」',info:true});
  r.events.push({d:next(r.fin),kind:'요금제변경',text:`요금제 변경 안내 → 「${p2?p2[1]:''}」 (${won(r.fee2)})`,src:'',info:false});
  r.bg.forEach(b=>{const d=keepDate(open,b.cond);if(d){r.events.push({d,kind:'부가',text:`부가 「${b.name}」 유지 끝 (${b.cond})`,src:'',info:true});r.events.push({d:next(d),kind:'부가해지',text:`부가 「${b.name}」 해지 안내`,src:'',info:false})}});
  r.events.sort((a,b)=>a.d-b.d);
@@ -934,7 +938,7 @@ function run(){
   `<tr class="tot"><td>할부원금</td><td>${won(r.P)}</td></tr>`+
   `<tr class="admin-only staff-hide"><td>이 조건일 때 현장 마진</td><td class="${r.realM!=null&&r.realM<r.mg.v-0.05?'minus':''}">${r.realM==null?'—':man(r.realM)}</td></tr>`+
   (r.raw<0?`<tr><td colspan=2 class="warn">지원이 기기값보다 ${won(-r.raw)} 큽니다 — 할부원금 0원으로 처리했습니다</td></tr>`:'');
- $('mon').innerHTML='<tr><th></th><th>유지기간 동안</th><th>유지기간 이후</th></tr>'+
+ $('mon').innerHTML='<tr><th></th><th>유지기간 (~'+fmt(r.fin)+')</th><th>'+fmt(next(r.fin))+'부터</th></tr>'+
   `<tr><td>단말 할부금 (${c.term}개월 · 연 ${r.rate}%)</td><td>${won(r.im)}</td><td>${won(r.im)}</td></tr>`+
   `<tr><td>요금제</td><td>${esc(c.plan?c.plan[1]:'')}<br>${won(r.fee1)}</td><td>${esc(c.plan2?c.plan2[1]:'')}<br>${won(r.fee2)}</td></tr>`+
   (r.dc?`<tr><td>선택약정 25%</td><td class="minus">${won(-r.fee1*r.dc)}</td><td class="minus">${won(-r.fee2*r.dc)}</td></tr>`:'')+
@@ -956,10 +960,10 @@ function run(){
  $('wrn').classList.toggle('hide',!(r.warn&&r.warn.length));$('wrn').innerHTML=(r.warn||[]).map(x=>`<div class="warn" style="font-size:13px">⚠ ${esc(x)}</div>`).join('');
  $('kBasis').textContent=`기준: ${r.basis}${r.sel?` · ${r.sel.dealer}`:''} ${c.method==='선약'&&c.term>24?' · 선택약정 25%는 25개월째 재약정을 가정한 금액':''} · 상담 기준 예상 금액이며 최종 금액은 개통 시 확정됩니다`;
  /* 12/10 대표: 몽키처럼 최종 칸은 「월」 금액 — 할부원금(총액)은 작게 */$('kP').textContent=won(r.im);$('kPs').textContent=`할부원금 ${won(r.P)} · ${c.term}개월`;
- $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';$('kM1l').textContent=r.keepM?`유지기간 ${r.keepM}개월 동안 월 청구금액`:'유지기간 동안 월 청구금액';
- $('kM2').textContent=won(r.m2);try{syncFinBar()}catch(e){}$('kM2s').textContent=c.plan2?c.plan2[1]:'';
+ $('kM1').textContent=won(r.m1)+(r.bunk.length?'+α':'');$('kM1s').textContent=c.plan?c.plan[1]:'';$('kM1l').textContent=`유지기간 (~${fmt(r.fin)}) 월 청구금액`;$('kM2l').textContent=`${fmt(next(r.fin))}부터 월 청구금액`;$('kKeep').innerHTML='유지 기준: '+r.keepWhy.map(x=>`${esc(x.t)} ~${fmt(x.d)}`+(+x.d===+r.fin?' <b>← 이 날짜까지 유지</b>':'')).join(' · ');
+ $('kM2').textContent=won(r.m2);try{$('fbL1').textContent='~'+fmt(r.fin).slice(5);$('fbL2').textContent=fmt(next(r.fin)).slice(5)+'~';syncFinBar()}catch(e){}$('kM2s').textContent=c.plan2?c.plan2[1]:'';
  $('kTot').textContent=`${c.term}개월 총 납부 예상 ${won(r.total)} (유지기간 약 ${r.keepM}개월 + 유지기간 이후 ${c.term-r.keepM}개월${c.pre||c.preCash?' + 선납':''})`+(r.usimFee?` · 첫 달 별도 청구: 유심 ${won(r.usimFee)} (1회)`:'')+(r.ins&&c.insName?` · 보험 ${c.insName}`:'');
- if(B){['kP','kM1','kM2'].forEach(id=>$(id).textContent='확인 필요');['kPs','kM1s','kM2s'].forEach(id=>$(id).textContent='');$('kTot').textContent='';}
+ if(B){['kP','kM1','kM2'].forEach(id=>$(id).textContent='확인 필요');['kPs','kM1s','kM2s'].forEach(id=>$(id).textContent='');$('kTot').textContent='';$('kKeep').textContent='';}
  $('tl').innerHTML=`<div><b>${fmt(new Date(c.open))}</b><span>개통 · ${CNAME[c.car]} ${c.jtype} ${c.method} · ${esc(r.mo?r.mo.pet:'')}</span></div>`+
   r.events.map(e=>`<div><b>${fmt(e.d)}</b><span>${e.info?'':'→ '}${esc(e.text)} ${e.src?`<span class="note">${esc(e.src)}</span>`:''}${!e.info&&e.kind==='요금제변경'&&r.floorWarn?` <span class="warn">${KEEP.carrier[c.car].floor.toLocaleString()}원 미만 요금제라 차액정산 위약금 대상 — 더 높은 요금제를 고르세요</span>`:''}</span></div>`).join('')+
   `<div><b></b><span class="note">안내일 당일 사후관리 탭에 「오늘」로 뜹니다. 담당자가 직접 전화 / 고객 안내 문자 중 선택해 처리합니다.</span></div>`;
@@ -1016,7 +1020,7 @@ function custText(r){const c=r.c;const L=[];
  L.push(`${CNAME[c.car]} ${JT(c)} · ${r.mo?r.mo.pet:''} ${I.color} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · ${c.term}개월`);
  L.push(`출고가 ${won(r.price)}`+(r.gs?` / 공시지원금 ${won(r.gs)}`:'')+(r.sup?` / 추가지원 ${won(r.sup)}`:'')+(c.pre?` / 선납 ${won(c.pre)}`:'')+(c.preCash?` / 매장 현금 결제 ${won(c.preCash)} (할부원금과 별도)`:'')+(c.used?` / 중고반납 ${won(c.used)}`:''));
  L.push(`할부원금 ${won(r.P)} · ${c.term}개월 (월 할부금 ${won(r.im)}, 할부수수료 연 ${r.rate}% 포함)`);
- L.push(`■ 유지기간 동안 월 납부 ${won(r.m1)}${r.bunk.length?' + 부가':''}`);
+ L.push(`■ ${fmt(r.fin)}까지 (요금제 유지기간) 월 납부 ${won(r.m1)}${r.bunk.length?' + 부가':''}`);
  L.push(`  요금제 ${c.plan?c.plan[1]:''}`+(r.bg.length?` / 부가 ${r.bg.map(b=>b.name).join(', ')}`:''));
   if(r.cb1||r.cd1||c.disc||r.wf1||r.mil1||r.fam1||r.prem1)L.push(`  할인 포함: `+[r.wf1?`복지할인 −${won(r.wf1)}`:'',r.mil1?`${MILN[c.car]} −${won(r.mil1)}`:'',r.fam1?`플러스플랜130 가족할인 −${won(r.fam1)}`:'',r.prem1?`프리미어 약정할인 −${won(r.prem1)}`:'',r.cb1?`결합 ${r.cbName} −${won(r.cb1)}`:'',r.cd1?`제휴카드 ${r.cdName} −${won(r.cd1)}(전월 실적 충족 시)`:'',c.disc?`기타 −${won(c.disc)}`:''].filter(Boolean).join(' / '));
  if(r.ins)L.push(`  휴대폰보험 ${c.insName||''} 월 ${won(r.ins)} 포함`);
@@ -1029,7 +1033,7 @@ function custText(r){const c=r.c;const L=[];
 function custSheet(r){const c=r.c;const I=info();
  return `<h3>${esc(r.mo?r.mo.pet:'')} ${esc(I.color)} 상담서</h3><div style="color:#6b6a66">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div>
  <div style="color:#6b6a66;font-size:13px">상담 ${esc(nowTx())} · 청춘대길 ${esc(I.store)} · 상담자 ${esc(I.who)} · 고객 ${esc(I.cust)}</div>
- <div class="bx"><div>할부원금<b>${won(r.P)}</b></div><div>유지기간 동안 월 납부<b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div>유지기간 이후 월 납부<b>${won(r.m2)}</b></div></div>
+ <div class="bx"><div>할부원금<b>${won(r.P)}</b></div><div>유지기간 (~${fmt(r.fin)}) 월 납부<b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div>${fmt(next(r.fin))}부터 월 납부<b>${won(r.m2)}</b></div></div>
  <table style="width:100%;border-collapse:collapse"><tr><td>출고가</td><td style="text-align:right">${won(r.price)}</td></tr>${r.gs?`<tr><td>공시지원금</td><td style="text-align:right">−${won(r.gs)}</td></tr>`:''}${r.sup?`<tr><td>추가지원금</td><td style="text-align:right">−${won(r.sup)}</td></tr>`:''}${c.pre?`<tr><td>선납금</td><td style="text-align:right">−${won(c.pre)}</td></tr>`:''}${c.preCash?`<tr><td>매장 현금 결제 (할부원금과 별도)</td><td style="text-align:right">${won(c.preCash)}</td></tr>`:''}${c.used?`<tr><td>중고폰 반납</td><td style="text-align:right">−${won(c.used)}</td></tr>`:''}
  <tr><td><b>할부원금</b></td><td style="text-align:right"><b>${won(r.P)}</b></td></tr>
  <tr><td>월 할부금 (${c.term}개월, 할부수수료 연 ${r.rate}% 포함)</td><td style="text-align:right">${won(r.im)}</td></tr>
@@ -1088,7 +1092,7 @@ function paSheet(r){const c=r.c,I=info(),mo=r.mo||{};const s=SPECS[devOf(mo.code
  const A=[row('출고가',won(r.price)),r.gs?row('공시지원금',neg(r.gs)):'',r.sup?row('추가지원금',neg(r.sup)):'',c.pre?row('선납금',neg(c.pre)):'',c.used?row('중고폰 반납',neg(c.used)):'',
   row('<b>할부원금</b>','<b>'+won(r.P)+'</b>'),row(`할부 ${c.term}개월 · 연 ${r.rate}%`,''),row('<b>월 단말 할부금</b>','<b>'+won(r.im)+'</b>'),c.preCash?row('매장 현금 결제 (별도)',won(c.preCash)):''].join('');
  const t1=r.m1-r.im,t2=r.m2-r.im;
- const B=[`<tr><th></th><th class="r">유지기간 동안</th><th class="r">유지기간 이후</th></tr>`,row('요금제',esc(c.plan?c.plan[1]:'')+'<br>'+won(r.fee1),esc(c.plan2?c.plan2[1]:'')+'<br>'+won(r.fee2)),
+ const B=[`<tr><th></th><th class="r">~${fmt(r.fin)}</th><th class="r">${fmt(next(r.fin))}부터</th></tr>`,row('요금제',esc(c.plan?c.plan[1]:'')+'<br>'+won(r.fee1),esc(c.plan2?c.plan2[1]:'')+'<br>'+won(r.fee2)),
   r.dc?row('선택약정 25%',neg(r.fee1*r.dc),neg(r.fee2*r.dc)):'',(r.wm1||r.wm2)?row('복지·군인·가족 등 할인',neg(r.wm1),neg(r.wm2)):'',(r.cb1||r.cb2)?row('결합 '+esc(r.cbName||''),neg(r.cb1),neg(r.cb2)):'',
   (r.cd1||r.cd2)?row('제휴카드 '+esc(r.cdName||'')+'<br><span class="pm">전월 실적 충족 시</span>',neg(r.cd1),neg(r.cd2)):'',c.disc?row('기타 할인',neg(c.disc),neg(c.disc)):'',
   r.bg.length?row('부가 '+r.bg.map(b=>esc(b.name)).join(', '),won(r.bsum)+(r.bunk.length?'+α':''),'0원'):'',r.ins?row('휴대폰보험 '+esc(c.insName||''),won(r.ins),won(r.ins)):'',r.dual?row(esc(DUALN[c.car]),won(r.dual),won(r.dual)):'',
@@ -1098,7 +1102,7 @@ function paSheet(r){const c=r.c,I=info(),mo=r.mo||{};const s=SPECS[devOf(mo.code
  <div class="ph">${img?`<img src="${esc(img)}" alt="">`:'<div></div>'}<div><div style="font-size:14pt;font-weight:700">${esc(mo.pet||'')}</div><div>${esc(I.color||(cols[ci]&&cols[ci].name)||'')}${cols.length>1?` <span class="pm">(색상: ${cols.map(x=>esc(x.name)).join(' · ')})</span>`:''}</div>
   <div style="margin:1.5mm 0">${CNAME[c.car]} · ${JT(c)} · ${c.method==='공시'?'공시지원금':'선택약정 25%'} · 할부 ${c.term}개월 · 개통 예정 ${fmt(new Date(c.open))}</div><table class="sp">${SP}</table></div></div>
  <div class="ab"><div><h2>Ⓐ 단말 구매 내역</h2><table>${A}</table></div><div><h2>Ⓑ 요금 내역</h2><table>${B}</table></div></div>
- <div class="fin"><div><span>월 단말 할부금 Ⓐ</span><b>${won(r.im)}</b></div><div class="hot"><span>유지기간${r.keepM?` ${r.keepM}개월`:''} 동안 월 청구금액</span><b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div><span>유지기간 이후 월 청구금액</span><b>${won(r.m2)}</b></div></div>
+ <div class="fin"><div><span>월 단말 할부금 Ⓐ</span><b>${won(r.im)}</b></div><div class="hot"><span>${fmt(r.fin)}까지 월 청구금액<br><small>(요금제 유지기간)</small></span><b>${won(r.m1)}${r.bunk.length?'+α':''}</b></div><div><span>${fmt(next(r.fin))}부터 월 청구금액<br><small>(요금제 변경 후)</small></span><b>${won(r.m2)}</b></div></div>
  <div class="tot">${c.term}개월 총 납부 예상 ${won(r.total)}${r.usimFee?` · 첫 달 별도: 유심 ${won(r.usimFee)}`:''}</div>
  <div class="nt"><b>지켜야 할 조건 · 안내 일정</b>${r.events.filter(e=>!e.info).map(e=>`<div>· ${fmt(e.d)} ${esc(e.text.replace(' 안내',''))}</div>`).join('')}</div>
  <div class="nt"><b>약속</b><div>${esc(I.prom)}</div></div>
@@ -1157,7 +1161,7 @@ let NB=0;function renderF(){NB=0;const base=ctxFromUI();const cap=+$('fCap').val
 function fillEx(){const opts=['SK','KT','LG'].flatMap(car=>modelsOf(car).map(m=>`<option value="${car}|${m.id}">${CNAME[car]} ${esc(m.pet)}</option>`));$('exModel').innerHTML=opts.join('');
  const ex=Object.entries(CFG.ex);$('exList').innerHTML=ex.length?ex.map(([k,v])=>{const mo=D.models[k];return `<span class="chip">${CNAME[k.split('|')[0]]} ${esc(mo?mo.pet:k)} ${v}만</span>`}).join(''):'<span class="note">예외 없음</span>'}
 function fill48(){const el=$('s48');el.innerHTML='';['SK','KT','LG'].forEach(car=>{const b=document.createElement('button');b.textContent=CNAME[car];b.className=(CFG.ok48||{})[car]?'on':'';b.onclick=()=>{CFG.ok48=Object.assign({},CFG.ok48||{});CFG.ok48[car]=!CFG.ok48[car];save();fill48()};el.appendChild(b)})}
-function fillSet(){$('sMargin').value=CFG.margin;$('sFee').value=CFG.fee;$('sR24').value=CFG.r24;$('sR36').value=CFG.r36;$('sR48').value=CFG.r48??CFG.r36;fill48();$('sKeepG').value=CFG.keepG;$('sKeepS').value=CFG.keepS;fillEx();
+function fillSet(){$('sMargin').value=CFG.margin;$('sFee').value=CFG.fee;$('sR24').value=CFG.r24;$('sR36').value=CFG.r36;$('sR48').value=CFG.r48??CFG.r36;fill48();$('sKeepG').value=CFG.keepG;$('sKeepS').value=CFG.keepS;$('sKeepSup').value=CFG.keepSup??183;fillEx();
  $('setNote').textContent=DB?(CAN_SET?'— 이 페이지를 보는 대표·이사가 같은 설정을 씁니다':'— 보기 권한이라 설정을 바꿀 수 없습니다'):'— 공유 저장이 안 되는 화면이라 이 기기에만 저장됩니다';
  const names=new Set();Object.entries(D.buga).forEach(([dl,rs])=>rs.forEach(r=>{if(r[1]==='추가'){const c=D.cells.find(x=>x[1]===dl);if(c)names.add(c[0]+'|'+r[0])}}));
  const src=k=>{const [car,n]=k.split('|');if(tierFee(car,n,'S942N')||tierFee(car,n,'IP18P_계열'))return '모델 출고가로 자동 — '+TIER_SRC[car];if(DEF_FEES[k])return DEF_FEES[k][1];const f=feeOf(car,n,'',null);return f?`${f.f.toLocaleString()}원 — 같은 상품(표기만 다름)의 원문 금액`:'원문·공식 금액 확인 못함'};
@@ -1165,7 +1169,7 @@ function fillSet(){$('sMargin').value=CFG.margin;$('sFee').value=CFG.fee;$('sR24
   `<tr><td colspan=2 class="note" style="text-align:left;white-space:normal">참고: LG 원문(10/01~) 지정번호필터링 2,200 · 듀얼넘버 온앤오프 3,850 · 벨링모아A/B 2,200 · V컬러링 3,300 / KT 준플러스 원문 캐치콜플러스 880 (부가·폰케어 미가입 시 필수)</td></tr>`;
  $('feeTbl').querySelectorAll('input').forEach(i=>i.onchange=()=>{if(i.value==='')delete CFG.fees[i.dataset.k];else CFG.fees[i.dataset.k]=+i.value;save()});
  const ro=DB&&!CAN_SET;$('tab-s').querySelectorAll('input,select').forEach(x=>x.disabled=ro)}
-[['sMargin','margin'],['sFee','fee'],['sR24','r24'],['sR36','r36'],['sR48','r48'],['sKeepG','keepG'],['sKeepS','keepS']].forEach(([i,k])=>$(i).onchange=()=>{CFG[k]=+$(i).value;save()});
+[['sMargin','margin'],['sFee','fee'],['sR24','r24'],['sR36','r36'],['sR48','r48'],['sKeepG','keepG'],['sKeepS','keepS'],['sKeepSup','keepSup']].forEach(([i,k])=>$(i).onchange=()=>{CFG[k]=+$(i).value;save()});
 $('exVal').onchange=()=>{const k=$('exModel').value;if($('exVal').value==='')delete CFG.ex[k];else CFG.ex[k]=+$('exVal').value;save();fillEx()};
 
 /* ---------- 탭 ---------- */
@@ -1247,7 +1251,7 @@ async function pullPortal(){const u=$('upd');u.textContent='· 업무포털에�
  const user=await claude.use('user');if(user){try{CAN_SET=await user.canEdit()}catch(e){}}setRole(CAN_SET?'admin':'staff');
  DB=await claude.use('db');if(!DB){$('aNote').textContent='사후관리 저장은 게시된 페이지에 로그인한 상태에서만 됩니다.';return}
  $('sync').textContent='공유 연결됨';}
- DB.doc('settings/main').onSnapshot(s=>{if(s.exists){const d=s.data();CFG=Object.assign({margin:10,fee:4,r24:5.9,r36:5.9,r48:5.9,ok48:{},keepG:183,keepS:93,ex:{},fees:{}},d);saveLocal();tab(CUR)}},()=>{});
+ DB.doc('settings/main').onSnapshot(s=>{if(s.exists){const d=s.data();CFG=Object.assign({margin:10,fee:4,r24:5.9,r36:5.9,r48:5.9,ok48:{},keepG:183,keepS:93,keepSup:183,ex:{},fees:{}},d);saveLocal();tab(CUR)}},()=>{});
  $('gQ').addEventListener('input',renderG);
  DB.collection('guides').orderBy('at','desc').limit(500).onSnapshot(q=>{GUIDES=q.docs.map(d=>({id:d.id,...d.data()}));renderG()},()=>{$('gNote').textContent='안내 기록은 대표·이사만 볼 수 있습니다.'});
  DB.collection('reports').orderBy('at','desc').limit(200).onSnapshot(q=>{REPS=q.docs.map(d=>({id:d.id,...d.data()}));renderR()},()=>{});
