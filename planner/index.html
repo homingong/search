@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<script>window.__FIELD=true;window.__forceStaff=true</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>판매 플래너</title>
@@ -255,7 +256,7 @@ tr.sel td{background:#f1f3f6}
   </div>
   <div id="repBox" class="hide" style="margin-top:8px"><label>무엇이 다른가요? <span class="note">지금 상담 조건이 같이 보내집니다 · 고객 정보는 빼고 적어 주세요</span></label>
     <textarea id="repMemo" rows="3" placeholder="예: 몽키는 월 납부 81,750원인데 플래너는 82,000원 / 이 카드가 몽키 목록에 없음"></textarea>
-    <button class="btn pri sm" id="repSend">신고 보내기</button> <button class="btn sm" id="repCancel">취소</button></div>
+    <button class="btn pri sm" id="repSend">신고 보내기</button> <button class="btn sm hide" id="repShare">카톡 등으로 보내기</button> <button class="btn sm hide" id="repCopy">내용 복사</button> <button class="btn sm" id="repCancel">취소</button></div>
   <div class="note" id="actMsg"></div>
   <h2 class="mkH" style="margin-top:14px">지켜야 할 조건과 안내 일정</h2><div class="tl" id="tl"></div>
 </section>
@@ -767,9 +768,15 @@ let GUIDES=[],REPS=[];
 $('bRep').onclick=()=>{$('repBox').classList.toggle('hide');$('repMemo').focus()};$('repCancel').onclick=()=>{$('repBox').classList.add('hide')};
 $('repSend').onclick=async()=>{const memo=$('repMemo').value.trim().slice(0,500);if(!memo){$('actMsg').textContent='무엇이 다른지 한 줄 적어 주세요.';return}
  if(!LAST){$('actMsg').textContent='상담 조건이 없습니다.';return}const rec=Object.assign(guideRec('오류 신고'),{memo,cust:'',warn:(LAST.warn||[]).slice(0,5),block:(LAST.block||[]).slice(0,5)});
+ if(!DB&&window.__FIELD){/* 12/10 현장 시험: 피드백은 대표 메일로 (메일이 안 되면 공유·복사) — 고객 정보는 넣지 않는다 */
+  const t=`[판매 플래너 피드백]\n매장: ${rec.store||'-'} / 상담자: ${rec.who||'-'}\n내용: ${memo}\n---\n조건: ${CNAME[rec.car]||rec.car} ${JT(rec)} ${rec.method} ${rec.term}개월 · ${rec.model} · ${rec.plan}\n할부원금 ${won(rec.P)} · 월 ${won(rec.m1)} · 추가지원금 ${won(rec.sup)} · 거래처 ${rec.dealer||'-'}\n단가 기준: ${rec.basis}`+(rec.warn.length?`\n경고: ${rec.warn.join(' / ')}`:'')+(rec.block.length?`\n막힘: ${rec.block.join(' / ')}`:'')+`\n보낸 시각: ${new Date().toLocaleString('ko-KR')}`;
+  FBTXT=t;$('repShare').classList.toggle('hide',!navigator.share);$('repCopy').classList.remove('hide');
+  if(window.__FB)location.href=`mailto:${window.__FB}?subject=${encodeURIComponent('[플래너 피드백] '+(rec.store||'')+' '+(rec.who||''))}&body=${encodeURIComponent(t)}`;
+  $('actMsg').textContent='메일 앱이 열리면 「보내기」를 눌러 주세요. 메일이 안 열리면 아래 「카톡 등으로 보내기」나 「내용 복사」로 대표님께 보내 주세요.';return}
  if(!DB){$('actMsg').textContent='신고는 게시된 페이지(로그인 상태)나 업무포털에서만 보내집니다. 대표님께 화면을 찍어 보내 주세요.';return}
  try{await DB.collection('reports').add(rec);$('repMemo').value='';$('repBox').classList.add('hide');$('actMsg').textContent='신고를 보냈습니다. 고맙습니다 — 확인 후 고치겠습니다.'}
  catch(e){$('actMsg').textContent='신고 실패: '+(e.code||e.message)}};
+let FBTXT='';$('repShare').onclick=()=>{if(navigator.share)navigator.share({title:'판매 플래너 피드백',text:FBTXT}).catch(()=>{})};$('repCopy').onclick=async()=>{try{await navigator.clipboard.writeText(FBTXT);$('actMsg').textContent='복사했습니다. 카톡에 붙여 넣어 대표님께 보내 주세요.'}catch(e){$('actMsg').textContent='복사가 안 됩니다. 화면을 찍어 보내 주세요.'}};
 function renderR(){$('repTbl').innerHTML=REPS.length?'<tr><th>시각</th><th>매장·상담자</th><th>조건</th><th>내용</th><th>단가 기준</th></tr>'+REPS.slice(0,200).map(g=>`<tr><td>${esc((g.at||'').slice(0,16).replace('T',' '))}</td><td>${esc(g.store)} ${esc(g.who)}</td><td>${esc(CNAME[g.car]||g.car)} ${esc(JT(g))} ${esc(g.method)} · ${esc(g.model)} · ${esc(g.plan)} · 월 ${won(g.m1)}</td><td>${esc(g.memo)}</td><td>${esc(g.basis)}</td></tr>`).join(''):'';
  $('repNote').textContent=REPS.length?`${REPS.length}건`:'아직 신고가 없습니다.'}
 function renderG(){const q=($('gQ').value||'').replace(/\s/g,'');const f=GUIDES.filter(g=>!q||[g.cust,g.who,g.store,g.model,g.basis].join('').replace(/\s/g,'').includes(q)).slice(0,200);
@@ -975,12 +982,13 @@ async function pullPortal(){const u=$('upd');u.textContent='· 업무포털에�
   document.querySelector('.tabs button[data-t="a"]').textContent=n?`사후관리 (${n})`:'사후관리';if(CUR==='a')renderA()},()=>{});
 }catch(e){}})();
 try{if(new URLSearchParams(location.search).get('role')==='staff'){window.__forceStaff=true;setRole('staff')}}catch(e){}
+try{if(window.__FIELD){window.__forceStaff=true;setRole('staff');$('bRep').textContent='💬 피드백 보내기 (오류·의견)';$('bRep').title='틀린 금액, 불편한 점, 있었으면 하는 기능 무엇이든';$('repMemo').placeholder='예: 몽키는 월 81,750원인데 플래너는 82,000원 / 이 카드가 목록에 없음 / 이 버튼이 헷갈림';document.querySelector('#repBox label').firstChild.textContent='무엇이 틀렸거나 불편한가요? ';$('repSend').textContent='피드백 보내기';const a=document.createElement('a');a.href='./guide.html';a.target='_blank';a.className='meta';a.style.cssText='margin-left:8px;font-weight:600;color:#e6337a';a.textContent='📖 사용 설명서 · 시험 버전';$('upd').after(a)}}catch(e){}
 </script>
 <script>
-(()=>{const R=window.PL_REMOTE||'https://homingong.github.io/jc-board/';
+(()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
- const say=(t,form)=>{box.innerHTML='<div style="background:#fff;border:1px solid #dcdfe4;border-radius:8px;padding:26px 24px;max-width:360px;width:100%;text-align:center"><div style="font-weight:700;font-size:18px;margin-bottom:8px">판매 플래너</div><div id="plMsg" style="color:#555"></div>'+(form?'<input id="plPw" type="password" autocomplete="current-password" placeholder="대표·이사 페이지 비밀번호" style="width:100%;box-sizing:border-box;margin-top:14px;padding:10px 12px;border:1px solid #cfd3d9;border-radius:5px;font-size:15px"><button id="plGo" style="width:100%;margin-top:10px;padding:11px;border:0;border-radius:6px;background:#3a3a3a;color:#fff;font-size:15px;font-weight:600">열기</button>':'')+'</div>';box.querySelector('#plMsg').textContent=t;
+ const say=(t,form)=>{box.innerHTML='<div style="background:#fff;border:1px solid #dcdfe4;border-radius:8px;padding:26px 24px;max-width:360px;width:100%;text-align:center"><div style="font-weight:700;font-size:18px;margin-bottom:8px">판매 플래너</div><div id="plMsg" style="color:#555"></div>'+(form?'<input id="plPw" type="password" autocomplete="current-password" placeholder="현장 시험용 비밀번호" style="width:100%;box-sizing:border-box;margin-top:14px;padding:10px 12px;border:1px solid #cfd3d9;border-radius:5px;font-size:15px"><button id="plGo" style="width:100%;margin-top:10px;padding:11px;border:0;border-radius:6px;background:#3a3a3a;color:#fff;font-size:15px;font-weight:600">열기</button>':'')+'</div>';box.querySelector('#plMsg').textContent=t;
   if(form){const i=box.querySelector('#plPw');i.focus();const go=()=>{if(i.value)open(i.value,true)};box.querySelector('#plGo').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}};
  let meta;
  async function open(pw,typed){say('최신 단가를 여는 중…');
@@ -991,13 +999,13 @@ try{if(new URLSearchParams(location.search).get('role')==='staff'){window.__forc
    const p=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
    try{localStorage.setItem('planner.pw',pw)}catch(e){}
    const dEl=document.getElementById('D'),kEl=document.getElementById('KEEP');const d=JSON.parse(dEl.textContent);
-   Object.keys(p).forEach(k=>{if(k!=='keep')d[k]=p[k]});dEl.textContent=JSON.stringify(d);
+   if(p.fb){window.__FB=p.fb;delete p.fb}Object.keys(p).forEach(k=>{if(k!=='keep')d[k]=p[k]});dEl.textContent=JSON.stringify(d);
    if(p.keep)kEl.textContent=JSON.stringify(Object.assign(JSON.parse(kEl.textContent),p.keep));
    window.__PAGES_PL=meta;const s=document.createElement('script');s.textContent=document.getElementById('APP').textContent;document.body.appendChild(s);box.remove()}
   catch(e){try{localStorage.removeItem('planner.pw')}catch(x){}say(typed?'비밀번호가 맞지 않습니다. 다시 넣어 주세요.':'비밀번호를 넣어 주세요.',true)}}
  (async()=>{say('최신 단가 확인 중…');
-  try{meta=await (await fetch(R+'pl.json',{cache:'no-store'})).json()}catch(e){return say('단가 서버에 연결되지 않습니다. 인터넷 연결을 확인하고 다시 열어 주세요.')}
-  if(!meta||!meta.salt)return say('단가 자료가 아직 없습니다. 관리자에게 알려 주세요.');
+  try{meta=await (await fetch(R+'pl.json',{cache:'no-store'})).json()}catch(e){return say('단가 자료에 연결되지 않습니다. 인터넷 연결을 확인하고 다시 열어 주세요.')}
+  if(!meta||!meta.salt)return say('단가 자료가 아직 없습니다. 대표님께 알려 주세요.');
   let pw='';try{pw=localStorage.getItem('planner.pw')||''}catch(e){}
   if(pw)open(pw,false);else say(`최신 단가 ${meta.made} — 이 기기에서 처음 열 때 한 번만 넣습니다.`,true)})()})();
 </script>
