@@ -383,6 +383,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .wuO button:hover{background:#fafafa}
 .wuO button.on{background:#2f2f2f;color:#fff}
 .wuI{margin-top:8px;border:1px solid #e4e4e4;padding:8px 12px;color:#888;font-size:14px;line-height:1.7}
+#wm-home .wDlg,#wm-ph .wDlg,#wm-card .wDlg{width:min(1180px,96vw)!important;max-width:none!important;max-height:92vh;display:flex;flex-direction:column}
+#wm-home .wDlgB,#wm-ph .wDlgB,#wm-card .wDlgB{overflow:auto;flex:1 1 auto}
+#wm-home .wDlgH,#wm-ph .wDlgH,#wm-card .wDlgH{font-size:20px}
+.wuSel{display:flex;gap:16px;border:1px solid #e4e4e4;padding:8px 14px;margin-bottom:8px;font-size:14px}.wuSel b{color:#e1306c;white-space:nowrap}
+.wuCols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.wuCol{border:1px solid #e4e4e4}.wuCt{text-align:center;font-size:19px;font-weight:600;padding:10px;border-bottom:1px solid #e4e4e4;background:#fff}
+.wuIt{padding:10px 10px 12px;border-bottom:1px solid #eee}.wuIt.on{background:#f3f3f3}
+.wuIh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.wuIh .wuH{margin:0;font-size:20px;flex:1}
+.wuTag{border:1px solid #e1306c;color:#e1306c;border-radius:12px;padding:0 6px;font-size:12px;margin-left:6px;vertical-align:middle}
+.wuQ{width:90px!important;min-width:90px;flex:0 0 90px!important;border-radius:16px;padding:3px 8px}
+.wuPh .wuP{cursor:pointer}.wuPh .wuP:hover{background:#fafafa}.wuPh .wuP.on .wuH::before{content:"✓ ";}
+.wuCard{display:grid;grid-template-columns:50px 1fr auto 140px;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #eee;cursor:pointer}
+.wuCard:hover{background:#fafafa}.wuCard.on{background:#f3f3f3}
+.wuBr{border:2px solid #333;border-radius:8px;text-align:center;font-weight:700;padding:3px 0}
+.wuCn{font-size:18px}.wuTi{font-size:14px;text-align:right;line-height:1.7}.wuTi em{font-style:normal;color:#e1306c}
+.wuPr{color:#e1306c;text-align:right;font-size:14px}
+.wuTiers{grid-column:1/-1}.wuTiers .wuO{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
 </style></head>
 <body>
 <header>
@@ -1874,15 +1891,51 @@ window.wuTv=function(){const box=$('wuTv');if(!box)return;const D0=WIRED[WS.car]
  box.innerHTML=(D0.tv||[]).map((x,i)=>{const on=String(i)===si;
   return `<div class="wuP${on?' on':''}"><div class="wuH">${esc(x.name)} (${won(x.fee)})</div><div class="wuO">${opts(x).map((o,j)=>{const ok=on&&(String(j)===sj||!x.opts.length);return `<button type="button" data-i="${i}" data-j="${j}" class="${ok?'on':''}">${ok?'✓ ':''}${esc(o.name)} (${won(o.fee)})</button>`}).join('')}</div>${info(x)}</div>`}).join('');box.innerHTML=nt+box.innerHTML;
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('wTv').value=b.dataset.i;$('wTv').dispatchEvent(new Event('change'));if([...$('wStb').options].some(o=>o.value===b.dataset.j)){$('wStb').value=b.dataset.j;$('wStb').dispatchEvent(new Event('change'))}wuTv()})};
+
+/* 12/11 17:30 스마트홈·전화·청구할인카드 창도 몽키 모양 */
+function wuHome(){const D0=WIRED[WS.car]||{};const H=D0.home||[],P=D0.pkg||[];const box=$('wHome');if(!box)return;const t0=$('wHomeT');if(t0)t0.textContent=WS.car==='KT'?'IOT':'스마트홈';
+ if(!H.length&&!P.length){box.innerHTML=`<div class="note">이 통신사는 몽키에 ${WS.car==='KT'?'IOT':'스마트홈'} 상품이 없습니다 (몽키: 현재 제공하는 상품이 존재하지 않습니다)</div>`;return}
+ if(WS.htabCar!==WS.car){WS.htabCar=WS.car;WS.htab=P.length?'pkg':'one'}if(!P.length)WS.htab='one';const L=WS.htab==='pkg'?P:H;
+ const pays=h=>{const a=[];if(h.pay.once!=null)a.push(['once','일시납',h.pay.once]);if(h.pay.mon!=null)a.push(['mon','분납',h.pay.mon]);return a};
+ const item=h=>{const st=WS.home[h.name]||{};const q=+st.q||0;const ps=pays(h);const m=st.m||(ps.length?ps[ps.length-1][0]:'');
+  return `<div class="wuIt${q?' on':''}"><div class="wuIh"><span class="wuH">${esc(h.name)}${h.tag?`<span class="wuTag">${esc(h.tag)}</span>`:''}${h.opt?` <span class="note">${esc(h.opt)}</span>`:''}</span><select class="wuQ" data-h="${esc(h.name)}">${(h.opt?[0,1]:[0,1,2,3,4,5]).map(n=>`<option${n===q?' selected':''}>${n}</option>`).join('')}</select></div>
+   <div class="wuO">${ps.map(([v,t,f])=>`<button type="button" data-h="${esc(h.name)}" data-m="${v}" class="${q&&m===v?'on':''}">${t}(${won(f)})</button>`).join('')}</div>${h.info?`<div class="wuI">▶ ${esc(h.info)}</div>`:''}</div>`};
+ const cats=[...new Set(L.map(h=>h.cat||''))];const left=cats.filter(c=>/요금제/.test(c)),right=cats.filter(c=>!/요금제/.test(c));
+ const col=cs=>cs.map(c=>`<div class="wuCt">${esc(c||(WS.car==='KT'?'IOT':'스마트홈'))}</div>`+L.filter(h=>(h.cat||'')===c).map(item).join('')).join('');
+ const sel=Object.keys(WS.home).filter(k=>+WS.home[k].q).map(k=>{const h=H.concat(P).find(x=>x.name===k);return `${esc((h&&h.cat)||'')}(${WS.home[k].m==='once'?'일시납':'분납'}) : ${esc(k)}${+WS.home[k].q>1?' ×'+WS.home[k].q:''}`});
+ box.innerHTML=`<div class="wuSel"><b>선택 상품</b><div>${sel.length?sel.join('<br>'):'없음'}</div></div><div class="wuTop"><span class="wuNote">※ 자사 인터넷, 36개월 기준 요금입니다.</span>${P.length?`<div class="seg" id="wuHomeTab"><button type="button" data-t="pkg" class="${WS.htab==='pkg'?'on':''}">패키지 상품</button><button type="button" data-t="one" class="${WS.htab==='one'?'on':''}">단일 상품</button></div>`:''}</div>
+  <div class="wuCols">${left.length&&right.length?`<div class="wuCol">${col(left)}</div><div class="wuCol">${col(right)}</div>`:`<div class="wuCol" style="grid-column:1/-1">${col(cats)}</div>`}</div><div class="note">일시납은 월 요금에 넣지 않고 따로 표시합니다</div>`;
+ const set=(k,o)=>{WS.home[k]=Object.assign(WS.home[k]||{},o);wuHome();wPaint()};
+ box.querySelectorAll('select.wuQ').forEach(el=>el.onchange=()=>{const k=el.dataset.h;const h=L.find(x=>x.name===k);const ps=pays(h);set(k,{q:el.value,m:(WS.home[k]||{}).m||(ps.length?ps[ps.length-1][0]:'')})});
+ box.querySelectorAll('.wuO button').forEach(b=>b.onclick=()=>{const k=b.dataset.h;const q=+(WS.home[k]||{}).q||1;set(k,{q:String(q),m:b.dataset.m})});
+ box.querySelectorAll('#wuHomeTab button').forEach(b=>b.onclick=()=>{WS.htab=b.dataset.t;wuHome()});
+ const t=$('wHomeT');if(t)t.textContent=WS.car==='KT'?'IOT':'스마트홈';const sm=$('wHomeSum');if(sm)sm.textContent='VAT 포함'}
+function wuPh(){const PH=(WIRED[WS.car]||{}).phone||{};const G=Object.keys(PH).filter(k=>PH[k].length);const box=$('wPh');if(!box)return;
+ if(!G.length){box.innerHTML='<div class="note">이 통신사는 몽키에 전화 상품이 없습니다</div>';return}
+ box.innerHTML=`<div class="wuCols">${G.map(g=>{const st=WS.ph[g]||{};return `<div class="wuCol wuPh"><div class="wuCt">${esc(g)} 선택</div>${PH[g].map((x,i)=>{const on=String(st.i)===String(i);const dv=x.dev&&x.dev.length?x.dev:null;
+  return `<div class="wuP${on?' on':''}" data-g="${esc(g)}" data-i="${i}"><div class="wuH">${esc(x.name)} (${won(x.fee)})</div>${dv?`<div class="wuO">${dv.map((d,j)=>{const ok=on&&String(st.d||0)===String(j);return `<button type="button" data-g="${esc(g)}" data-i="${i}" data-d="${j}" class="${ok?'on':''}">${ok?'✓ ':''}${esc(d.name)}${d.fee?' (월 '+won(d.fee)+')':''}</button>`}).join('')}</div>`:''}${x.info?`<div class="wuI">▶ ${esc(x.info)}</div>`:''}</div>`}).join('')}</div>`}).join('')}</div>`;
+ box.querySelectorAll('.wuP').forEach(el=>el.onclick=e=>{if(e.target.closest('button'))return;const g=el.dataset.g;const cur=WS.ph[g]||{};WS.ph[g]=String(cur.i)===el.dataset.i?{}:{i:el.dataset.i,d:'0'};wuPh();wPaint()});
+ box.querySelectorAll('.wuO button').forEach(b=>b.onclick=()=>{WS.ph[b.dataset.g]={i:b.dataset.i,d:b.dataset.d};wuPh();wPaint()})}
+function wuCard(){const C=(WIRED[WS.car]||{}).card||[];let box=$('wuCard');if(!box){const sel=$('wCard');if(!sel)return;box=document.createElement('div');box.id='wuCard';sel.parentNode.insertBefore(box,sel);sel.classList.add('wuHide');const tw=$('wTierW');if(tw)tw.classList.add('wuHide')}
+ const ti=t=>t.g==='프로모션'?`<span><em>★</em> 전월실적 ${won(t.min)} 이상 <em>${won(t.d)}</em> 할인</span>`:`<span>전월실적 ${won(t.min)} 이상 ${won(t.d)} 할인</span>`;
+ box.innerHTML=C.length?C.map(c=>{const on=WS.card===c.name;const pr=c.tiers.filter(t=>t.g==='프로모션');const pm=pr.map(t=>t.min);const show=(pr.length?pr.concat(c.tiers.filter(t=>t.g!=='프로모션'&&!pm.includes(t.min)&&t.min>Math.max(...pm))):c.tiers.filter(t=>t.g===c.tiers[0].g)).slice(0,3);
+  return `<div class="wuCard${on?' on':''}" data-c="${esc(c.name)}"><div class="wuBr">${esc(c.brand||'')}</div><div class="wuCn">${on?'✓ ':''}${esc(c.name)}</div><div class="wuTi">${show.map(ti).join('<br>')}</div><div class="wuPr">${c.promo&&c.promo!=='-'?esc(c.promo):''}</div>
+   ${on?`<div class="wuTiers"><div class="wuO">${c.tiers.map((t,i)=>{const ok=String(WS.tier)===String(i);return `<button type="button" data-t="${i}" class="${ok?'on':''}">${ok?'✓ ':''}${t.g?'['+esc(t.g)+'] ':''}전월실적 ${won(t.min)} 이상 → ${won(t.d)}</button>`}).join('')}</div>${c.tiers[+WS.tier]&&c.tiers[+WS.tier].note?`<div class="wuI">※ ${esc(c.tiers[+WS.tier].note)}</div>`:''}${[c.auto?'자동이체 '+c.auto:'',c.fee?'연회비 '+c.fee:''].filter(Boolean).length?`<div class="wuI">${esc([c.auto?'자동이체 '+c.auto:'',c.fee?'연회비 '+c.fee:''].filter(Boolean).join(' · '))}</div>`:''}</div>`:''}</div>`}).join(''):'<div class="note">이 통신사는 몽키에 청구할인카드가 없습니다</div>';
+ box.querySelectorAll('.wuCard').forEach(el=>el.onclick=e=>{const b=e.target.closest('.wuTiers button');if(b){WS.tier=b.dataset.t;$('wTier').value=b.dataset.t;wPaint();wuCard();return}if(e.target.closest('.wuTiers'))return;
+  const v=el.dataset.c;$('wCard').value=WS.card===v?'':v;$('wCard').dispatchEvent(new Event('change'));wuCard()})}
+window.wuHome=wuHome;window.wuPh=wuPh;window.wuCard=wuCard;
 /* 12/11 17:25: 정책검색 주소에서는 본 프로그램이 비밀번호 뒤에 늦게 실행됨 → 준비될 때까지 기다렸다가 연결, 창이 열릴 때도 다시 그림 */
 function hook(){if(typeof window.wFillNet!=='function'||typeof window.wOpen!=='function'||typeof WS==='undefined')return false;if(window.__wuHooked)return true;window.__wuHooked=true;
  const f1=window.wFillNet;window.wFillNet=function(){const r=f1.apply(this,arguments);try{wuNet()}catch(e){}return r};
  const f2=window.wOpen;window.wOpen=function(m){if(m==='wifi')m='net';if(m==='stb')m='tv';const r=f2.call(this,m);try{if(m==='net')wuNet();if(m==='tv')wuTv()}catch(e){}return r};
+ if(typeof window.wFillHome==='function'){window.wFillHome=function(){try{wuHome()}catch(e){console.error(e)}}}
+ if(typeof window.wFillPh==='function'){window.wFillPh=function(){try{wuPh()}catch(e){console.error(e)}}}
+ const f3=window.wFillTier;if(typeof f3==='function')window.wFillTier=function(){const r=f3.apply(this,arguments);try{wuCard()}catch(e){}return r};
  document.querySelectorAll('#tab-w .wTile[data-m="wifi"]').forEach(t=>t.onclick=()=>wOpen('net'));
  document.querySelectorAll('#tab-w .wTile[data-m="stb"]').forEach(t=>t.onclick=()=>wOpen('tv'));
- try{wuNet();wuTv()}catch(e){}return true}
+ try{wuNet();wuTv();wuHome();wuPh();wuCard()}catch(e){}return true}
 if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
-['wm-net','wm-tv'].forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(!el.classList.contains('hide')){try{id==='wm-net'?wuNet():wuTv()}catch(e){}}}).observe(el,{attributes:true,attributeFilter:['class']})});
+const RF={'wm-net':()=>wuNet(),'wm-tv':()=>wuTv(),'wm-home':()=>wuHome(),'wm-ph':()=>wuPh(),'wm-card':()=>wuCard()};Object.keys(RF).forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(!el.classList.contains('hide')&&window.__wuHooked){try{RF[id]()}catch(e){}}}).observe(el,{attributes:true,attributeFilter:['class']})});
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#wNetTab button'))setTimeout(()=>{try{wuNet()}catch(x){}},0)});
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
