@@ -572,6 +572,32 @@ select#plan,select#plan2{cursor:pointer}
 .ibShake{animation:ibS .4s}@keyframes ibS{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .rqMiss{border:2px solid #e8336f!important;background:#fff4f8!important}
 .rqLab::after{content:" *";color:#e8336f;font-weight:700}
+</style><style id="devHeroCss">
+#dhBox{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:10px;margin:0 0 6px}
+#dhBox>.card{margin:0!important}
+#dhBox #devInfo{padding:12px 16px!important;display:block}
+#dhBox #devInfo.hide{display:block!important}
+.hv{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+.hvPic{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hvPic img{width:100%;height:250px;object-fit:contain;cursor:zoom-in;background:#fff}
+.hvPic .hvNo{height:250px;width:100%;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;border:1px dashed #ddd;border-radius:8px}
+.hvChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.hvChips button{font-size:13px;padding:4px 10px;border:1px solid #ccc;border-radius:14px;background:#fff;cursor:pointer;color:#333}
+.hvChips button.on{border-color:#eb4079;color:#c2185b;background:#fdeef3;font-weight:700}
+.hvHd{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.hvHd b{font-size:28px;font-weight:700;color:#222;letter-spacing:-.02em}
+.hvHd .hvMore{margin-left:auto;font-size:14px;padding:6px 12px}
+.hvT{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.hvG{border-top:1px solid #222;padding:6px 0 8px}
+.hvR{display:grid;grid-template-columns:92px minmax(0,1fr);font-size:16px;line-height:1.55;color:#222}
+.hvR b{font-weight:600}.hvR span{border-left:1px solid #ddd;padding-left:10px;min-width:0;overflow-wrap:anywhere}
+.hvR span small{color:#999;font-size:13px;margin-right:4px}
+#dhBox section.mkTool{padding:10px!important;display:flex;flex-direction:column}
+#dhBox .mkToolA{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+#dhBox .mkToolA>.btn,#dhBox .mkToolA>button{width:100%;min-height:42px;font-size:14px!important;margin:0!important;white-space:normal;line-height:1.25}
+#dhBox #bInfo{grid-column:1/-1;min-height:48px;font-size:16px!important}
+#dhBox #bNew{grid-column:1/-1}
+@media (max-width:1300px){#dhBox{grid-template-columns:1fr}.hv{grid-template-columns:200px minmax(0,1fr)}.hvPic img{height:190px}}
 </style></head>
 <body>
 <header>
@@ -2280,7 +2306,26 @@ BT.forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',func
 function hook(){if(typeof window.gate!=='function'||typeof window.infoMiss!=='function')return false;if(window.__rqHooked)return true;window.__rqHooked=true;var g=window.gate;window.gate=function(){var r=g.apply(this,arguments);try{fix()}catch(e){}return r};try{fix()}catch(e){}return true}
 var nb2=0,ivb=setInterval(function(){if(($('opInfo')&&build())||++nb2>100){clearInterval(ivb);build();try{fix()}catch(e){}}},100);
 if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
-document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script id="dealerLog">/* 거래처 기록 표시 12/12 */</script><script>
+document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script id="dealerLog">/* 거래처 기록 표시 12/12 */</script><script id="devHeroJs">(function(){
+function $(i){return document.getElementById(i)}
+function esc2(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var G=[['제조사','모델명','출시일'],['OS 버전','CPU'],['RAM','내장메모리','외장메모리'],['배터리','무게'],['화면','카메라']];
+function wrap(){var di=$('devInfo'),tool=document.querySelector('section.mkTool');if(!di||!tool)return false;var h=$('dhBox');if(!h){h=document.createElement('div');h.id='dhBox';di.parentNode.insertBefore(h,di)}if(di.parentNode!==h){di.parentNode.insertBefore(h,di);h.insertBefore(di,h.firstChild)}if(tool.parentNode!==h)h.appendChild(tool);return true}
+function draw(r){try{var el=$('devInfo');if(!el)return;var s=r&&r.mo&&typeof SPECS!=='undefined'?SPECS[devOf(r.mo.code)]:null;
+ var cols=s?((s.colors&&s.colors.length)?s.colors:(s.color?[{name:s.color,img:s.img}]:[])):[];if(typeof DEV_CI!=='undefined'&&DEV_CI>=cols.length)DEV_CI=0;var ci=typeof DEV_CI!=='undefined'?DEV_CI:0;
+ var img=s?((cols[ci]&&cols[ci].img)||s.img):'';var name=s?s.name:(r&&r.mo?(r.mo.pet||''):'');
+ var g=function(k){if(!s)return '';var x=s.spec.find(function(a){return a[0]===k});return x?x[1]:''};
+ var rowv=function(k){var v=g(k);if(!v)return '';if(k==='카메라'){return v.split(' / ').map(function(t){var m=/^(전면|후면)\s*(.*)$/.exec(t);return m?'<small>'+m[1]+'</small>'+esc2(m[2]):esc2(t)}).join('<br>')}return esc2(v)};
+ var tbl=s?G.map(function(gr){var rr=gr.map(function(k){var v=rowv(k);return v?'<div class="hvR"><b>'+k.replace(' 버전','')+'</b><span>'+v+'</span></div>':''}).join('');return rr?'<div class="hvG">'+rr+'</div>':''}).join(''):'<div class="note">이 모델의 스펙은 아직 모으는 중입니다</div>';
+ el.classList.remove('hide');
+ el.innerHTML='<div class="hv"><div class="hvPic">'+(img?'<img src="'+esc2(img)+'" alt="" title="누르면 크게 보기" data-alt="'+esc2(s&&s.img||'')+'" onerror="if(this.dataset.alt&&this.getAttribute(\'src\')!==this.dataset.alt){this.src=this.dataset.alt}else{this.outerHTML=\'<div class=hvNo>사진 준비 중</div>\'}">':'<div class="hvNo">사진 준비 중</div>')+
+  (cols.length?'<div class="hvChips">'+cols.map(function(c,i){return '<button type="button" data-i="'+i+'" class="'+(i===ci?'on':'')+'">'+esc2(c.name)+'</button>'}).join('')+'</div>':'')+'</div>'+
+  '<div><div class="hvHd"><b>'+esc2(name)+'</b>'+(s?'<button type="button" class="btn hvMore">📋 상세 스펙</button>':'')+'</div><div class="hvT">'+tbl+'</div></div></div>';
+ [].forEach.call(el.querySelectorAll('.hvChips button'),function(b){b.onclick=function(){DEV_CI=+b.dataset.i;draw(r)}});
+ var im=el.querySelector('.hvPic img');if(im&&s)im.onclick=function(){devModal(s,'img')};var mb=el.querySelector('.hvMore');if(mb)mb.onclick=function(){devModal(s,'spec')}}catch(e){}}
+function hook(){if(typeof window.renderDev!=='function'||typeof SPECS==='undefined')return false;if(window.__dhHooked)return true;if(!wrap())return false;window.__dhHooked=true;
+ var f=window.renderDev;window.renderDev=function(r){var x=f.apply(this,arguments);draw(r);return x};try{if(typeof LAST!=='undefined'&&LAST)draw(LAST)}catch(e){}[300,1000,2500].forEach(function(t){setTimeout(wrap,t)});new MutationObserver(function(){var di=$('devInfo'),h=$('dhBox');if(h&&di&&di.parentNode!==h){wrap()}}).observe(document.body,{childList:true,subtree:true});return true}
+if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
