@@ -1874,11 +1874,16 @@ window.wuTv=function(){const box=$('wuTv');if(!box)return;const D0=WIRED[WS.car]
  box.innerHTML=(D0.tv||[]).map((x,i)=>{const on=String(i)===si;
   return `<div class="wuP${on?' on':''}"><div class="wuH">${esc(x.name)} (${won(x.fee)})</div><div class="wuO">${opts(x).map((o,j)=>{const ok=on&&(String(j)===sj||!x.opts.length);return `<button type="button" data-i="${i}" data-j="${j}" class="${ok?'on':''}">${ok?'✓ ':''}${esc(o.name)} (${won(o.fee)})</button>`}).join('')}</div>${info(x)}</div>`}).join('');box.innerHTML=nt+box.innerHTML;
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('wTv').value=b.dataset.i;$('wTv').dispatchEvent(new Event('change'));if([...$('wStb').options].some(o=>o.value===b.dataset.j)){$('wStb').value=b.dataset.j;$('wStb').dispatchEvent(new Event('change'))}wuTv()})};
-const f1=window.wFillNet;if(typeof f1==='function')window.wFillNet=function(){const r=f1.apply(this,arguments);try{wuNet()}catch(e){}return r};
-const f2=window.wOpen;if(typeof f2==='function')window.wOpen=function(m){if(m==='wifi')m='net';if(m==='stb')m='tv';const r=f2.call(this,m);try{if(m==='net')wuNet();if(m==='tv')wuTv()}catch(e){}return r};
-document.querySelectorAll('#tab-w .wTile[data-m="wifi"]').forEach(t=>t.onclick=()=>wOpen('net'));
-document.querySelectorAll('#tab-w .wTile[data-m="stb"]').forEach(t=>t.onclick=()=>wOpen('tv'));
-try{wuNet();wuTv()}catch(e){}
+/* 12/11 17:25: 정책검색 주소에서는 본 프로그램이 비밀번호 뒤에 늦게 실행됨 → 준비될 때까지 기다렸다가 연결, 창이 열릴 때도 다시 그림 */
+function hook(){if(typeof window.wFillNet!=='function'||typeof window.wOpen!=='function'||typeof WS==='undefined')return false;if(window.__wuHooked)return true;window.__wuHooked=true;
+ const f1=window.wFillNet;window.wFillNet=function(){const r=f1.apply(this,arguments);try{wuNet()}catch(e){}return r};
+ const f2=window.wOpen;window.wOpen=function(m){if(m==='wifi')m='net';if(m==='stb')m='tv';const r=f2.call(this,m);try{if(m==='net')wuNet();if(m==='tv')wuTv()}catch(e){}return r};
+ document.querySelectorAll('#tab-w .wTile[data-m="wifi"]').forEach(t=>t.onclick=()=>wOpen('net'));
+ document.querySelectorAll('#tab-w .wTile[data-m="stb"]').forEach(t=>t.onclick=()=>wOpen('tv'));
+ try{wuNet();wuTv()}catch(e){}return true}
+if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
+['wm-net','wm-tv'].forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(!el.classList.contains('hide')){try{id==='wm-net'?wuNet():wuTv()}catch(e){}}}).observe(el,{attributes:true,attributeFilter:['class']})});
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#wNetTab button'))setTimeout(()=>{try{wuNet()}catch(x){}},0)});
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
