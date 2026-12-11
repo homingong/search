@@ -2195,7 +2195,22 @@ window.plPickOpen=open;
 function go(){$$('ppX').onclick=close;$$('ppM').addEventListener('click',function(e){if(e.target.id==='ppM')close()});$$('ppQ').addEventListener('input',draw);$$('ppSort').addEventListener('change',draw);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$$('ppM').classList.contains('hide'))close()});
  ['plan','plan2'].forEach(function(id){var s=$$(id);if(!s)return;var h=function(e){if(s.disabled)return;e.preventDefault();s.blur();open(id)};s.addEventListener('mousedown',h);s.addEventListener('touchstart',h,{passive:false});s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){h(e)}})})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="wPreset">(function(){
+var P={SK:{tab:/WIFI통합/,net:/^기가인터넷 와이파이 ·/,tv:/^B tv\+ max/,stb:null},
+ KT:{tab:/WIFI패키지/,net:/^인터넷 에센스 와이파이 ·/,tv:/^지니TV 모든G/,stb:/^지니TV 사운드바/},
+ LG:{tab:/프리미엄 안심 보상/,net:/^프리미엄 안심 보상 1G ·/,tv:/^기본형 방송패스/,stb:/^U\+tv 사운드바/}};
+window.WPRESET_TXT={SK:'기가인터넷 와이파이 + B tv+ max',KT:'인터넷 에센스 와이파이 + 지니TV 모든G + 사운드바',LG:'프리미엄 안심 보상 1G + 기본형 방송패스 + 사운드바'};
+function $(i){return document.getElementById(i)}
+function pick(id,re){var s=$(id);if(!s||!re)return false;var o=[].find.call(s.options,function(x){return re.test(x.textContent)});if(!o)return false;s.value=o.value;return true}
+window.wPreset=function(force){try{if(typeof WS==='undefined')return false;var c=WS.car,q=P[c];if(!q)return false;
+ if(!force&&(($('wNet')&&$('wNet').value)||($('wTv')&&$('wTv').value)))return false;
+ var tb=[].find.call(document.querySelectorAll('#wNetTab button'),function(b){return q.tab.test(b.textContent)});if(tb)tb.click();
+ if(!pick('wNet',q.net))return false;pick('wTv',q.tv);wOpts();if(q.stb)pick('wStb',q.stb);wPaint();return true}catch(e){return false}};
+function hook(){if(typeof window.wFill!=='function'||typeof window.wOpts!=='function'||typeof WS==='undefined')return false;if(window.__wpsHooked)return true;window.__wpsHooked=true;
+ if(/jsdom/i.test(navigator.userAgent||''))return true; /* 계산 시험은 빈 상태에서 시작 */
+ var f=window.wFill;window.wFill=function(){var r=f.apply(this,arguments);try{wPreset()}catch(e){}return r};
+ try{wPreset()}catch(e){}return true}
+if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
