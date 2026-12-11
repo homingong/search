@@ -367,11 +367,13 @@ document.querySelectorAll('#tab-w .wSlot').forEach(function(t){t.classList.toggl
 function go(){var w=document.getElementById('tab-w');if(!w)return;document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('#wMem select'))setTimeout(mark,0)},true);var wm=document.getElementById('wMem');if(wm)new MutationObserver(function(){clearTimeout(go.u);go.u=setTimeout(mark,30)}).observe(wm,{childList:true,subtree:true});new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(mark,30)}).observe(w,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><style id="wiredUiCss">
 .wuHide{display:none!important}
+.wDlgF{padding:12px 16px!important}.wDlgF .btn{min-height:60px!important;font-size:18px!important;font-weight:700}
 #wm-net .wDlg,#wm-tv .wDlg{width:min(1180px,96vw)!important;max-width:none!important;max-height:92vh;display:flex;flex-direction:column}
 #wm-net .wDlgB,#wm-tv .wDlgB{overflow:auto;flex:1 1 auto}
 .wuTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .wuNote{color:#e1306c;font-weight:700;font-size:14px}
-#wNetTab{flex-wrap:nowrap}#wNetTab button{font-size:15px;padding:8px 18px;white-space:nowrap}
+.wuTop{flex-direction:column;align-items:stretch}.wuTop .wuNote:empty{display:none}
+#wNetTab{display:flex!important;flex-wrap:wrap!important;width:100%;max-width:none!important}#wNetTab button{flex:1 1 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important;font-size:16px!important;padding:10px 14px!important;white-space:nowrap}
 #wm-net .wDlgH,#wm-tv .wDlgH{font-size:20px}
 .wuL{display:flex;flex-direction:column}
 .wuP{padding:12px 4px 14px;border-bottom:1px solid #eee}
@@ -1515,7 +1517,7 @@ function wSecHtml(r,after){const isTv=x=>/IPTV|TV/.test(x[0]);const dN=after?r.d
  return h+`<div class="tot"><span>월 납부 금액 <span class="note">(VAT 포함)</span></span><span>${won(after?r.afterCard:r.beforeCard)}</span></div>`+(r.once.length?`<div class="note">일시납 별도: ${r.once.map(x=>esc(x[0])+' '+won(x[1])).join(' · ')}</div>`:'')}
 function wFill(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};
  $('wCar').innerHTML='';[['SK','SK'],['KT','KT'],['LG','LG U+']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=WS.car===v?'on':'';b.onclick=()=>{if(WS.car===v)return;WS.car=v;WS.tab='';WS.home={};WS.ph={};WS.comb='';WS.dist='eq';WS.mem=[];WS.card='';WS.tier='';wFill()};$('wCar').appendChild(b)});
- const tabs=[...new Set(D0.net.map(x=>x.tab))];if(!tabs.includes(WS.tab))WS.tab=tabs[0]||'';
+ const tabs=[...new Set(D0.net.map(x=>x.tab))];if(!tabs.includes(WS.tab))WS.tab=tabs.find(t=>/WIFI/i.test(t))||tabs[0]||''; /* 12/11 대표: 인터넷 기본 탭 = WIFI통합 */
  $('wNetTab').innerHTML='';tabs.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=WS.tab===t?'on':'';b.onclick=()=>{WS.tab=t;wFillNet()};$('wNetTab').appendChild(b)});
  wFillNet(true);
  $('wTv').innerHTML='<option value="">TV 미적용</option>'+D0.tv.map((x,i)=>`<option value="${i}">${esc(x.name)} · ${won(x.fee)}</option>`).join('');
