@@ -497,6 +497,9 @@ body,button,input,select,textarea{font-family:Roboto,'Noto Sans KR','Noto Sans C
 #tab-c .mkH{font-size:18px!important;font-weight:700;color:#333}
 #tab-c .mkFoot span{font-size:19px!important;font-weight:500!important;color:#333}
 #tab-c .mkFoot b{font-size:28px!important;font-weight:700!important;color:#333;letter-spacing:-.02em}
+#tab-c .mgRow.mkInA{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+#tab-c .mgRow.mkInA>div{min-width:0}
+#tcBtns{margin:2px 0 0!important}#tcBtns button{padding:3px 0!important;font-size:12px!important}
 #tab-c .seg button{font-size:14px;font-weight:500}
 #tab-c .mkTabs .seg button,#tab-c .mkTabC{font-size:15px;font-weight:500}
 </style><style>tr.sepC td{border-top:2px solid #ddd;color:#555;font-weight:600}</style><style id="termCmpCss">
@@ -552,15 +555,21 @@ select#plan,select#plan2{cursor:pointer}
 #wpsMy .wpsR b{width:52px}#wpsMy .wpsR span{flex:1}
 @media print{#wpsBar{display:none}}
 </style><style id="ux1211css">
-#reqMsg:not(:empty){display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;padding:8px 12px;border:2px solid #e8336f;border-radius:8px;background:#fff0f5;color:#c2185b!important;font-size:15px!important;font-weight:700}
-#reqMsg .rqGo{font-size:14px;font-weight:700;padding:5px 14px;border:0;border-radius:6px;background:#e8336f;color:#fff;cursor:pointer}
-.btn.needInfo{opacity:.55;position:relative}
-.btn.need{background:#e8336f!important;color:#fff!important;border-color:#e8336f!important;font-weight:700;animation:rqP 1.6s ease-in-out infinite}
-.btn.need .rqN{display:inline-block;margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:#fff;color:#e8336f;font-size:12px;line-height:20px}
-@keyframes rqP{0%,100%{box-shadow:0 0 0 0 rgba(232,51,111,.55)}50%{box-shadow:0 0 0 6px rgba(232,51,111,0)}}
-@media (prefers-reduced-motion:reduce){.btn.need{animation:none}}
+#reqMsg{display:none!important}
+#infoBar{display:grid;grid-template-columns:auto 150px 140px 180px 150px minmax(220px,1fr) auto auto;gap:8px;align-items:end;margin-top:6px;padding:6px 10px;border:1px solid #e3e3e3;border-radius:8px;background:#fafafa}
+#infoBar>div{min-width:0;position:relative}
+#infoBar>div>label:not(.ibNo){display:none}#infoBar label{display:block;font-size:12px!important;font-weight:600!important;color:#555;margin:0 0 3px}
+#infoBar input,#infoBar select{width:100%;height:34px;font-size:14px!important;margin:0}
+#infoBar .ibNo{display:flex;gap:5px;align-items:center;height:34px;font-size:13px;font-weight:600;white-space:nowrap;margin:0}
+#infoBar .ibNo input{width:auto;height:auto}
+#infoBar #promChips{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid #ddd;border-radius:6px;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+#infoBar .ibProm:focus-within #promChips{display:block}
+#infoBar .ibHd{display:flex;align-items:center;height:34px;font-size:13px;font-weight:700;color:#333;white-space:nowrap}#infoBar .ibSt{display:flex;align-items:center;height:34px;font-size:12px;font-weight:700;white-space:nowrap}
+#infoBar .ibLeft{color:#e8336f}
+#infoBar .ibOk{color:#2e7d32}
+.ibShake{animation:ibS .4s}@keyframes ibS{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .rqMiss{border:2px solid #e8336f!important;background:#fff4f8!important}
-.rqLab::after{content:" *필수";color:#e8336f;font-weight:700;font-size:12px}
+.rqLab::after{content:" *";color:#e8336f;font-weight:700}
 </style></head>
 <body>
 <header>
@@ -2250,14 +2259,22 @@ IDS.forEach(function(id){var el=document.getElementById(id);if(!el||el.__cm)retu
 /* ③ 필수 항목 */
 var BT=['bImg','bTxt','bSave','bSj','bPa'],F={'매장':'iStore','상담자':'iWho','고객 구분':'iCust','색상':'iColor','약속':'iPromise','요금제':'plan','변경할 요금제':'plan2'};
 function $(i){return document.getElementById(i)}
-function openInfo(){var o=$('opInfo');if(o)o.classList.remove('hide');mark(true);setTimeout(function(){var f=document.querySelector('#opInfo .rqMiss');if(f){try{f.focus()}catch(e){}}},60)}
+function openInfo(){mark();var f=document.querySelector('#infoBar .rqMiss');var bar=$('infoBar');if(bar){bar.scrollIntoView({block:'center',behavior:'smooth'});bar.classList.remove('ibShake');void bar.offsetWidth;bar.classList.add('ibShake')}if(f){try{f.focus()}catch(e){}}}
+function build(){if($('infoBar'))return true;var t=document.querySelector('section.mkTool');if(!t||!$('iStore'))return false;var bar=document.createElement('div');bar.id='infoBar';
+ bar.innerHTML='<div class="ibHd">상담 정보</div>';var PH={iStore:'',iWho:'상담자 (예: 김OO)',iCust:'고객 (예: 홍*동 1234)',iColor:'색상 (예: 실버)',iPromise:'약속 (예: 케이스+필름, 1개월 뒤 5만원 환급)'};Object.keys(PH).forEach(function(k){if(PH[k])$(k).placeholder=PH[k]});var so=$('iStore').options[0];if(so&&!so.value)so.textContent='매장 고르세요';
+ ['iStore','iWho','iCust','iColor'].forEach(function(id){var w=$(id).parentElement;bar.appendChild(w)});
+ var pr=$('iPromise'),pl=pr.previousElementSibling,box=document.createElement('div');box.className='ibProm';if(pl&&pl.tagName==='LABEL'){pl.textContent='약속 (사은품·환급 등 고객에게 말한 것)';box.appendChild(pl)}box.appendChild(pr);if($('promChips'))box.appendChild($('promChips'));bar.appendChild(box);
+ var nb=$('iNoProm').parentElement;nb.className='ibNo';nb.removeAttribute('style');var nw=document.createElement('div');nw.appendChild(nb);bar.appendChild(nw);var st=document.createElement('div');st.className='ibSt';st.innerHTML='<span id="ibLeft"></span>';bar.appendChild(st);
+ var acts=t.querySelector('.mkToolA');if(acts&&acts.nextSibling)t.insertBefore(bar,acts.nextSibling);else t.appendChild(bar);
+ var ob=[].find.call(document.querySelectorAll('.btn'),function(b){return /상담 정보·약속/.test(b.textContent)});if(ob)ob.style.display='none';return true}
 function miss(){try{return infoMiss()}catch(e){return []}}
 function mark(){var m=miss();Object.keys(F).forEach(function(k){var el=$(F[k]);if(!el)return;var bad=m.some(function(x){return x.indexOf(k)===0&&(x.length===k.length||x[k.length]===' '||x[k.length]==='(')});el.classList.toggle('rqMiss',bad);var lb=el.closest('div')&&el.closest('div').querySelector('label');if(lb&&/^i/.test(F[k]))lb.classList.add('rqLab')})}
 function fix(){var m=miss(),blocked=document.body.classList.contains('blocked');BT.forEach(function(id){var b=$(id);if(!b)return;if(!blocked&&m.length&&b.disabled){b.disabled=false;b.classList.add('needInfo');b.title='필수 항목을 먼저 채워 주세요 — 누르면 입력 창이 열립니다'}else if(!m.length||blocked){b.classList.remove('needInfo');b.title=''}});
- var r=$('reqMsg');if(r&&m.length&&!blocked&&!r.querySelector('.rqGo')){var t=r.textContent;r.innerHTML='';var sp=document.createElement('span');sp.textContent='⚠ '+t;var g=document.createElement('button');g.type='button';g.className='rqGo';g.textContent='📝 지금 채우기';g.onclick=openInfo;r.appendChild(sp);r.appendChild(g)}
- var bi=[].find.call(document.querySelectorAll('.btn'),function(b){return /상담 정보·약속/.test(b.textContent)});if(bi){var n=bi.querySelector('.rqN');if(m.length&&!blocked){if(!n){n=document.createElement('span');n.className='rqN';bi.appendChild(n)}n.textContent=m.length}else if(n)n.remove()}mark()}
+ var L=$('ibLeft');if(L){if(blocked){L.textContent=''}else if(m.length){L.className='ibLeft';L.textContent='⚠ 빨간 칸 '+m.filter(function(x){return !/요금제/.test(x)}).length+'개 남음'+(m.some(function(x){return /요금제/.test(x)})?' · 요금제도':'');L.title='채우면 상담서 저장·문자·서식지가 열립니다'}else{L.className='ibOk';L.textContent='✓ 다 채움'}}
+ mark()}
 BT.forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){if(b.classList.contains('needInfo')&&miss().length){e.preventDefault();e.stopImmediatePropagation();openInfo()}},true)});
 function hook(){if(typeof window.gate!=='function'||typeof window.infoMiss!=='function')return false;if(window.__rqHooked)return true;window.__rqHooked=true;var g=window.gate;window.gate=function(){var r=g.apply(this,arguments);try{fix()}catch(e){}return r};try{fix()}catch(e){}return true}
+var nb2=0,ivb=setInterval(function(){if((build()&&$('opInfo'))||++nb2>100){clearInterval(ivb);build();try{fix()}catch(e){}}},100);
 if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
 document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script id="dealerLog">/* 거래처 기록 표시 12/12 */</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
