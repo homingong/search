@@ -1270,13 +1270,13 @@ function syncFinBar(){const f=id=>{const e=document.getElementById(id);return e?
  const go=document.getElementById('fbGo');if(go)go.onclick=()=>fin.scrollIntoView({behavior:'smooth',block:'start'});
  if('IntersectionObserver' in window){const k2=document.getElementById('kM2')||fin;new IntersectionObserver(es=>{es.forEach(e=>bar.classList.toggle('away',e.intersectionRatio>=0.99))},{threshold:[0,0.5,0.99,1]}).observe(k2)}})();
 let LAST=null;
-function run(){
- let c=ctxFromUI();/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=S.mgOv==null&&!MY.supAuto;$('supNote').textContent=c.supManual?'(직접 입력 · ⚙ 내 설정에서 자동으로 바꿀 수 있음)':(S.mgOv!=null?'(이번 상담 목표 마진으로 자동)':'(⚙ 내 설정 기준 자동)');let r=compute(c);{const b=$('insFee').value;fillIns(r);if($('insFee').value!==b){const c2=ctxFromUI();c2.supManual=c.supManual;c=c2;r=compute(c)}}LAST=r;if(r.sel)S.dealer=r.sel.dealer;
+let DKEY='';function run(){
+ let c=ctxFromUI();{const k=[c.car,c.model,c.stor,c.plan&&c.plan[0],c.method,c.jtype].join('|');if(k!==DKEY){if(DKEY&&S.picked){S.dealer=null;S.picked=false;c.dealer=null;c.picked=false}DKEY=k}}if(!S.picked){S.dealer=null;c.dealer=null}/* 12/10 대표: 목표 마진을 넣었을 때만 추가지원금 자동, 아니면 직접 입력 (판매자 화면은 마진 칸이 없어 기준 마진 자동 유지) */c.supManual=S.mgOv==null&&!MY.supAuto;$('supNote').textContent=c.supManual?'(직접 입력 · ⚙ 내 설정에서 자동으로 바꿀 수 있음)':(S.mgOv!=null?'(이번 상담 목표 마진으로 자동)':'(⚙ 내 설정 기준 자동)');let r=compute(c);{const b=$('insFee').value;fillIns(r);if($('insFee').value!==b){const c2=ctxFromUI();c2.supManual=c.supManual;c=c2;r=compute(c)}}LAST=r;/* 12/11 23:09 고침: 자동 1위 거래처를 기억하지 않음 — 직접 고른 때만 */if(r.sel&&S.picked)S.dealer=r.sel.dealer;
  renderBugaPick(c,r);{const dk=r&&r.mo?devOf(r.mo.code):'';if(dk!==DEV_LAST){DEV_CI=0;DEV_LAST=dk}}renderDev(r);
  const bm=marginFor(c.car,c.model);if(document.activeElement!==$('margin'))$('margin').value=S.mgOv==null?'':S.mgOv;$('margin').placeholder=`비움 · 기준 ${bm.v}만`;$('mSrc').textContent=S.mgOv==null?'(넣으면 추가지원금 자동)':'(이번 상담 · 추가지원금 자동)';$('manual').placeholder=c.supManual?'직접 입력':'자동';$('mgBtns').classList.remove('hide');$('mgBase').classList.toggle('hide',S.mgOv!=null);$('mgReset').classList.toggle('hide',S.mgOv==null);$('mgSave').classList.toggle('hide',!CAN_SET||S.mgOv==null);
  if(!r.list.length)$('rank').innerHTML='<tr><td>이 조건에 단가가 있는 거래처가 없습니다</td></tr>';
  else{$('rank').innerHTML='<tr><th>거래처</th><th>구간</th><th>액면</th><th>히든</th><th>부가</th><th>리베이트</th><th>지원 가능액</th><th class="l">부가 조건</th></tr>'+
-  r.list.map(x=>`<tr class="click ${x.dealer===S.dealer?'sel':''}" data-d="${esc(x.dealer)}"><td>${esc(x.dealer)}</td><td>${esc(x.band)}</td><td>${x.face}</td><td>${x.hid}</td><td>${Math.round((x.bv||0)*10)/10}</td><td>${man(x.R)}</td><td class="${x.sup<0?'minus':'plus'}"><b>${man(x.sup)}</b></td><td class="l">${bugaRows(c.car,c.method,x.dealer).filter(b=>b[1]==='추가').map(b=>`<span class="chip">${esc(b[0])} ${esc(b[3])}</span>`).join('')||'—'}</td></tr>`).join('');
+  r.list.map(x=>`<tr class="click ${x.dealer===(r.sel&&r.sel.dealer)?'sel':''}" data-d="${esc(x.dealer)}"><td>${esc(x.dealer)}</td><td>${esc(x.band)}</td><td>${x.face}</td><td>${x.hid}</td><td>${Math.round((x.bv||0)*10)/10}</td><td>${man(x.R)}</td><td class="${x.sup<0?'minus':'plus'}"><b>${man(x.sup)}</b></td><td class="l">${bugaRows(c.car,c.method,x.dealer).filter(b=>b[1]==='추가').map(b=>`<span class="chip">${esc(b[0])} ${esc(b[3])}</span>`).join('')||'—'}</td></tr>`).join('');
   [...$('rank').querySelectorAll('tr[data-d]')].forEach(tr=>tr.onclick=()=>{S.dealer=tr.dataset.d;S.picked=true;run()})}
  $('rankNote').textContent=`목표 마진 ${r.mg.v}만 + 판매수수료 ${CFG.fee}만${c.proxy?` + 대납 ${won(c.proxy)}`:''} 기준 · 부가 ${c.bugaPick?'골라서 유치(안 한 항목은 차감)':c.buga?'전체 유치(부가 추가 포함)':'미유치(차감 반영)'} · 단위 만원`;
  $('dev').innerHTML=`<tr><td>출고가</td><td>${won(r.price)}</td></tr>`+
@@ -2145,7 +2145,7 @@ function go(){all();var t=document.querySelector('#tab-w .wTop');if(t)new Mutati
  var d=document.getElementById('wDate');if(d)d.addEventListener('change',hdr);addEventListener('resize',U);
  document.addEventListener('click',function(){setTimeout(all,60)},true);setTimeout(all,400);setTimeout(all,1500)}
 window.__mkU=all;
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="termCmp">(function(){var SEL=[];
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="dealerStick">/* 거래처 자동 고정 고침 12/11 */</script><script id="termCmp">(function(){var SEL=[];
 function el(id){return document.getElementById(id)}
 function btns(){var t=el('term');if(!t)return;var b=el('tcBtns');if(!b){b=document.createElement('div');b.id='tcBtns';t.insertAdjacentElement('afterend',b)}
  var cur=(typeof S!=='undefined'&&S.term)||24;var h='<span>같이 보기</span>';[24,36,48].forEach(function(m){var on=SEL.indexOf(m)>=0&&m!==+cur;h+='<button type="button" data-m="'+m+'" class="'+(m===+cur?'cur':on?'on':'')+'" title="'+(m===+cur?'지금 상담 개월수':'눌러서 같이 보기 / 다시 누르면 빼기')+'">'+m+'개월</button>'});
