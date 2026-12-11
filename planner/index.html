@@ -367,6 +367,11 @@ document.querySelectorAll('#tab-w .wSlot').forEach(function(t){t.classList.toggl
 function go(){var w=document.getElementById('tab-w');if(!w)return;document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('#wMem select'))setTimeout(mark,0)},true);var wm=document.getElementById('wMem');if(wm)new MutationObserver(function(){clearTimeout(go.u);go.u=setTimeout(mark,30)}).observe(wm,{childList:true,subtree:true});new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(mark,30)}).observe(w,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><style id="wiredUiCss">
 .wuHide{display:none!important}
+#wCar{min-width:440px}#wCar button{font-size:20px!important;font-weight:700!important;padding:12px 0!important;min-width:140px}
+#wuArea{display:inline-flex;align-items:center;gap:6px;margin-left:12px;margin-right:auto;padding:10px 18px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#222;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap}#wuArea:hover{background:#f5f5f5}
+.wFoot{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)!important}#wMemo{min-height:150px!important;font-size:15px;line-height:1.6}
+.wInst{border-top:1px dashed #e1306c!important;padding-top:6px}.wInst b{color:#e1306c}.wInstT{margin-left:6px;font-size:12px;padding:1px 8px;border:1px solid #ccc;border-radius:10px;background:#fff;cursor:pointer}
+.wFirst{text-align:right;font-size:15px;margin-top:4px}.wFirst b{color:#e1306c;font-size:17px}
 .wDlgF{padding:12px 16px!important}.wDlgF .btn{min-height:60px!important;font-size:18px!important;font-weight:700}
 #wm-net .wDlg,#wm-tv .wDlg{width:min(1180px,96vw)!important;max-width:none!important;max-height:92vh;display:flex;flex-direction:column}
 #wm-net .wDlgB,#wm-tv .wDlgB{overflow:auto;flex:1 1 auto}
@@ -1507,14 +1512,19 @@ function wCalc(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};const net=D0.net
  r.dsum=r.disc.reduce((a,x)=>a+x[1],0);r.after=Math.max(0,r.before-r.dsum);
  /* 청구할인카드 */
  const card=(D0.card||[]).find(x=>x.name===WS.card);r.card=card;if(card){const t=card.tiers[+WS.tier];if(t){r.cardD=t.d;r.cardTx=`${card.name} (${t.g?t.g+' · ':''}전월실적 ${won(t.min)} 이상)`}}
- r.beforeCard=r.before-(r.cardD||0);r.afterCard=r.after-(r.cardD||0);r.totDisc=r.dsum+r.mdisc;r.y1=r.totDisc*12;r.y3=r.totDisc*36;return r}
+ r.beforeCard=r.before-(r.cardD||0);r.afterCard=r.after-(r.cardD||0);r.totDisc=r.dsum+r.mdisc;r.y1=r.totDisc*12;r.y3=r.totDisc*36;
+ /* 12/11 대표: 첫 달 설치비 (평일 기준, VAT 포함 · 통신사 공지 기준 — 바뀌면 WINST만 고치면 됨) */
+ {const I=WINST[car]||WINST.SK;const k=WS.instW?1.25:1;r.inst=net?Math.round((tv?I.nt:I.n)*k):0;r.instTx=net?(tv?'인터넷+TV 동시':'인터넷')+(WS.instW?' · 주말·야간 +25%':' · 평일'):''}
+ return r}
+const WINST={SK:{n:36300,nt:56100},KT:{n:36000,nt:56200},LG:{n:36300,nt:58300}};
 function wSecHtml(r,after){const isTv=x=>/IPTV|TV/.test(x[0]);const dN=after?r.disc.filter(x=>!isTv(x)).reduce((a,x)=>a+x[1],0):0,dT=after?r.disc.filter(isTv).reduce((a,x)=>a+x[1],0):0;
  const adj=(L,d)=>{if(!d||!L.length)return L;const o=L.map(x=>x.slice());let rest=d;for(const x of o){const t=Math.min(rest,x[1]);x[1]-=t;rest-=t;if(!rest)break}o[0]=[o[0][0]+` (결합 −${won(d)})`,o[0][1]];return o};
  const S=[['인터넷',adj(r.sec.net,dN)],['TV',adj(r.sec.tv,dT)],[WS.car==='KT'?'IOT':'스마트홈',r.sec.home],['전화',r.sec.ph]];
  let h=S.map(([t,L])=>`<div class="wSec"><b>${t}</b>${L.length?L.map(x=>`<div class="ln"><span>${esc(x[0])}</span><span>${x[1]?won(x[1]):(/일시납/.test(x[0])?'':(/결합 −/.test(x[0])?'0원':'무료'))}</span></div>`).join(''):'<div class="ln"><span class="note">미적용</span><span>0원</span></div>'}</div>`).join('');
 
  if(r.cardD)h+=`<div class="wSec"><b>카드 할인</b><div class="ln"><span>${esc(r.cardTx)}</span><span class="minus">−${won(r.cardD)}</span></div></div>`;
- return h+`<div class="tot"><span>월 납부 금액 <span class="note">(VAT 포함)</span></span><span>${won(after?r.afterCard:r.beforeCard)}</span></div>`+(r.once.length?`<div class="note">일시납 별도: ${r.once.map(x=>esc(x[0])+' '+won(x[1])).join(' · ')}</div>`:'')}
+ if(r.inst)h+=`<div class="wSec wInst"><b>첫 달 설치비 <span class="note">(1회 · 다음 달 청구서에 함께)</span></b><div class="ln"><span>${esc(r.instTx)} <button type="button" class="wInstT" onclick="WS.instW=!WS.instW;wPaint()">${WS.instW?'평일로':'주말·야간이면'}</button></span><span>${won(r.inst)}</span></div></div>`;
+ return h+`<div class="tot"><span>월 납부 금액 <span class="note">(VAT 포함)</span></span><span>${won(after?r.afterCard:r.beforeCard)}</span></div>`+(r.inst?`<div class="wFirst">첫 달 청구 예상 <b>${won((after?r.afterCard:r.beforeCard)+r.inst)}</b> <span class="note">(월 납부 + 설치비)</span></div>`:'')+(r.once.length?`<div class="note">일시납 별도: ${r.once.map(x=>esc(x[0])+' '+won(x[1])).join(' · ')}</div>`:'')}
 function wFill(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};
  $('wCar').innerHTML='';[['SK','SK'],['KT','KT'],['LG','LG U+']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=WS.car===v?'on':'';b.onclick=()=>{if(WS.car===v)return;WS.car=v;WS.tab='';WS.home={};WS.ph={};WS.comb='';WS.dist='eq';WS.mem=[];WS.card='';WS.tier='';wFill()};$('wCar').appendChild(b)});
  const tabs=[...new Set(D0.net.map(x=>x.tab))];if(!tabs.includes(WS.tab))WS.tab=tabs.find(t=>/WIFI/i.test(t))||tabs[0]||''; /* 12/11 대표: 인터넷 기본 탭 = WIFI통합 */
@@ -1575,7 +1585,7 @@ $('wCopy').onclick=async()=>{const r=WLAST;if(!r||!r.before)return;const I=info(
  const L=[`[청춘대길 ${I.store||''} 유선 상담 안내] ${nowTx()}`,`${({SK:'SK',KT:'KT',LG:'LG U+'})[WS.car]} · 3년 약정 · VAT 포함`].concat(sec.map(x=>`- ${x[0]} ${x[1]?won(x[1]):''}`.trim())).concat([`■ 결합 전 월 ${won(r.beforeCard)}`])
   .concat(r.disc.length||r.cardD?r.disc.map(x=>`- ${x[0]} −${won(x[1])}`).concat(r.cardD?[`- 청구할인카드 ${r.cardTx} −${won(r.cardD)}`]:[]).concat([`■ 결합 후 월 ${won(r.afterCard)}`]):[])
   .concat(r.mem&&r.mem.length?[`■ ${r.comb.name} 휴대폰 ${r.mem.length}회선 — 휴대폰 결합 할인 월 ${won(r.mdisc)} (${r.mem.map((x,i)=>`${i?'가족'+i:'대표'} ${won(x.amt)}`).join(', ')})`,`■ 월 총 할인 ${won(r.totDisc)} · 3년 누적 ${won(r.y3)}`]:[])
-  .concat(r.once.length?[`※ 일시납 별도: ${r.once.map(x=>x[0]+' '+won(x[1])).join(', ')}`]:[]).concat($('wMemo').value.trim()?['메모: '+$('wMemo').value.trim().slice(0,300)]:[]).concat([`청약일 ${$('wDate').value||''} · 상담사 ${$('wStaff').value.trim()}`]).concat(['※ 상담 예상 금액이며 실제 청구는 통신사 청구서 기준입니다. 사용 내역(TV 유료결제 등)에 따라 달라질 수 있습니다.']);
+  .concat(r.inst?[`첫 달 설치비 ${won(r.inst)} (${r.instTx}) → 첫 달 청구 예상 ${won(r.afterCard+r.inst)}`]:[]).concat(r.once.length?[`※ 일시납 별도: ${r.once.map(x=>x[0]+' '+won(x[1])).join(', ')}`]:[]).concat($('wMemo').value.trim()?['메모: '+$('wMemo').value.trim().slice(0,300)]:[]).concat([`청약일 ${$('wDate').value||''} · 상담사 ${$('wStaff').value.trim()}`]).concat(['※ 상담 예상 금액이며 실제 청구는 통신사 청구서 기준입니다. 사용 내역(TV 유료결제 등)에 따라 달라질 수 있습니다.']);
  const t=L.join('\n');try{await navigator.clipboard.writeText(t);$('wMsg').textContent='복사했습니다.'}catch(e){prompt('아래 내용을 복사하세요',t)}};
 
 /* 12/10 몽키 배치: 회선 칸 · 타일 · 선택 창 */
@@ -1884,6 +1894,8 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&
  t.insertBefore(a,t.firstChild)}catch(e){}})();</script><script id="wiredUi">(function(){
 function opts(x){return x.opts&&x.opts.length?x.opts:[{name:'선택',fee:0}]}
 function info(x){return x.info?`<div class="wuI">${String(x.info).split('\n').filter(Boolean).map(l=>esc(l)).join('<br>')}</div>`:''}
+const AREA={SK:'https://www.bworld.co.kr/myb/product/join/address/svcAveSearch.do',KT:'https://help.kt.com/serviceinfo/SearchServiceAreaByAddr.do',LG:'https://www.lguplus.com/support/online/coverage-check'};
+window.wuArea=function(){const c=$('wCar');if(!c)return;let a=$('wuArea');if(!a){a=document.createElement('a');a.id='wuArea';a.target='_blank';a.rel='noopener';c.insertAdjacentElement('afterend',a)}a.href=AREA[WS.car]||AREA.SK;a.textContent='🔍 설치지역 조회 ('+(WS.car==='LG'?'LG U+':WS.car)+')';a.title='통신사 공식 홈페이지 설치 가능 지역 조회 (몽키와 같은 곳)'};
 window.wuNet=function(){const box=$('wuNet');if(!box)return;const D0=WIRED[WS.car]||{net:[]};const si=$('wNet').value,sj=$('wWifi').value;
  $('wuNetNote').textContent=((D0.netNote||{})[WS.tab])||'';
  box.innerHTML=D0.net.map((x,i)=>[x,i]).filter(([x])=>x.tab===WS.tab).map(([x,i])=>{const on=String(i)===si;
@@ -1928,14 +1940,14 @@ function wuCard(){const C=(WIRED[WS.car]||{}).card||[];let box=$('wuCard');if(!b
 window.wuHome=wuHome;window.wuPh=wuPh;window.wuCard=wuCard;
 /* 12/11 17:25: 정책검색 주소에서는 본 프로그램이 비밀번호 뒤에 늦게 실행됨 → 준비될 때까지 기다렸다가 연결, 창이 열릴 때도 다시 그림 */
 function hook(){if(typeof window.wFillNet!=='function'||typeof window.wOpen!=='function'||typeof WS==='undefined')return false;if(window.__wuHooked)return true;window.__wuHooked=true;
- const f1=window.wFillNet;window.wFillNet=function(){const r=f1.apply(this,arguments);try{wuNet()}catch(e){}return r};
+ const f1=window.wFillNet;window.wFillNet=function(){const r=f1.apply(this,arguments);try{wuNet();wuArea()}catch(e){}return r};
  const f2=window.wOpen;window.wOpen=function(m){if(m==='wifi')m='net';if(m==='stb')m='tv';const r=f2.call(this,m);try{if(m==='net')wuNet();if(m==='tv')wuTv()}catch(e){}return r};
  if(typeof window.wFillHome==='function'){window.wFillHome=function(){try{wuHome()}catch(e){console.error(e)}}}
  if(typeof window.wFillPh==='function'){window.wFillPh=function(){try{wuPh()}catch(e){console.error(e)}}}
  const f3=window.wFillTier;if(typeof f3==='function')window.wFillTier=function(){const r=f3.apply(this,arguments);try{wuCard()}catch(e){}return r};
  document.querySelectorAll('#tab-w .wTile[data-m="wifi"]').forEach(t=>t.onclick=()=>wOpen('net'));
  document.querySelectorAll('#tab-w .wTile[data-m="stb"]').forEach(t=>t.onclick=()=>wOpen('tv'));
- try{wuNet();wuTv();wuHome();wuPh();wuCard()}catch(e){}return true}
+ try{wuNet();wuTv();wuHome();wuPh();wuCard();wuArea()}catch(e){}return true}
 if(!hook()){const iv=setInterval(()=>{if(hook())clearInterval(iv)},300)}
 const RF={'wm-net':()=>wuNet(),'wm-tv':()=>wuTv(),'wm-home':()=>wuHome(),'wm-ph':()=>wuPh(),'wm-card':()=>wuCard()};Object.keys(RF).forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(!el.classList.contains('hide')&&window.__wuHooked){try{RF[id]()}catch(e){}}}).observe(el,{attributes:true,attributeFilter:['class']})});
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#wNetTab button'))setTimeout(()=>{try{wuNet()}catch(x){}},0)});
