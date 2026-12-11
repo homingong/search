@@ -351,13 +351,20 @@ html.vpFit #tab-w .wired{min-height:0}
 #tab-w .wBill .tot{margin-top:auto!important;font-size:24px;padding-top:10px;border-top:2px solid #f3c2d4}
 #tab-w .wired h2{font-size:18px}#tab-w .wTop .seg button{font-size:14px;padding:8px 26px}
 #tab-w .wBox h3{font-size:16px}#tab-w .wTips{font-size:13px;line-height:1.7}
+/* 12/11 16:43 대표: 결합 구성원 — 요금제 칸 좁게, 월정액·월 할인액 넓게, 고른 요금제는 색 */
+#wMem .wMh,#wMem .wMr{grid-template-columns:26px 50px minmax(0,440px) minmax(120px,1fr) minmax(120px,1fr)!important;font-size:14px;gap:8px}
+
+#wMem .wMr>span:nth-child(4),#wMem .wMr>span:nth-child(5),#wMem .wMh>span:nth-child(4),#wMem .wMh>span:nth-child(5){text-align:right}
+#wMem .wMr>span:nth-child(5){font-weight:700}
+#wMem select[data-k="plan"]{background:#fff;border:1px solid #cfd3d9}
+#wMem select[data-k="plan"].sel{background:#fde8f0;border-color:#e1306c;color:#c2185b;font-weight:700}
 /* 12/11 16:34 대표: 고른 곳은 색으로 구분 */
 #tab-w .wTile.sel{background:#fde8f0!important;box-shadow:inset 0 0 0 2px #e1306c}
 #tab-w .wTile.sel b{color:#c2185b}#tab-w .wTile.sel .v{color:#222;font-weight:700}
 #tab-w .wSlot.sel{background:#fde8f0!important;border-color:#e1306c!important;box-shadow:inset 0 0 0 1px #e1306c}
 </style><script id="wiredSel">(function(){function mark(){try{document.querySelectorAll('#tab-w .wTile').forEach(function(t){var v=t.querySelector('.v');t.classList.toggle('sel',!!(v&&v.classList.contains('on')))});
-document.querySelectorAll('#tab-w .wSlot').forEach(function(t){t.classList.toggle('sel',!t.querySelector('.plus'))})}catch(e){}}
-function go(){var w=document.getElementById('tab-w');if(!w)return;new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(mark,30)}).observe(w,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});mark()}
+document.querySelectorAll('#tab-w .wSlot').forEach(function(t){t.classList.toggle('sel',!t.querySelector('.plus'))});document.querySelectorAll('#wMem select[data-k="plan"]').forEach(function(t){t.classList.toggle('sel',!!t.value)})}catch(e){}}
+function go(){var w=document.getElementById('tab-w');if(!w)return;document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('#wMem select'))setTimeout(mark,0)},true);var wm=document.getElementById('wMem');if(wm)new MutationObserver(function(){clearTimeout(go.u);go.u=setTimeout(mark,30)}).observe(wm,{childList:true,subtree:true});new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(mark,30)}).observe(w,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script></head>
 <body>
 <header>
@@ -1404,7 +1411,7 @@ const WS={car:'SK',tab:'',home:{},ph:{},comb:'',mem:[],dist:'eq',pick:0,card:'',
 function wSpeed(car,n){n=String(n);if(car==='KT'){if(/슬림/.test(n))return 100;if(/베이직/.test(n))return 500;if(/에센스|프리미엄|슈퍼/.test(n))return 1000;return 0}
  if(/100M|광랜/.test(n))return 100;if(/200M/.test(n))return 200;if(/500M|기가라이트|Slim|슬림/.test(n))return 500;if(/1G|기가|2.5|X2|X5|X10|5G|10G/i.test(n))return 1000;return 0}
 /* 몽키 결합 이름 → 플래너 결합 규칙(무선 상담과 같은 규칙) */
-const WCK={SK:{'요즘가족결합':'1','TV플러스':'tv','온가족할인':'3','한가족할인':'hg'},KT:{'총액결합할인':'1','프리미엄가족결합':'2','프리미엄싱글결합':'2s','정액결합할인':'4'},LG:{'참쉬운가족결합':'1','U+투게더결합':'2','인터넷가족끼리모여할인':'ix'}};
+const WCK={SK:{'요즘가족결합':'1','NEW 온가족플랜':'op','TV플러스':'tv','온가족할인':'3','한가족할인':'hg'},KT:{'총액결합할인':'1','프리미엄가족결합':'2','프리미엄싱글결합':'2s','정액결합할인':'4'},LG:{'참쉬운가족결합':'1','U+투게더결합':'2','인터넷가족끼리모여할인':'ix'}};
 function wCombKey(car,name){const M=WCK[car]||{};const n=String(name||'').replace(/\s/g,'');for(const k in M)if(k.replace(/\s/g,'')===n)return M[k];return ''}
 function wPlans(){return (D.plans[WS.car]||[]).slice().sort((a,b)=>b[2]-a[2])}
 function wMemFee(m){if(!m)return 0;if(m.plan==='직접')return +m.fee||0;const p=(D.plans[WS.car]||[]).find(x=>String(x[0])===String(m.plan));return p?p[2]:0}
@@ -1423,10 +1430,12 @@ function wCalc(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};const net=D0.net
  /* 결합 */
  const cb=(D0.comb||[]).find(x=>x.name===WS.comb);r.comb=cb;const ck=cb?wCombKey(car,cb.name):'';const sp=net?wSpeed(car,net.name):0;
  const mem=WS.mem.filter(m=>wMemFee(m)>0);const n=mem.length;const fees=mem.map(wMemFee);const sum=fees.reduce((a,b)=>a+b,0);
- if(cb){if(cb.poss)r.warn.push(`${cb.name}: ${cb.poss.replace(/^\*\s*/,'')}`);
+ if(cb){if(cb.poss)r.warn.push(`${cb.name}: ${cb.poss.replace(/^\*\s*/,'')} — 기존 결합 고객 요금 안내용으로 계산합니다`);
   if(!ck)r.warn.push(`${cb.name}: 이 결합의 할인 금액 규칙이 플래너에 아직 없습니다 — 몽키 결합 화면으로 확인하세요`);
   /* 인터넷·TV 쪽 */
   if(ck==='1'&&car==='SK'&&net&&n>=1){const v=sp>=1000?13200:sp>=500?11000:4400;r.disc.push([`${cb.name} 인터넷 (${sp>=1000?'기가':sp>=500?'기가라이트':'광랜'})`,v]);if(tv&&!/pop/i.test(tv.name))r.disc.push([`${cb.name} IPTV`,1100]);if(tv&&/pop/i.test(tv.name))r.warn.push('B tv POP 상품은 요즘가족결합 불가 (몽키 안내)')}
+  /* 12/11 대표: NEW 온가족플랜 — 신규 결합은 불가지만 기존 결합 고객 안내용으로 할인 계산 (SK브로드밴드 온가족플랜 안내, 3년 약정) */
+  if(ck==='op'){if(!net)r.warn.push('NEW 온가족플랜: 인터넷을 먼저 고르세요');else if(!sp)r.warn.push('인터넷 속도를 이름으로 알 수 없어 결합 할인을 확인하세요');else if(n<2)r.warn.push('NEW 온가족플랜: 휴대폰 2회선부터 할인됩니다');else{const g=sp>=1000?'기가':sp>=500?'기가라이트':'광랜';r.disc.push([`NEW 온가족플랜 인터넷 (${g})`,g==='기가'?13310:g==='기가라이트'?11110:5610]);if(g==='광랜'&&n===2)r.warn.push('NEW 온가족플랜 광랜 2회선: band 데이터 퍼펙트 이상(구 요금제) 회선이 있으면 휴대폰 할인 14,300원 — 해당하면 몽키로 확인')}}
   if(ck==='tv'){if(!tv)r.warn.push('TV플러스는 B tv를 고르세요');else if(/pop/i.test(tv.name))r.warn.push('B tv POP 상품은 TV플러스 결합 불가 (몽키 안내)');else if(WS.tvp!=='기존')r.disc.push(['TV플러스 신규결합자 (TV)',1100])}
   if(ck==='1'&&car==='KT'&&net&&n>=1){const slim=/슬림/.test(net.name);const v=sum<22000?(slim?1650:2200):sum<64900?(slim?3300:5500):5500;r.disc.push([`총액결합 인터넷 (휴대폰 월정액 합 ${won(sum)})`,v])}
   if(ck==='1'&&car==='LG'&&net&&n>=1){const v=sp>=1000?13200:sp>=500?9900:5500;r.disc.push([`참쉬운가족결합 인터넷 (${sp>=1000?'1G 이상':sp>=500?'500M':'100·200M'})`,v])}
@@ -1438,7 +1447,13 @@ function wCalc(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};const net=D0.net
   if(ck&&ck!=='tv'&&net&&!sp)r.warn.push('인터넷 속도를 이름으로 알 수 없어 결합 할인을 확인하세요');
   /* 휴대폰 쪽 — 무선 상담과 같은 결합 규칙으로 구성원마다 */
   const netK=car==='SK'?(net?(sp>=1000?'기가인터넷':sp>=500?'기가라이트':'광랜'):'없음'):car==='KT'?(net?(/슬림/.test(net.name)?'슬림':'일반'):'없음'):(net?'있음':'없음');
-  const RK={'2s':'2'};const memRule=ck&&!['ix','hg'].includes(ck);
+  const RK={'2s':'2'};const memRule=ck&&!['ix','hg','op'].includes(ck);
+  if(ck==='op'&&net&&sp&&n>=2){const g=sp>=1000?'기가':sp>=500?'기가라이트':'광랜';const nn=Math.min(n,5);
+   const T=g==='기가'?[0,0,5500,16500,22000,25300][nn]:g==='기가라이트'?[0,0,5500,16500,22000,22000][nn]:[0,0,5500,16500,16500,16500][nn];
+   const p=Math.min(WS.pick,n-1);let each=Math.floor(T/nn/10)*10;
+   mem.forEach((m,i)=>{let amt=0;if(WS.dist==='pick')amt=i===p?T:0;else if(i<nn)amt=i===0?T-each*(nn-1):each;r.mem.push({m,fee:fees[i],amt})});
+   if(n>5)r.warn.push('NEW 온가족플랜: 휴대폰은 5회선까지 결합됩니다');if(nn>=4)r.warn.push('NEW 온가족플랜: 휴대폰 4회선 이상 + 인터넷 2회선이면 두 번째 인터넷 11,000원 추가 할인')}
+  else
   mem.forEach((m,i)=>{let amt=0;if(memRule&&typeof comboDisc==='function'){let dist=WS.dist==='eq'?'같게':WS.dist==='same'?'같게':'몰아주기';
     if(car==='KT'&&ck==='1')dist=WS.dist==='eq'?'기여도':WS.dist==='same'?'같게':'몰아주기';
     if(car==='KT'&&ck==='2')dist=i===0?'베이스':'추가';
