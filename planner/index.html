@@ -781,7 +781,7 @@ select#plan,select#plan2{cursor:pointer}
 </section>
 <section class="card admin-only guide-sec">
   <h2>안내 기록 <span class="note">— 고객용 상담서 이미지·문자를 낼 때마다 누가·언제·어떤 단가 기준으로·얼마를 안내했는지 남습니다 (대표·이사만 봄)</span></h2>
-  <input id="gQ" placeholder="고객·상담자·매장·모델·차수로 찾기" style="max-width:420px">
+  <input id="gQ" placeholder="고객·상담자·매장·모델·거래처·차수로 찾기" style="max-width:420px">
   <div class="note" id="gNote" style="margin:6px 0">게시된 페이지에 로그인하면 보입니다.</div>
   <div class="scroll"><table id="gTbl"></table></div>
   <h2 style="margin-top:14px">오류 신고 <span class="note">— 현장에서 「몽키와 다름 신고」로 보낸 것 (대표·이사만 봄)</span></h2>
@@ -1355,7 +1355,7 @@ function guideRec(kind){const r=LAST,c=r.c,i=info();
   model:r.mo?r.mo.pet:'',plan:c.plan?c.plan[1]:'',plan2:c.plan2?c.plan2[1]:'',price:Math.round(r.price),gs:Math.round(r.gs||0),sup:Math.round(r.sup||0),pre:c.pre||0,preCash:c.preCash||0,used:c.used||0,
   P:Math.round(r.P),m1:Math.round(r.m1),m2:Math.round(r.m2),sep1:Math.round(r.sep1||0),sep2:Math.round(r.sep2||0),cb:r.cb1?`${r.cbName} ${Math.round(r.cb1)}`:'',cd:r.cd1?`${r.cdName} ${Math.round(r.cd1)}${c.card&&c.card.promo?' 신규발급 프로모션':''}`:'',
   wf:Math.round(r.wf1||0),fam:r.fam1||0,prem:r.prem1||0,dual:r.dual||0,mil:Math.round(r.mil1||0),ins:r.ins?`${c.insName} ${r.ins}`:'',usim:c.usim||'',
-  dealer:r.sel?r.sel.dealer:'',basis:r.basis}}
+  dealer:r.sel?r.sel.dealer:'',band:r.sel?r.sel.band||'':'',reb:r.sel&&r.sel.R!=null?Math.round(r.sel.R*10)/10:null,mg:r.realM!=null&&isFinite(r.realM)?Math.round(r.realM*10)/10:null,basis:r.basis}}
 async function logGuide(kind){const rec=guideRec(kind);
  if(!DB)return ' · 안내 기록은 게시된 페이지(로그인 상태)에서만 남습니다 — 이번 안내는 기록되지 않았습니다';
  try{await DB.collection('guides').add(rec);return ' · 안내 기록을 남겼습니다'}catch(e){return ' · 안내 기록 실패: '+(e.code||e.message)}}
@@ -1375,9 +1375,9 @@ $('repSend').onclick=async()=>{const memo=$('repMemo').value.trim().slice(0,500)
 let FBTXT='';$('repShare').onclick=()=>{if(navigator.share)navigator.share({title:'판매 플래너 피드백',text:FBTXT}).catch(()=>{})};$('repCopy').onclick=async()=>{try{await navigator.clipboard.writeText(FBTXT);$('actMsg').textContent='복사했습니다. 카톡에 붙여 넣어 대표님께 보내 주세요.'}catch(e){$('actMsg').textContent='복사가 안 됩니다. 화면을 찍어 보내 주세요.'}};
 function renderR(){$('repTbl').innerHTML=REPS.length?'<tr><th>시각</th><th>매장·상담자</th><th>조건</th><th>내용</th><th>단가 기준</th></tr>'+REPS.slice(0,200).map(g=>`<tr><td>${esc((g.at||'').slice(0,16).replace('T',' '))}</td><td>${esc(g.store)} ${esc(g.who)}</td><td>${esc(CNAME[g.car]||g.car)} ${esc(JT(g))} ${esc(g.method)} · ${esc(g.model)} · ${esc(g.plan)} · 월 ${won(g.m1)}</td><td>${esc(g.memo)}</td><td>${esc(g.basis)}</td></tr>`).join(''):'';
  $('repNote').textContent=REPS.length?`${REPS.length}건`:'아직 신고가 없습니다.'}
-function renderG(){const q=($('gQ').value||'').replace(/\s/g,'');const f=GUIDES.filter(g=>!q||[g.cust,g.who,g.store,g.model,g.basis].join('').replace(/\s/g,'').includes(q)).slice(0,200);
- $('gTbl').innerHTML='<tr><th>안내 시각</th><th>매장·상담자</th><th>고객</th><th>통신사·모델</th><th>요금제</th><th class="r">할부원금</th><th class="r">월 납부</th><th>약속</th><th>단가 기준</th><th>방식</th></tr>'+
- f.map(g=>`<tr><td>${esc((g.at||'').slice(0,16).replace('T',' '))}</td><td>${esc(g.store)} ${esc(g.who)}</td><td>${esc(g.cust)}</td><td>${esc(CNAME[g.car]||g.car)} ${esc(JT(g))} ${esc(g.method)} · ${esc(g.model)} ${esc(g.color)}</td><td>${esc(g.plan)}</td><td class="r">${won(g.P)}</td><td class="r">${won(g.m1)}</td><td>${esc(g.promise)}</td><td>${esc(g.basis)}</td><td>${esc(g.kind)}</td></tr>`).join('');
+function renderG(){const q=($('gQ').value||'').replace(/\s/g,'');const f=GUIDES.filter(g=>!q||[g.cust,g.who,g.store,g.model,g.basis,g.dealer].join('').replace(/\s/g,'').includes(q)).slice(0,200);
+ $('gTbl').innerHTML='<tr><th>안내 시각</th><th>매장·상담자</th><th>고객</th><th>통신사·모델</th><th>요금제</th><th class="r">할부원금</th><th class="r">월 납부</th><th>약속</th><th>거래처</th><th>구간</th><th class="r">리베이트</th><th class="r">추가지원</th><th class="r">현장 마진</th><th>단가 기준</th><th>방식</th></tr>'+
+ f.map(g=>`<tr><td>${esc((g.at||'').slice(0,16).replace('T',' '))}</td><td>${esc(g.store)} ${esc(g.who)}</td><td>${esc(g.cust)}</td><td>${esc(CNAME[g.car]||g.car)} ${esc(JT(g))} ${esc(g.method)} · ${esc(g.model)} ${esc(g.color)}</td><td>${esc(g.plan)}</td><td class="r">${won(g.P)}</td><td class="r">${won(g.m1)}</td><td>${esc(g.promise)}</td><td><b>${esc(g.dealer||'-')}</b></td><td>${esc(g.band||'')}</td><td class="r">${g.reb!=null?esc(g.reb)+'만':''}</td><td class="r">${won(g.sup||0)}</td><td class="r">${g.mg!=null?esc(g.mg)+'만':''}</td><td>${esc(g.basis)}</td><td>${esc(g.kind)}</td></tr>`).join('');
  $('gNote').textContent=GUIDES.length?`${GUIDES.length}건 중 ${f.length}건`:'아직 기록이 없습니다.'}
 
 /* ---------- 고객용 상담서 ---------- */
@@ -1486,11 +1486,11 @@ let SALES=[],AF='todo';
 $('bSave').onclick=async()=>{if(!LAST||LAST.block.length||infoMiss().length)return;if(!DB){$('actMsg').textContent='사후관리 저장은 게시된 페이지(로그인 상태)에서만 됩니다.';return}
  const I=info();const who=(I.store.replace('점','')+' '+I.who).trim();const memo=I.cust;
  const r=LAST,c=r.c;const ev=r.events.filter(e=>!e.info).map(e=>({date:iso(e.d),kind:e.kind,text:e.text,done:''}));
- try{await DB.collection('sales').add({at:new Date().toISOString(),open:c.open,who,memo:memo.slice(0,30),car:c.car,jtype:c.jtype,method:c.method,model:r.mo?r.mo.pet:'',plan:c.plan?c.plan[1]:'',plan2:c.plan2?c.plan2[1]:'',m2:Math.round(r.m2),dealer:r.sel?r.sel.dealer:'',events:ev});$('actMsg').textContent=`사후관리에 등록했습니다 — 안내 ${ev.length}건`}catch(e){$('actMsg').textContent='저장 실패: '+(e.code||e.message)}};
+ try{await DB.collection('sales').add({at:new Date().toISOString(),open:c.open,who,memo:memo.slice(0,30),car:c.car,jtype:c.jtype,method:c.method,model:r.mo?r.mo.pet:'',plan:c.plan?c.plan[1]:'',plan2:c.plan2?c.plan2[1]:'',m2:Math.round(r.m2),dealer:r.sel?r.sel.dealer:'',band:r.sel?r.sel.band||'':'',reb:r.sel&&r.sel.R!=null?Math.round(r.sel.R*10)/10:null,mg:r.realM!=null&&isFinite(r.realM)?Math.round(r.realM*10)/10:null,sup:Math.round(r.sup||0),P:Math.round(r.P),m1:Math.round(r.m1),events:ev});$('actMsg').textContent=`사후관리에 등록했습니다 — 안내 ${ev.length}건`}catch(e){$('actMsg').textContent='저장 실패: '+(e.code||e.message)}};
 function renderA(){seg2();const t=today();const rows=[];SALES.forEach(s=>(s.events||[]).forEach((e,i)=>rows.push({s,e,i})));
  const f=rows.filter(x=>AF==='all'||(AF==='todo'?!x.e.done&&x.e.date<=t:AF==='soon'?!x.e.done&&x.e.date>t:!!x.e.done)).sort((a,b)=>a.e.date<b.e.date?-1:1);
  $('evList').innerHTML=f.length?f.map(x=>{const st=x.e.done?'':x.e.date<t?'<span class="badge late">지남</span>':x.e.date===t?'<span class="badge today">오늘</span>':'<span class="badge">예정</span>';
-  return `<div class="ev ${x.e.done?'done':''}"><div><b>${x.e.date.replace(/-/g,'.')}</b><br>${st}</div><div><b>${esc(x.s.who)}</b> · ${esc(x.s.memo)} · ${CNAME[x.s.car]||''} ${esc(x.s.model)} (${esc(x.s.open)} 개통)<br>${esc(x.e.text)}${x.e.done?` <span class="note">— ${esc(x.e.done)}</span>`:''}</div>
+  return `<div class="ev ${x.e.done?'done':''}"><div><b>${x.e.date.replace(/-/g,'.')}</b><br>${st}</div><div><b>${esc(x.s.who)}</b> · ${esc(x.s.memo)} · ${CNAME[x.s.car]||''} ${esc(x.s.model)} (${esc(x.s.open)} 개통)${x.s.dealer?` <span class="note admin-only">· 거래처 ${esc(x.s.dealer)}${x.s.reb!=null?' · 리베이트 '+esc(x.s.reb)+'만':''}${x.s.mg!=null?' · 마진 '+esc(x.s.mg)+'만':''}</span>`:''}<br>${esc(x.e.text)}${x.e.done?` <span class="note">— ${esc(x.e.done)}</span>`:''}</div>
   <div>${x.e.done?`<button class="btn sm" data-u="${x.s.id}|${x.i}">되돌리기</button>`:`<button class="btn sm" data-c="${x.s.id}|${x.i}">전화 완료</button> <button class="btn sm" data-m="${x.s.id}|${x.i}">안내 문자</button>`}</div></div>`}).join(''):'<div class="note" style="padding:12px 0">해당하는 안내가 없습니다.</div>';
  const mark=async(k,val)=>{const [id,i]=k.split('|');const s=SALES.find(z=>z.id===id);if(!s)return;const ev=s.events.map((e,j)=>j==+i?{...e,done:val}:e);try{await DB.doc('sales/'+id).update({events:ev})}catch(e){alert('저장 실패: '+(e.code||e.message))}};
  $('evList').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>mark(b.dataset.c,'전화 완료 '+today()));
@@ -2259,7 +2259,7 @@ function fix(){var m=miss(),blocked=document.body.classList.contains('blocked');
 BT.forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){if(b.classList.contains('needInfo')&&miss().length){e.preventDefault();e.stopImmediatePropagation();openInfo()}},true)});
 function hook(){if(typeof window.gate!=='function'||typeof window.infoMiss!=='function')return false;if(window.__rqHooked)return true;window.__rqHooked=true;var g=window.gate;window.gate=function(){var r=g.apply(this,arguments);try{fix()}catch(e){}return r};try{fix()}catch(e){}return true}
 if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
-document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script>
+document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script id="dealerLog">/* 거래처 기록 표시 12/12 */</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
