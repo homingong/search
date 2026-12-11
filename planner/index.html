@@ -425,6 +425,80 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .wpBar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .wpLook{display:grid;grid-template-columns:1fr 2fr;gap:14px}.wpGuide{border:1px solid #e4e4e4;border-radius:16px;padding:16px;font-size:15px;line-height:1.8}
 .wpCar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.wpCar a{display:block;text-align:center;padding:18px 0;border:1px solid #ccc;border-radius:12px;font-size:20px;font-weight:700;color:#222;text-decoration:none}.wpCar a:hover{background:#f5f5f5}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="mkFont" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"><style id="monkeyUi">
+body,button,input,select,textarea{font-family:Roboto,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+/* ── 유선 상담 = 몽키 유선상담 ── */
+#tab-w{background:#f4f4f4}
+#tab-w .wired{background:#f4f4f4;border:0;box-shadow:none;padding:0 calc(var(--u,1px)*18) calc(var(--u,1px)*12);color:#333;border-radius:0}
+#tab-w .wired>h2{display:none}
+#tab-w .mkHdr{height:calc(var(--u,1px)*72);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u,1px)*27);font-weight:500;color:#333;background:#fff;margin:0 calc(-1*calc(var(--u,1px)*18)) calc(var(--u,1px)*13);border-bottom:1px solid #d7d7d7;letter-spacing:-.02em}
+#tab-w .wTop{display:flex;flex-wrap:nowrap;gap:calc(var(--u,1px)*9);margin:0 0 calc(var(--u,1px)*13);align-items:stretch;height:calc(var(--u,1px)*73)}
+#tab-w .wTop>*{order:5}
+#tab-w #wCar{order:0;flex:2 1 0;min-width:0!important;height:100%;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d7d7d7;border-radius:0;background:#fff;margin:0}
+#tab-w #wCar button{font-size:calc(var(--u,1px)*22)!important;font-weight:500!important;border:0;border-right:1px solid #e6e6e6;border-radius:0!important;min-width:0!important;padding:0!important;height:100%;background:#fff;color:#333}
+#tab-w #wCar button:last-child{border-right:0}
+#tab-w #wCar button.on{background:#333;color:#fff}
+#tab-w #wuArea{order:1}#tab-w .acts{order:2}#tab-w #wpLookB{order:3}#tab-w #wpPenB{order:4}
+#tab-w #wuArea,#tab-w .wuTopB,#tab-w #wCopy{flex:1 1 0;min-width:0;height:100%;margin:0!important;display:flex;align-items:center;justify-content:center;gap:calc(var(--u,1px)*10);padding:0 calc(var(--u,1px)*8)!important;border:1px solid #d7d7d7!important;border-radius:0!important;background:#fff!important;color:#333!important;font-size:calc(var(--u,1px)*20)!important;font-weight:400!important;line-height:1.3;text-align:center;white-space:normal;box-shadow:none}
+#tab-w .acts{flex:1 1 0;display:flex;min-width:0;height:100%;position:relative;margin:0!important;padding:0!important;align-items:stretch}#tab-w .acts>#wCopy{flex:1 1 auto}
+#tab-w .acts #wMsg{position:absolute;left:0;right:0;top:100%;font-size:12px;text-align:center}
+#tab-w .mkIco{width:calc(var(--u,1px)*40);height:calc(var(--u,1px)*40);flex:0 0 auto}
+#tab-w #wuArea:hover,#tab-w .wuTopB:hover,#tab-w #wCopy:hover{background:#fafafa!important}
+#tab-w .wMain{display:grid!important;grid-template-columns:219fr 439fr 438fr 438fr!important;column-gap:calc(var(--u,1px)*12)!important;height:calc(var(--u,1px)*712);align-items:stretch}
+#tab-w .wSlots{display:grid;grid-template-rows:repeat(5,1fr)!important;gap:0!important;min-height:0}
+#tab-w .wSlot{border:1px solid #d7d7d7!important;border-radius:0!important;margin-top:-1px;background:#fff;font-size:calc(var(--u,1px)*20)!important;line-height:calc(var(--u,1px)*27);color:#333;gap:0;padding:0;font-weight:500}
+#tab-w .wSlot b{font-weight:500;color:#eb4079}
+#tab-w .wSlot .minus{display:none}
+#tab-w .wSlot .plus{font-size:0!important;width:calc(var(--u,1px)*38);height:calc(var(--u,1px)*38);border:calc(var(--u,1px)*3) solid #333;border-radius:50%;position:relative;margin-bottom:calc(var(--u,1px)*12)}
+#tab-w .wSlot .plus::before,#tab-w .wSlot .plus::after{content:"";position:absolute;left:50%;top:50%;background:#333;transform:translate(-50%,-50%)}
+#tab-w .wSlot .plus::before{width:52%;height:calc(var(--u,1px)*3)}#tab-w .wSlot .plus::after{width:calc(var(--u,1px)*3);height:52%}
+#tab-w .wSlot .plus+span{font-size:calc(var(--u,1px)*18)}
+#tab-w .wTiles{grid-template-rows:repeat(5,1fr)!important;border:1px solid #d7d7d7!important;border-radius:0!important;background:#fff;min-height:0}
+#tab-w .wTile{border:0!important;border-right:1px solid #ececec!important;border-bottom:1px solid #ececec!important;gap:calc(var(--u,1px)*8)!important;padding:0 calc(var(--u,1px)*6)!important}
+#tab-w .wTile:nth-child(2n){border-right:0!important}#tab-w .wTile:nth-last-child(-n+2){border-bottom:0!important}
+#tab-w .wTile:nth-child(9){border-right:1px solid #d7d7d7!important}
+#tab-w .wTile b{font-size:calc(var(--u,1px)*20)!important;font-weight:500!important;color:#333!important}
+#tab-w .wTile .v{font-size:calc(var(--u,1px)*18)!important;color:#aaa!important;font-weight:400!important;line-height:1.25}
+#tab-w .wTile .v.on{font-size:calc(var(--u,1px)*17)!important;color:#333!important;font-weight:700!important}
+#tab-w .wTile .v.on:before{content:"• ";color:#eb4079}
+#tab-w .wTile.sel{box-shadow:inset 0 0 0 2px #eb4079!important;background:#fdeef3!important}
+#tab-w .wSlot.sel{background:#fdeef3!important;border-color:#eb4079!important;box-shadow:inset 0 0 0 1px #eb4079!important;z-index:1}
+#tab-w .wBill{background:#fff!important;border:1px solid #d7d7d7!important;border-radius:0!important;padding:calc(var(--u,1px)*16) calc(var(--u,1px)*15) calc(var(--u,1px)*22)!important;box-shadow:none!important;min-height:0;position:relative}
+#tab-w .wBill+.wBill{margin-left:calc(-1*calc(var(--u,1px)*9))}
+#tab-w .wBill.act{border:calc(var(--u,1px)*3) solid #eb4079!important;padding:calc(calc(var(--u,1px)*16) - calc(var(--u,1px)*2)) calc(calc(var(--u,1px)*15) - calc(var(--u,1px)*2)) calc(calc(var(--u,1px)*22) - calc(var(--u,1px)*2))!important}
+#tab-w .wBill h3{font-size:calc(var(--u,1px)*32)!important;font-weight:500!important;color:#333!important;margin:0 0 calc(var(--u,1px)*3)!important;line-height:calc(var(--u,1px)*40);letter-spacing:-.03em}
+#tab-w .wBill h3 .note{display:block;font-size:calc(var(--u,1px)*20)!important;font-weight:700!important;color:#eb4079!important;margin:0!important;letter-spacing:-.03em;line-height:calc(var(--u,1px)*30)}
+#tab-w #wBefore,#tab-w #wAfter{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#tab-w .wGrp{flex:1 1 0;min-height:0}
+#tab-w .wBill .ln{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u,1px)*24)!important;line-height:calc(var(--u,1px)*35);padding:0!important;border:0!important;color:#333;letter-spacing:-.02em}
+#tab-w .wBill .ln>span:first-child{font-weight:500}#tab-w .wBill .ln>span:last-child{font-weight:500;white-space:nowrap}
+#tab-w .wBill .wCardL .minus{color:#eb4079}
+#tab-w .wInst{margin:0 0 calc(var(--u,1px)*8);padding-top:calc(var(--u,1px)*6);border-top:1px dashed #d7d7d7}
+#tab-w .wInst>b{display:block;font-size:calc(var(--u,1px)*17);font-weight:500;color:#eb4079;margin:0}#tab-w .wInst .note{font-size:calc(var(--u,1px)*13)}
+#tab-w .wInst .ln{font-size:calc(var(--u,1px)*19)!important;line-height:calc(var(--u,1px)*30)}
+#tab-w .wInstT{font-size:calc(var(--u,1px)*14);padding:calc(var(--u,1px)*2) calc(var(--u,1px)*8);border:1px solid #ccc;border-radius:calc(var(--u,1px)*12);background:#fff;vertical-align:middle}
+#tab-w .wBill .tot{display:flex!important;justify-content:space-between;align-items:flex-end;margin-top:auto!important;border:0!important;padding:0!important;color:#eb4079!important}
+#tab-w .wBill .tot>span:first-child{font-size:calc(var(--u,1px)*20);font-weight:500;line-height:calc(var(--u,1px)*27)}
+#tab-w .wBill .tot>span:last-child{font-size:calc(var(--u,1px)*45);font-weight:700;line-height:1;letter-spacing:-.02em}
+#tab-w .wFirst{font-size:calc(var(--u,1px)*17);text-align:right;color:#333;margin-top:calc(var(--u,1px)*6)}#tab-w .wFirst b{color:#eb4079}#tab-w .wFirst .note{font-size:calc(var(--u,1px)*13)}
+#tab-w #wWarn{font-size:calc(var(--u,1px)*16)}
+#tab-w .wFoot{gap:calc(var(--u,1px)*18)!important;margin-top:calc(var(--u,1px)*16)!important}
+#tab-w .wFoot .wBox{background:#fff;border:1px solid #d7d7d7;border-radius:calc(var(--u,1px)*22);padding:calc(var(--u,1px)*18) calc(var(--u,1px)*18)}
+#tab-w .wFoot .wBox h3{font-size:calc(var(--u,1px)*23)!important;font-weight:500;margin:0 0 calc(var(--u,1px)*12)!important;padding-bottom:calc(var(--u,1px)*12);border-bottom:1px solid #e6e6e6}
+#tab-w .wFoot .wBox:first-child h3{color:#eb4079}
+#tab-w .wTips{font-size:calc(var(--u,1px)*18)!important;line-height:1.6!important;color:#333!important}
+#tab-w .wFoot textarea{font-size:calc(var(--u,1px)*18);min-height:calc(var(--u,1px)*150);border:0;outline:1px solid #eee}
+/* ── 무선 상담: 한 화면(1920×940)을 지키면서 몽키 글꼴·굵기·색으로 ── */
+#tab-c{color:#333}
+#tab-c .mkCol label,#tab-c .mkCol .lbl{font-size:14px!important;font-weight:500!important;color:#333}
+#tab-c .mkCol input,#tab-c .mkCol select{font-size:15px!important;font-weight:500;color:#333}
+#tab-c #dev td,#tab-c #dev th{font-size:15px!important}
+#tab-c #dev td:last-child{font-weight:500}
+#tab-c .mkH{font-size:18px!important;font-weight:700;color:#333}
+#tab-c .mkFoot span{font-size:19px!important;font-weight:500!important;color:#333}
+#tab-c .mkFoot b{font-size:28px!important;font-weight:700!important;color:#333;letter-spacing:-.02em}
+#tab-c .seg button{font-size:14px;font-weight:500}
+#tab-c .mkTabs .seg button,#tab-c .mkTabC{font-size:15px;font-weight:500}
 </style></head>
 <body>
 <header>
@@ -1537,12 +1611,17 @@ function wCalc(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};const net=D0.net
 const WINST={SK:{n:36300,nt:56100},KT:{n:36000,nt:56200},LG:{n:36300,nt:58300}};
 function wSecHtml(r,after){const isTv=x=>/IPTV|TV/.test(x[0]);const dN=after?r.disc.filter(x=>!isTv(x)).reduce((a,x)=>a+x[1],0):0,dT=after?r.disc.filter(isTv).reduce((a,x)=>a+x[1],0):0;
  const adj=(L,d)=>{if(!d||!L.length)return L;const o=L.map(x=>x.slice());let rest=d;for(const x of o){const t=Math.min(rest,x[1]);x[1]-=t;rest-=t;if(!rest)break}o[0]=[o[0][0]+` (결합 −${won(d)})`,o[0][1]];return o};
- const S=[['인터넷',adj(r.sec.net,dN)],['TV',adj(r.sec.tv,dT)],[WS.car==='KT'?'IOT':'스마트홈',r.sec.home],['전화',r.sec.ph]];
- let h=S.map(([t,L])=>`<div class="wSec"><b>${t}</b>${L.length?L.map(x=>`<div class="ln"><span>${esc(x[0])}</span><span>${x[1]?won(x[1]):(/일시납/.test(x[0])?'':(/결합 −/.test(x[0])?'0원':'무료'))}</span></div>`).join(''):'<div class="ln"><span class="note">미적용</span><span>0원</span></div>'}</div>`).join('');
-
- if(r.cardD)h+=`<div class="wSec"><b>카드 할인</b><div class="ln"><span>${esc(r.cardTx)}</span><span class="minus">−${won(r.cardD)}</span></div></div>`;
+ /* 12/11 22:23 대표: 몽키 화면과 똑같이 — 칸 이름(인터넷·WiFi·TV·셋톱박스·스마트홈·전화)과 금액만, 상품 이름은 칸에 손을 올리면 보임 */
+ const ln=(lab,v,tip,free)=>`<div class="ln" title="${esc(tip||'')}"><span>${lab}</span><span>${v?won(v):(free?'무료':'0원')}</span></div>`;
+ const sum=L=>L.reduce((a,x)=>a+x[1],0),tips=L=>L.map(x=>x[0]+' '+(x[1]?won(x[1]):'')).join('\n');
+ const N=adj(r.sec.net,dN),T=adj(r.sec.tv,dT);const g=x=>`<div class="wGrp">${x}</div>`;
+ let h=g(N.length?ln('인터넷',N[0][1],N[0][0])+N.slice(1).map(x=>ln('WiFi',x[1],x[0],true)).join(''):ln('인터넷',0))
+  +g(T.length?ln('TV',T[0][1],T[0][0])+T.slice(1).map(x=>ln('셋톱박스',x[1],x[0])).join(''):ln('TV',0))
+  +g(ln(WS.car==='KT'?'IOT':'스마트홈',sum(r.sec.home),tips(r.sec.home)))
+  +g(ln('전화',sum(r.sec.ph),tips(r.sec.ph)));
+ if(r.cardD)h+=`<div class="ln wCardL" title="${esc(r.cardTx)}"><span>청구할인카드</span><span class="minus">−${won(r.cardD)}</span></div>`;
  if(r.inst)h+=`<div class="wSec wInst"><b>첫 달 설치비 <span class="note">(1회 · 다음 달 청구서에 함께)</span></b><div class="ln"><span>${esc(r.instTx)} <button type="button" class="wInstT" onclick="WS.instW=!WS.instW;wPaint()">${WS.instW?'평일로':'주말·야간이면'}</button></span><span>${won(r.inst)}</span></div></div>`;
- return h+`<div class="tot"><span>월 납부 금액 <span class="note">(VAT 포함)</span></span><span>${won(after?r.afterCard:r.beforeCard)}</span></div>`+(r.inst?`<div class="wFirst">첫 달 청구 예상 <b>${won((after?r.afterCard:r.beforeCard)+r.inst)}</b> <span class="note">(월 납부 + 설치비)</span></div>`:'')+(r.once.length?`<div class="note">일시납 별도: ${r.once.map(x=>esc(x[0])+' '+won(x[1])).join(' · ')}</div>`:'')}
+ return h+`<div class="tot"><span>월 납부 금액<br>(VAT 포함)</span><span>${won(after?r.afterCard:r.beforeCard)}</span></div>`+(r.inst?`<div class="wFirst">첫 달 청구 예상 <b>${won((after?r.afterCard:r.beforeCard)+r.inst)}</b> <span class="note">(월 납부 + 설치비)</span></div>`:'')+(r.once.length?`<div class="note">일시납 별도: ${r.once.map(x=>esc(x[0])+' '+won(x[1])).join(' · ')}</div>`:'')}
 function wFill(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};
  $('wCar').innerHTML='';[['SK','SK'],['KT','KT'],['LG','LG U+']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=WS.car===v?'on':'';b.onclick=()=>{if(WS.car===v)return;WS.car=v;WS.tab='';WS.home={};WS.ph={};WS.comb='';WS.dist='eq';WS.mem=[];WS.card='';WS.tier='';wFill()};$('wCar').appendChild(b)});
  const tabs=[...new Set(D0.net.map(x=>x.tab))];if(!tabs.includes(WS.tab))WS.tab=tabs.find(t=>/WIFI/i.test(t))||tabs[0]||''; /* 12/11 대표: 인터넷 기본 탭 = WIFI통합 */
@@ -1587,7 +1666,7 @@ function wMemRows(){const car=WS.car;const cb=((WIRED[car]||{}).comb||[]).find(x
  $('wDist').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ck==='tv')WS.tvp=b.dataset.d;else WS.dist=b.dataset.d;wPaint(true)});
  $('wYearsW').classList.toggle('hide',!(car==='SK'&&ck==='3'));$('wCombInfo').textContent=(cb.poss?cb.poss+' · ':'')+cb.info}
 let WLAST=null;
-function wPaint(rows){const r=wCalc();WLAST=r;$('wBefore').innerHTML=wSecHtml(r,false);$('wAfter').innerHTML=wSecHtml(r,true);
+function wPaint(rows){const r=wCalc();WLAST=r;$('wBefore').innerHTML=wSecHtml(r,false);$('wAfter').innerHTML=wSecHtml(r,true);{const a=!!r.comb;$('wBefore').parentElement.classList.toggle('act',!a);$('wAfter').parentElement.classList.toggle('act',a)}
  if(rows||!$('wMem').children.length||$('wCombBox').classList.contains('hide')!==!r.comb)wMemRows();else (r.mem||[]).forEach(x=>{const i=WS.mem.indexOf(x.m);const el=$('wMem').children[i+1];if(el){el.lastElementChild.textContent=won(x.amt);const f=el.querySelector('.wMf');if(f)f.textContent=won(x.fee)}});
  if(rows===true)wMemRows();
  $('wCombSum').innerHTML=r.comb?`<div class="ln"><span>인터넷 결합 할인액</span><span>${won(r.dsum)}</span></div><div class="ln"><span>모바일 결합 할인액</span><span>${won(r.mdisc)}</span></div><div class="ln hot"><span>월 총 할인액</span><span>${won(r.totDisc)}</span></div><div class="ln"><span>1년 누적 할인 금액</span><span>${won(r.y1)}</span></div><div class="ln"><span>3년 누적 할인 금액</span><span>${won(r.y3)}</span></div>`:'';
@@ -2010,7 +2089,22 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.id==='wpPen'||t.id==='wpLook'){closeAll();return}if(t.closest('#wpMon')){mon=!mon;wpPaint()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 (function wait(){if(document.getElementById('wuArea')){wpButtons();return}setTimeout(wait,300)})();
-})();</script><script>
+})();</script><script id="monkeyUiJs">(function(){
+var SV={"area": "<svg class=\"mkIco\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2.6\"><circle cx=\"16\" cy=\"16\" r=\"11\"/><path d=\"M24 24l11 11\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "copy": "<svg class=\"mkIco\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><rect x=\"9\" y=\"5\" width=\"22\" height=\"9\"/><rect x=\"4\" y=\"14\" width=\"32\" height=\"14\" rx=\"2\"/><rect x=\"10\" y=\"22\" width=\"20\" height=\"13\"/><path d=\"M14 27h12M14 31h9\"/></svg>", "look": "<svg class=\"mkIco\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"20\" cy=\"20\" r=\"16\" stroke-dasharray=\"3 2\"/><circle cx=\"20\" cy=\"20\" r=\"11\"/><path d=\"M14 15l3 11 3-8 3 8 3-11M13 19h14\"/></svg>", "pen": "<svg class=\"mkIco\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><rect x=\"3\" y=\"6\" width=\"34\" height=\"24\" rx=\"3\"/><path d=\"M14 35h12M20 30v5\"/><ellipse cx=\"20\" cy=\"15\" rx=\"7\" ry=\"3\"/><path d=\"M13 15v6c0 1.7 3 3 7 3s7-1.3 7-3v-6\"/></svg>"};
+function U(){try{var t=document.getElementById('tab-w');if(!t||t.offsetParent===null)return;var m=t.querySelector('.wMain');var w=t.clientWidth||innerWidth;
+ var u=Math.min(w/1600,1.6);t.style.setProperty('--u',u+'px');
+ for(var i=0;i<2;i++){var top=t.getBoundingClientRect().top,bot=m.getBoundingClientRect().bottom,h=bot-top,tg=innerHeight-top-8;if(h>0&&tg>200){u=Math.min(w/1600,u*tg/h);u=Math.max(.55,Math.min(u,1.6));t.style.setProperty('--u',u+'px')}}}catch(e){}}
+function hdr(){var w=document.querySelector('#tab-w .wired');if(!w)return;var h=w.querySelector('.mkHdr');if(!h){h=document.createElement('div');h.className='mkHdr';w.insertBefore(h,w.firstChild)}
+ var d=document.getElementById('wDate'),v=d&&d.value?d.value.split('-'):null,n=new Date(),y=v?+v[0]:n.getFullYear(),m=v?+v[1]:n.getMonth()+1,dd=v?+v[2]:n.getDate();
+ var t=y+'년 '+m+'월 '+(dd<10?'0'+dd:dd)+'일 청춘대길 청약 안내서';if(h.textContent!==t)h.textContent=t}
+function lab(el,key,txt){if(!el)return;var cur=el.getAttribute('data-mk');if(cur===txt&&el.querySelector('.mkIco'))return;el.setAttribute('data-mk',txt);el.innerHTML=SV[key]+'<span>'+txt+'</span>'}
+function relabel(){lab(document.getElementById('wuArea'),'area','설치지역<br>조회하기');lab(document.getElementById('wCopy'),'copy','출력&amp;공유');lab(document.getElementById('wpLookB'),'look','위약금 조회');lab(document.getElementById('wpPenB'),'pen','예상위약금')}
+function all(){U();hdr();relabel()}
+function go(){all();var t=document.querySelector('#tab-w .wTop');if(t)new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(relabel,20)}).observe(t,{childList:true,subtree:true,characterData:true});
+ var d=document.getElementById('wDate');if(d)d.addEventListener('change',hdr);addEventListener('resize',U);
+ document.addEventListener('click',function(){setTimeout(all,60)},true);setTimeout(all,400);setTimeout(all,1500)}
+window.__mkU=all;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
