@@ -556,17 +556,19 @@ select#plan,select#plan2{cursor:pointer}
 @media print{#wpsBar{display:none}}
 </style><style id="ux1211css">
 #reqMsg{display:none!important}
-#infoBar{display:grid;grid-template-columns:auto 150px 140px 180px 150px minmax(220px,1fr) auto auto;gap:8px;align-items:end;margin-top:6px;padding:6px 10px;border:1px solid #e3e3e3;border-radius:8px;background:#fafafa}
+#infoBar{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end;padding:4px 2px 8px}
 #infoBar>div{min-width:0;position:relative}
-#infoBar>div>label:not(.ibNo){display:none}#infoBar label{display:block;font-size:12px!important;font-weight:600!important;color:#555;margin:0 0 3px}
-#infoBar input,#infoBar select{width:100%;height:34px;font-size:14px!important;margin:0}
-#infoBar .ibNo{display:flex;gap:5px;align-items:center;height:34px;font-size:13px;font-weight:600;white-space:nowrap;margin:0}
+#infoBar label{display:block;font-size:13px!important;font-weight:600!important;color:#444;margin:0 0 4px}
+#infoBar input,#infoBar select{width:100%;height:42px;font-size:16px!important;margin:0}
+#infoBar .ibHd{grid-column:1/-1;font-size:14px;color:#555}
+#infoBar .ibProm{grid-column:1/-1}
+#infoBar .ibNo{display:flex;gap:6px;align-items:center;height:30px;font-size:14px;font-weight:600;margin:0}
 #infoBar .ibNo input{width:auto;height:auto}
-#infoBar #promChips{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid #ddd;border-radius:6px;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-#infoBar .ibProm:focus-within #promChips{display:block}
-#infoBar .ibHd{display:flex;align-items:center;height:34px;font-size:13px;font-weight:700;color:#333;white-space:nowrap}#infoBar .ibSt{display:flex;align-items:center;height:34px;font-size:12px;font-weight:700;white-space:nowrap}
-#infoBar .ibLeft{color:#e8336f}
-#infoBar .ibOk{color:#2e7d32}
+#infoBar .ibSt{grid-column:2;text-align:right;font-size:14px;font-weight:700;align-self:center}
+#infoBar .ibLeft{color:#e8336f}#infoBar .ibOk{color:#2e7d32}
+#bInfo{font-size:15px!important;font-weight:700!important;padding:6px 16px!important}
+#bInfo.need{background:#e8336f!important;border-color:#e8336f!important;color:#fff!important}#bInfo.need .rqN{background:#fff;color:#e8336f}#ibDone{grid-column:1/-1;height:48px;font-size:17px;font-weight:700;border:0;border-radius:8px;background:#333;color:#fff;cursor:pointer}#ibDone.need{background:#ccc;color:#666}
+#bInfo.ok{background:#e8f5e9!important;border-color:#66bb6a!important;color:#2e7d32!important}
 .ibShake{animation:ibS .4s}@keyframes ibS{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .rqMiss{border:2px solid #e8336f!important;background:#fff4f8!important}
 .rqLab::after{content:" *";color:#e8336f;font-weight:700}
@@ -2259,22 +2261,24 @@ IDS.forEach(function(id){var el=document.getElementById(id);if(!el||el.__cm)retu
 /* ③ 필수 항목 */
 var BT=['bImg','bTxt','bSave','bSj','bPa'],F={'매장':'iStore','상담자':'iWho','고객 구분':'iCust','색상':'iColor','약속':'iPromise','요금제':'plan','변경할 요금제':'plan2'};
 function $(i){return document.getElementById(i)}
-function openInfo(){mark();var f=document.querySelector('#infoBar .rqMiss');var bar=$('infoBar');if(bar){bar.scrollIntoView({block:'center',behavior:'smooth'});bar.classList.remove('ibShake');void bar.offsetWidth;bar.classList.add('ibShake')}if(f){try{f.focus()}catch(e){}}}
+function openInfo(){var o=$('opInfo');if(o)o.classList.remove('hide');mark();setTimeout(function(){var f=document.querySelector('#infoBar .rqMiss');if(f){try{f.focus()}catch(e){}}},60)}
 function build(){if($('infoBar'))return true;var t=document.querySelector('section.mkTool');if(!t||!$('iStore'))return false;var bar=document.createElement('div');bar.id='infoBar';
- bar.innerHTML='<div class="ibHd">상담 정보</div>';var PH={iStore:'',iWho:'상담자 (예: 김OO)',iCust:'고객 (예: 홍*동 1234)',iColor:'색상 (예: 실버)',iPromise:'약속 (예: 케이스+필름, 1개월 뒤 5만원 환급)'};Object.keys(PH).forEach(function(k){if(PH[k])$(k).placeholder=PH[k]});var so=$('iStore').options[0];if(so&&!so.value)so.textContent='매장 고르세요';
+ bar.innerHTML='<div class="ibHd">고객용 상담서·문자·서식지에 들어갑니다. 빨간 칸을 채워 주세요.</div>';var PH={iStore:'',iWho:'상담자 (예: 김OO)',iCust:'고객 (예: 홍*동 1234)',iColor:'색상 (예: 실버)',iPromise:'약속 (예: 케이스+필름, 1개월 뒤 5만원 환급)'};Object.keys(PH).forEach(function(k){if(PH[k])$(k).placeholder=PH[k]});var so=$('iStore').options[0];if(so&&!so.value)so.textContent='매장 고르세요';
  ['iStore','iWho','iCust','iColor'].forEach(function(id){var w=$(id).parentElement;bar.appendChild(w)});
  var pr=$('iPromise'),pl=pr.previousElementSibling,box=document.createElement('div');box.className='ibProm';if(pl&&pl.tagName==='LABEL'){pl.textContent='약속 (사은품·환급 등 고객에게 말한 것)';box.appendChild(pl)}box.appendChild(pr);if($('promChips'))box.appendChild($('promChips'));bar.appendChild(box);
- var nb=$('iNoProm').parentElement;nb.className='ibNo';nb.removeAttribute('style');var nw=document.createElement('div');nw.appendChild(nb);bar.appendChild(nw);var st=document.createElement('div');st.className='ibSt';st.innerHTML='<span id="ibLeft"></span>';bar.appendChild(st);
- var acts=t.querySelector('.mkToolA');if(acts&&acts.nextSibling)t.insertBefore(bar,acts.nextSibling);else t.appendChild(bar);
- var ob=[].find.call(document.querySelectorAll('.btn'),function(b){return /상담 정보·약속/.test(b.textContent)});if(ob)ob.style.display='none';return true}
+ var nb=$('iNoProm').parentElement;nb.className='ibNo';nb.removeAttribute('style');var nw=document.createElement('div');nw.appendChild(nb);bar.appendChild(nw);var st=document.createElement('div');st.className='ibSt';st.innerHTML='<span id="ibLeft"></span>';bar.appendChild(st);var dn=document.createElement('button');dn.type='button';dn.id='ibDone';dn.textContent='입력 완료';dn.onclick=function(){if(miss().filter(function(x){return !/요금제/.test(x)}).length){openInfo();return}$('opInfo').classList.add('hide')};bar.appendChild(dn);
+ var bd=$('opInfo')&&$('opInfo').querySelector('.opBd');if(bd)bd.insertBefore(bar,bd.firstChild);else{var acts=t.querySelector('.mkToolA');t.appendChild(bar)}
+ var ob=[].find.call(document.querySelectorAll('.btn'),function(b){return /상담 정보·약속/.test(b.textContent)});if(ob){ob.id='bInfo';var acts=t.querySelector('.mkToolA');if(acts)acts.insertBefore(ob,acts.children[1]||null)}return true}
 function miss(){try{return infoMiss()}catch(e){return []}}
 function mark(){var m=miss();Object.keys(F).forEach(function(k){var el=$(F[k]);if(!el)return;var bad=m.some(function(x){return x.indexOf(k)===0&&(x.length===k.length||x[k.length]===' '||x[k.length]==='(')});el.classList.toggle('rqMiss',bad);var lb=el.closest('div')&&el.closest('div').querySelector('label');if(lb&&/^i/.test(F[k]))lb.classList.add('rqLab')})}
 function fix(){var m=miss(),blocked=document.body.classList.contains('blocked');BT.forEach(function(id){var b=$(id);if(!b)return;if(!blocked&&m.length&&b.disabled){b.disabled=false;b.classList.add('needInfo');b.title='필수 항목을 먼저 채워 주세요 — 누르면 입력 창이 열립니다'}else if(!m.length||blocked){b.classList.remove('needInfo');b.title=''}});
+ var BI=$('bInfo');if(BI){var nn=m.filter(function(x){return !/요금제/.test(x)}).length;BI.classList.toggle('need',!!nn&&!blocked);BI.classList.toggle('ok',!nn);BI.innerHTML=nn?'📝 상담 정보 입력 <span class="rqN">'+nn+'칸 남음</span>':'✓ 상담 정보 입력됨'}
+ var DN=$('ibDone');if(DN){var n2=m.filter(function(x){return !/요금제/.test(x)}).length;DN.classList.toggle('need',!!n2);DN.textContent=n2?'빨간 칸 '+n2+'개를 채워 주세요':'✓ 입력 완료 — 닫기'}
  var L=$('ibLeft');if(L){if(blocked){L.textContent=''}else if(m.length){L.className='ibLeft';L.textContent='⚠ 빨간 칸 '+m.filter(function(x){return !/요금제/.test(x)}).length+'개 남음'+(m.some(function(x){return /요금제/.test(x)})?' · 요금제도':'');L.title='채우면 상담서 저장·문자·서식지가 열립니다'}else{L.className='ibOk';L.textContent='✓ 다 채움'}}
  mark()}
 BT.forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){if(b.classList.contains('needInfo')&&miss().length){e.preventDefault();e.stopImmediatePropagation();openInfo()}},true)});
 function hook(){if(typeof window.gate!=='function'||typeof window.infoMiss!=='function')return false;if(window.__rqHooked)return true;window.__rqHooked=true;var g=window.gate;window.gate=function(){var r=g.apply(this,arguments);try{fix()}catch(e){}return r};try{fix()}catch(e){}return true}
-var nb2=0,ivb=setInterval(function(){if((build()&&$('opInfo'))||++nb2>100){clearInterval(ivb);build();try{fix()}catch(e){}}},100);
+var nb2=0,ivb=setInterval(function(){if(($('opInfo')&&build())||++nb2>100){clearInterval(ivb);build();try{fix()}catch(e){}}},100);
 if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
 document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script id="dealerLog">/* 거래처 기록 표시 12/12 */</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
