@@ -551,6 +551,16 @@ select#plan,select#plan2{cursor:pointer}
 #wpsMy .wpsR{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #e6e6e6;font-size:14px}
 #wpsMy .wpsR b{width:52px}#wpsMy .wpsR span{flex:1}
 @media print{#wpsBar{display:none}}
+</style><style id="ux1211css">
+#reqMsg:not(:empty){display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;padding:8px 12px;border:2px solid #e8336f;border-radius:8px;background:#fff0f5;color:#c2185b!important;font-size:15px!important;font-weight:700}
+#reqMsg .rqGo{font-size:14px;font-weight:700;padding:5px 14px;border:0;border-radius:6px;background:#e8336f;color:#fff;cursor:pointer}
+.btn.needInfo{opacity:.55;position:relative}
+.btn.need{background:#e8336f!important;color:#fff!important;border-color:#e8336f!important;font-weight:700;animation:rqP 1.6s ease-in-out infinite}
+.btn.need .rqN{display:inline-block;margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:#fff;color:#e8336f;font-size:12px;line-height:20px}
+@keyframes rqP{0%,100%{box-shadow:0 0 0 0 rgba(232,51,111,.55)}50%{box-shadow:0 0 0 6px rgba(232,51,111,0)}}
+@media (prefers-reduced-motion:reduce){.btn.need{animation:none}}
+.rqMiss{border:2px solid #e8336f!important;background:#fff4f8!important}
+.rqLab::after{content:" *필수";color:#e8336f;font-weight:700;font-size:12px}
 </style></head>
 <body>
 <header>
@@ -1205,7 +1215,7 @@ function fillCard(keep){const car=S.carrier;const L=(window.BILLF&&BILLF(car))||
 const MILN={SK:'군인 할인제도',KT:'Y군인 요금할인',LG:'현역병사 요금할인'};
 const DUALN={SK:'마이투넘버',KT:'듀얼번호',LG:'듀얼넘버 플러스'};
 function onCarrier(){$('milL').textContent=MILN[S.carrier]+' (의무복무 현역)';$('dualL').textContent=DUALN[S.carrier];$('lgExW').classList.toggle('hide',S.carrier!=='LG');if(S.carrier!=='LG'){$('lgFam').value='';$('lgPrem').value=''}S.dealer=null;S.picked=false;fillModels();fillStor();$('planQ').value='';$('plan').value='';$('plan2').value='';fillPlans();fillCombo(false);fillCard(false)}
-const SEGS=()=>{seg('carrier',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier',onCarrier);seg('jtype',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');seg('method',[['공시','이통사지원 (공시)'],['선약','선택약정 25%']],'method');seg('term',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');seg('buga',[['all','필수 부가 전체 유치'],['pick','골라서'],['none','미유치']],'bugaMode');seg('preMode',[['할인','할인으로 (할부원금↓)'],['마진','마진으로']],'preMode')};
+const SEGS=()=>{seg('carrier',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier',onCarrier);seg('jtype',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');seg('method',[['공시','이통사지원 (공시)'],['선약','선택약정 25%']],'method');seg('term',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');seg('buga',[['all','필수 부가 전체 유치'],['pick','골라서'],['none','미유치']],'bugaMode');seg('preMode',[['할인','할부원금에서 빼기'],['마진','매장에 따로 결제']],'preMode')};
 SEGS();
 ['cbOn','cbN','cbNet','cbDist'].forEach(i=>$(i).addEventListener('change',()=>{fillCombo(true);run()}));
 ['cdCard','cdOpt'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='cdCard')$('cdPromo').checked=false;fillCard(true);run()}));
@@ -1538,7 +1548,7 @@ let MY_T=null;
 function fillMy(keep){if(!keep)MY_T=JSON.parse(JSON.stringify(MY));const T=MY_T;
  mySeg('myAuto',[[false,'직접 입력 (기본)'],[true,'목표 마진으로 자동']],'supAuto');$('myMgW').classList.toggle('hide',!T.supAuto);if(!keep)$('myMg').value=T.mg==null?'':T.mg;
  mySeg('myCar',[['SK','SK'],['KT','KT'],['LG','LG U+']],'carrier');mySeg('myJt',[['010','신규가입'],['MNP','번호이동'],['기변','기기변경']],'jtype');mySeg('myMe',[['공시','공시'],['선약','선택약정']],'method');
- mySeg('myTerm',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');mySeg('myBuga',[['all','필수 부가 전체 유치'],['pick','골라서'],['none','미유치']],'bugaMode');mySeg('myPre',[['할인','할인으로'],['마진','마진으로']],'preMode');
+ mySeg('myTerm',[[24,'24개월'],[36,'36개월'],[48,'48개월']],'term');mySeg('myBuga',[['all','필수 부가 전체 유치'],['pick','골라서'],['none','미유치']],'bugaMode');mySeg('myPre',[['할인','할부원금에서 빼기'],['마진','마진으로']],'preMode');
  if(!keep){$('myDl').innerHTML=['SK','KT','LG'].map(car=>{const ds=[...new Set(D.cells.filter(x=>x[0]===car).map(x=>x[1]))].sort();return `<div><label>${CNAME[car]} 먼저 고를 거래처</label><select data-car="${car}"><option value="">리베이트 가장 높은 곳 (기본)</option>${ds.map(d=>`<option${T.dealerFix[car]===d?' selected':''}>${esc(d)}</option>`).join('')}</select></div>`}).join('');
   $('myProms').value=(T.proms||[]).join('\n');
   $('myStore').innerHTML=$('iStore').innerHTML;$('myStore').value=$('iStore').value;$('myWho').value=$('iWho').value;myLoadSj()}}
@@ -2230,7 +2240,26 @@ function hook(){if(typeof window.wFill!=='function'||typeof window.wOpts!=='func
  var f=window.wFill;window.wFill=function(){var r=f.apply(this,arguments);try{wPreset()}catch(e){}try{bar()}catch(e){}return r};
  try{wPreset()}catch(e){}bar();my();setTimeout(bar,500);return true}
 if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
-document.addEventListener('click',function(){setTimeout(function(){if(!$('wpsBar'))bar()},80)},true)})();</script><script>
+document.addEventListener('click',function(){setTimeout(function(){if(!$('wpsBar'))bar()},80)},true)})();</script><script id="ux1211">(function(){
+/* ① 천 단위 콤마 — 칸에 보이는 값만 콤마, 계산에서 읽는 값(.value)은 숫자만 */
+var IDS=['manual','used','pre','disc','proxy','svAmt','cdFix','insFee'];var D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function fmt(v){v=String(v==null?'':v);var neg=/^\s*-/.test(v);var d=v.replace(/[^\d]/g,'');if(!d)return neg?'-':'';d=d.replace(/^0+(?=\d)/,'');return (neg?'-':'')+d.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+IDS.forEach(function(id){var el=document.getElementById(id);if(!el||el.__cm)return;el.__cm=1;var raw=D.get.call(el);try{el.type='text'}catch(e){}el.setAttribute('inputmode','numeric');
+ Object.defineProperty(el,'value',{configurable:true,get:function(){var v=D.get.call(this);return v.replace(/[^\d-]/g,'')},set:function(v){D.set.call(this,fmt(v))}});el.value=raw;
+ el.addEventListener('input',function(){var o=D.get.call(el),pos=el.selectionStart==null?o.length:el.selectionStart,dl=o.slice(0,pos).replace(/[^\d]/g,'').length;var n=fmt(o);if(n===o)return;D.set.call(el,n);var k=0,i=0;while(i<n.length&&k<dl){if(/\d/.test(n[i]))k++;i++}try{el.setSelectionRange(i,i)}catch(e){}},true)});
+/* ③ 필수 항목 */
+var BT=['bImg','bTxt','bSave','bSj','bPa'],F={'매장':'iStore','상담자':'iWho','고객 구분':'iCust','색상':'iColor','약속':'iPromise','요금제':'plan','변경할 요금제':'plan2'};
+function $(i){return document.getElementById(i)}
+function openInfo(){var o=$('opInfo');if(o)o.classList.remove('hide');mark(true);setTimeout(function(){var f=document.querySelector('#opInfo .rqMiss');if(f){try{f.focus()}catch(e){}}},60)}
+function miss(){try{return infoMiss()}catch(e){return []}}
+function mark(){var m=miss();Object.keys(F).forEach(function(k){var el=$(F[k]);if(!el)return;var bad=m.some(function(x){return x.indexOf(k)===0&&(x.length===k.length||x[k.length]===' '||x[k.length]==='(')});el.classList.toggle('rqMiss',bad);var lb=el.closest('div')&&el.closest('div').querySelector('label');if(lb&&/^i/.test(F[k]))lb.classList.add('rqLab')})}
+function fix(){var m=miss(),blocked=document.body.classList.contains('blocked');BT.forEach(function(id){var b=$(id);if(!b)return;if(!blocked&&m.length&&b.disabled){b.disabled=false;b.classList.add('needInfo');b.title='필수 항목을 먼저 채워 주세요 — 누르면 입력 창이 열립니다'}else if(!m.length||blocked){b.classList.remove('needInfo');b.title=''}});
+ var r=$('reqMsg');if(r&&m.length&&!blocked&&!r.querySelector('.rqGo')){var t=r.textContent;r.innerHTML='';var sp=document.createElement('span');sp.textContent='⚠ '+t;var g=document.createElement('button');g.type='button';g.className='rqGo';g.textContent='📝 지금 채우기';g.onclick=openInfo;r.appendChild(sp);r.appendChild(g)}
+ var bi=[].find.call(document.querySelectorAll('.btn'),function(b){return /상담 정보·약속/.test(b.textContent)});if(bi){var n=bi.querySelector('.rqN');if(m.length&&!blocked){if(!n){n=document.createElement('span');n.className='rqN';bi.appendChild(n)}n.textContent=m.length}else if(n)n.remove()}mark()}
+BT.forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){if(b.classList.contains('needInfo')&&miss().length){e.preventDefault();e.stopImmediatePropagation();openInfo()}},true)});
+function hook(){if(typeof window.gate!=='function'||typeof window.infoMiss!=='function')return false;if(window.__rqHooked)return true;window.__rqHooked=true;var g=window.gate;window.gate=function(){var r=g.apply(this,arguments);try{fix()}catch(e){}return r};try{fix()}catch(e){}return true}
+if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
+document.addEventListener('input',function(){setTimeout(fix,0)},true);document.addEventListener('change',function(){setTimeout(fix,0)},true)})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
