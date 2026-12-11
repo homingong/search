@@ -1799,7 +1799,11 @@ addEventListener('load',function(){setTimeout(fitZ,300);setTimeout(fitZ,1500)});
 addEventListener('orientationchange',function(){setTimeout(fitZ,700)});
 var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;setTimeout(fitZ,200)}});
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#tabs button,.tabs button,header button');if(t)setTimeout(fitZ,250)},true);
-})();</script><div id="vpHint">📱 휴대폰을 가로로 돌리면 크게 보입니다 <button type="button" onclick="this.parentNode.remove()">닫기</button></div><script>
+})();</script><div id="vpHint">📱 휴대폰을 가로로 돌리면 크게 보입니다 <button type="button" onclick="this.parentNode.remove()">닫기</button></div><script id="psLink">/* 12/11 대표: 정책검색 주소의 플래너에서 정책검색으로 바로 가기 */
+(function(){try{if(!/\/planner\/?/.test(location.pathname))return;var t=document.querySelector('header .tabs');if(!t)return;
+ var a=document.createElement('a');a.href='../';a.textContent='🔎 정책검색으로';a.className='psGo';
+ a.style.cssText='display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#1f6feb;color:#fff;font-weight:700;text-decoration:none;margin-right:6px';
+ t.insertBefore(a,t.firstChild)}catch(e){}})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
