@@ -4,7 +4,18 @@
 <meta name="robots" content="noindex,nofollow">
 <script>window.__FIELD=true;window.__forceStaff=true</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script id="vpFit">(function(){try{
+var DW=1920,DH=960,m=document.querySelector('meta[name=viewport]');
+var touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window&&(screen.width<1300||screen.height<1300));
+if(!touch||!m||window.self!==window.top)return;
+document.documentElement.classList.add('vpFit');
+var last=0;function set(){var a=innerWidth/Math.max(1,innerHeight);if(!(a>0))return;
+ var w=Math.max(DW,Math.ceil(DH*a));if(Math.abs(w-last)<4)return;last=w;
+ m.setAttribute('content','width='+w+',user-scalable=yes,minimum-scale=0.1,maximum-scale=5');
+ document.documentElement.classList.toggle('vpPort',innerHeight>innerWidth)}
+set();addEventListener('orientationchange',function(){last=0;m.setAttribute('content','width=device-width,initial-scale=1');setTimeout(set,350)});
+addEventListener('resize',function(){document.documentElement.classList.toggle('vpPort',innerHeight>innerWidth)});
+}catch(e){}})();</script>
 <title>판매 플래너</title>
 <meta name="claude:search" content="휴대폰 매장 상담용 요금·할부 계산 화면입니다. 통신사·모델·가입유형·요금제·결합할인·제휴카드를 고르면 할부원금과 월 납부액을 계산하고, 고객용 상담서 이미지와 문자를 만듭니다. 상담서 견적기, 단말 할부 계산기와 비슷합니다.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -320,7 +331,10 @@ tr.sel td{background:#f1f3f6}
 .bgRow .bgN{font-weight:600;cursor:pointer}.bgRow .bgN small{font-weight:400;color:#888}.bgRow .bgP{text-align:right}
 .bgRow .bgI{grid-column:1/-1;white-space:pre-wrap;font-size:12px;color:#555;background:#f8f9fa;border-radius:6px;padding:6px 8px}
 .bgRow.on .bgN{color:#1c7ed6}
-</style></head>
+</style><style id="vpFitCss">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#vpHint{display:none}html.vpFit.vpPort #vpHint{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;justify-content:center;align-items:center;gap:30px;padding:28px;background:#1f2d38;color:#fff;font-size:52px;font-weight:700}
+#vpHint button{font-size:44px;padding:10px 30px;border-radius:14px;border:0;background:#fff;color:#1f2d38}
+@media print{#vpHint{display:none!important}}</style></head>
 <body>
 <header>
   <h1>판매 플래너</h1>
@@ -1770,7 +1784,7 @@ let last='';const sync=()=>{if(busy)return;const k=car()+'|'+ms.value+'|'+($('st
 document.addEventListener('click',()=>setTimeout(sync,0),true);document.addEventListener('change',()=>setTimeout(sync,0),true);
 window.mpRender=()=>{last='';sync()};
 mkBtns();render(false);
-})();</script><script>
+})();</script><div id="vpHint">📱 휴대폰을 가로로 돌리면 크게 보입니다 <button type="button" onclick="this.parentNode.remove()">닫기</button></div><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
