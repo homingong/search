@@ -1421,7 +1421,9 @@ function wCalc(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};const net=D0.net
  const wifi=net&&net.opts[wIx('wWifi')],stb=tv&&tv.opts[wIx('wStb')];
  const r={net,tv,wifi,stb,sec:{net:[],tv:[],home:[],ph:[]},once:[],disc:[],mdisc:[],warn:[],mem:[]};
  if(net){r.sec.net.push(['인터넷 '+net.name,net.fee]);if(wifi)r.sec.net.push(['와이파이 '+wifi.name,wifi.fee])}
- if(tv){r.sec.tv.push(['TV '+tv.name,tv.fee]);if(stb)r.sec.tv.push(['셋톱 '+stb.name,stb.fee])}
+ /* 12/11 몽키 0443·0446 실측: SK는 인터넷과 B tv를 같이 하면 TV 월정액 2,200원 낮음 (All 18,700→16,500 · 이코노미 12,100→9,900) */
+ const tvNet=tv&&net&&car==='SK'&&!/pop/i.test(tv.name)?2200:0;if(tv&&net&&car==='SK'&&/pop/i.test(tv.name))r.warn.push('B tv pop + 인터넷: TV 요금은 몽키로 확인하세요');
+ if(tv){r.sec.tv.push(['TV '+tv.name+(tvNet?' (인터넷 함께 −2,200)':''),tv.fee-tvNet]);if(stb)r.sec.tv.push(['셋톱 '+stb.name,stb.fee])}
  (D0.home||[]).concat(D0.pkg||[]).forEach((h,i)=>{const s=WS.home[h.name];if(!s||!(+s.q))return;const q=+s.q;const mode=s.m||(h.pay.mon!=null?'mon':'once');
   if(mode==='mon')r.sec.home.push([`${h.name}${q>1?' × '+q:''} (분납)`,(h.pay.mon||0)*q]);else{r.sec.home.push([`${h.name}${q>1?' × '+q:''} (일시납 ${won((h.pay.once||0)*q)} 별도)`,0]);r.once.push([h.name+(q>1?' × '+q:''),(h.pay.once||0)*q])}});
  const PH=D0.phone||{};Object.keys(PH).forEach(g=>{const s=WS.ph[g];if(!s||s.i===''||s.i==null)return;const p=PH[g][+s.i];if(!p)return;r.sec.ph.push([`${g.replace(/ 전화$/,'전화').replace(/\s/g,'')} ${p.name}`,p.fee]);const dv=(p.dev||[])[+s.d||0];if(dv&&dv.fee)r.sec.ph.push([`└ ${dv.name}`,dv.fee])});
