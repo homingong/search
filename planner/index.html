@@ -335,7 +335,30 @@ tr.sel td{background:#f1f3f6}
 html.vpFit #finBar{display:none!important}html.vpFit .mkTop .mkRow{grid-template-columns:minmax(0,.8fr) minmax(0,2.6fr) minmax(0,.5fr)!important}html.vpFit .mpW{flex-wrap:nowrap;min-width:0}html.vpFit #mpSort{width:118px!important;flex:0 0 118px!important}html.vpFit #modelQ{width:100px!important;flex:0 0 100px!important}html.vpFit #mpFam{min-width:0!important;width:auto!important;flex:1 1 auto!important}html.vpFit #mpCap{width:210px!important;flex:0 0 210px!important;min-width:0!important}
 #vpHint{display:none}html.vpFit.vpPort #vpHint{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;justify-content:center;align-items:center;gap:30px;padding:28px;background:#1f2d38;color:#fff;font-size:52px;font-weight:700}
 #vpHint button{font-size:44px;padding:10px 30px;border-radius:14px;border:0;background:#fff;color:#1f2d38}
-@media print{#vpHint{display:none!important}}</style></head>
+@media print{#vpHint{display:none!important}}</style><style id="wiredFit">
+main#tab-w{max-width:none!important;padding:6px!important}
+#tab-w .wired{display:flex;flex-direction:column;min-height:calc(100vh - 56px);box-sizing:border-box;margin:0}
+html.vpFit #tab-w .wired{min-height:0}
+#tab-w .wMain{flex:1 1 auto}
+@media(min-width:1100px){#tab-w .wMain{grid-template-columns:clamp(150px,11%,220px) minmax(300px,1.25fr) 1fr 1fr!important}}
+#tab-w .wSlots,#tab-w .wTiles{grid-template-rows:repeat(5,minmax(84px,1fr))!important}
+#tab-w .wTile b{font-size:17px}#tab-w .wTile .v{font-size:14px}
+#tab-w .wSlot{font-size:15px}#tab-w .wSlot .plus{font-size:28px}
+#tab-w .wBill{padding:14px 16px}#tab-w .wBill h3{font-size:18px;margin-bottom:10px}
+#tab-w #wBefore,#tab-w #wAfter{display:flex;flex-direction:column;flex:1 1 auto}
+#tab-w .wBill .ln{font-size:15px;padding:6px 0}
+#tab-w .wSum .ln{font-size:15px}
+#tab-w .wBill .tot{margin-top:auto!important;font-size:24px;padding-top:10px;border-top:2px solid #f3c2d4}
+#tab-w .wired h2{font-size:18px}#tab-w .wTop .seg button{font-size:14px;padding:8px 26px}
+#tab-w .wBox h3{font-size:16px}#tab-w .wTips{font-size:13px;line-height:1.7}
+/* 12/11 16:34 대표: 고른 곳은 색으로 구분 */
+#tab-w .wTile.sel{background:#fde8f0!important;box-shadow:inset 0 0 0 2px #e1306c}
+#tab-w .wTile.sel b{color:#c2185b}#tab-w .wTile.sel .v{color:#222;font-weight:700}
+#tab-w .wSlot.sel{background:#fde8f0!important;border-color:#e1306c!important;box-shadow:inset 0 0 0 1px #e1306c}
+</style><script id="wiredSel">(function(){function mark(){try{document.querySelectorAll('#tab-w .wTile').forEach(function(t){var v=t.querySelector('.v');t.classList.toggle('sel',!!(v&&v.classList.contains('on')))});
+document.querySelectorAll('#tab-w .wSlot').forEach(function(t){t.classList.toggle('sel',!t.querySelector('.plus'))})}catch(e){}}
+function go(){var w=document.getElementById('tab-w');if(!w)return;new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(mark,30)}).observe(w,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});mark()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script></head>
 <body>
 <header>
   <h1>판매 플래너</h1>
@@ -1787,7 +1810,7 @@ window.mpRender=()=>{last='';sync()};
 mkBtns();render(false);
 })();</script><script id="vpZoom">/* 12/11 14:19 대표: 폴드·태블릿에서 글씨가 작고 아래가 비어 보임 → 화면 높이를 채우도록 글씨·칸을 키움(body zoom)하고 남는 높이는 세 칸을 늘려 채움 */
 (function(){var H=document.documentElement;if(!H.classList.contains('vpFit'))return;
-function fitZ(){try{var b=document.body,g=document.querySelector('#tab-c .mk3'),hint=document.getElementById('vpHint');if(!g||g.offsetParent===null)return;
+function fitZ(){try{var b=document.body,g=document.querySelector('main:not(.hide) .mk3')||document.querySelector('main:not(.hide) .wired'),hint=document.getElementById('vpHint');if(!g||g.offsetParent===null)return;
  g.style.minHeight='';var iw=innerWidth,ih=innerHeight,zmax=Math.max(1,Math.min(2.6,iw/1050));
  var ok=function(z){b.style.zoom=z;var r=b.getBoundingClientRect();return r.bottom<=ih+1&&H.scrollWidth<=iw+1};
  var lo=1,hi=zmax;if(!ok(1)){b.style.zoom=1}else{for(var i=0;i<9;i++){var m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}ok(lo)}
@@ -1800,7 +1823,7 @@ addEventListener('orientationchange',function(){setTimeout(fitZ,700)});
 var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;setTimeout(fitZ,200)}});
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#tabs button,.tabs button,header button');if(t)setTimeout(fitZ,250)},true);
 })();</script><div id="vpHint">📱 휴대폰을 가로로 돌리면 크게 보입니다 <button type="button" onclick="this.parentNode.remove()">닫기</button></div><script id="psLink">/* 12/11 대표: 정책검색 주소의 플래너에서 정책검색으로 바로 가기 */
-(function(){try{if(!/\/planner\/?/.test(location.pathname))return;var t=document.querySelector('header .tabs');if(!t)return;
+(function(){try{if(!/github\.io$/.test(location.hostname)||!/\/planner\/?/.test(location.pathname))return;var t=document.querySelector('header .tabs');if(!t)return;
  var a=document.createElement('a');a.href='../';a.textContent='🔎 정책검색으로';a.className='psGo';
  a.style.cssText='display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#1f6feb;color:#fff;font-weight:700;text-decoration:none;margin-right:6px';
  t.insertBefore(a,t.firstChild)}catch(e){}})();</script><script>
