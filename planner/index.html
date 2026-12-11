@@ -542,6 +542,15 @@ body,button,input,select,textarea{font-family:Roboto,'Noto Sans KR','Noto Sans C
 #ppList .nodat{font-size:14px;color:#aaa}
 #ppList th .pp24{font-size:12px;color:#888;font-weight:400}#ppEmpty{padding:40px;text-align:center;color:#888;font-size:18px}
 select#plan,select#plan2{cursor:pointer}
+</style><style id="wPresetCss">
+#wpsBar{position:absolute;right:calc(var(--u,1px)*18);top:50%;transform:translateY(-50%);display:flex;gap:6px;align-items:center}
+#tab-w .mkHdr{position:relative}
+#wpsBar button{font-size:13px;padding:5px 10px;border:1px solid #ccc;border-radius:14px;background:#fff;color:#555;cursor:pointer;font-weight:500}
+#wpsBar button.on{border-color:#eb4079;color:#c2185b;background:#fdeef3}
+#wpsBar .note{font-size:12px;color:#888}
+#wpsMy .wpsR{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #e6e6e6;font-size:14px}
+#wpsMy .wpsR b{width:52px}#wpsMy .wpsR span{flex:1}
+@media print{#wpsBar{display:none}}
 </style></head>
 <body>
 <header>
@@ -794,6 +803,7 @@ select#plan,select#plan2{cursor:pointer}
   <h3>매장 · 서식지</h3>
   <div class="row2"><div><label>기본 매장</label><select id="myStore"></select></div><div><label>상담자</label><input id="myWho" placeholder="예: 김OO"></div>
   <div><label>매장 전화 <span class="note">서식지에 들어감</span></label><input id="myTel"></div><div><label>매장 주소 <span class="note">서식지에 들어감</span></label><input id="myAddr"></div></div>
+<h3>유선 기본 구성 <span class="note">— 유선 상담 화면 맨 위 「⭐ 이 구성을 기본으로」로 저장 · 저장한 통신사만 미리 찍힘 (이 기기에만)</span></h3><div id="wpsMy"></div>
   <div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="btn pri" id="mySave">저장</button><button class="btn" id="myReset">처음 값으로</button><span class="note" id="myMsg"></span></div>
 </section>
 </main>
@@ -2137,7 +2147,7 @@ function U(){try{var t=document.getElementById('tab-w');if(!t||t.offsetParent===
  for(var i=0;i<2;i++){var top=t.getBoundingClientRect().top,bot=m.getBoundingClientRect().bottom,h=bot-top,tg=innerHeight-top-8;if(h>0&&tg>200){u=Math.min(w/1600,u*tg/h);u=Math.max(.55,Math.min(u,1.6));t.style.setProperty('--u',u+'px')}}}catch(e){}}
 function hdr(){var w=document.querySelector('#tab-w .wired');if(!w)return;var h=w.querySelector('.mkHdr');if(!h){h=document.createElement('div');h.className='mkHdr';w.insertBefore(h,w.firstChild)}
  var d=document.getElementById('wDate'),v=d&&d.value?d.value.split('-'):null,n=new Date(),y=v?+v[0]:n.getFullYear(),m=v?+v[1]:n.getMonth()+1,dd=v?+v[2]:n.getDate();
- var t=y+'년 '+m+'월 '+(dd<10?'0'+dd:dd)+'일 청춘대길 청약 안내서';if(h.textContent!==t)h.textContent=t}
+ var t=y+'년 '+m+'월 '+(dd<10?'0'+dd:dd)+'일 청춘대길 청약 안내서';var sp=h.querySelector('.mkT');if(!sp){sp=document.createElement('span');sp.className='mkT';h.insertBefore(sp,h.firstChild)}if(sp.textContent!==t)sp.textContent=t}
 function lab(el,key,txt){if(!el)return;var cur=el.getAttribute('data-mk');if(cur===txt&&el.querySelector('.mkIco'))return;el.setAttribute('data-mk',txt);el.innerHTML=SV[key]+'<span>'+txt+'</span>'}
 function relabel(){lab(document.getElementById('wuArea'),'area','설치지역<br>조회하기');lab(document.getElementById('wCopy'),'copy','출력&amp;공유');lab(document.getElementById('wpLookB'),'look','위약금 조회');lab(document.getElementById('wpPenB'),'pen','예상위약금')}
 function all(){U();hdr();relabel()}
@@ -2195,22 +2205,32 @@ window.plPickOpen=open;
 function go(){$$('ppX').onclick=close;$$('ppM').addEventListener('click',function(e){if(e.target.id==='ppM')close()});$$('ppQ').addEventListener('input',draw);$$('ppSort').addEventListener('change',draw);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$$('ppM').classList.contains('hide'))close()});
  ['plan','plan2'].forEach(function(id){var s=$$(id);if(!s)return;var h=function(e){if(s.disabled)return;e.preventDefault();s.blur();open(id)};s.addEventListener('mousedown',h);s.addEventListener('touchstart',h,{passive:false});s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){h(e)}})})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="wPreset">(function(){
-var P={SK:{tab:/WIFI통합/,net:/^기가인터넷 와이파이 ·/,tv:/^B tv\+ max/,stb:null},
- KT:{tab:/WIFI패키지/,net:/^인터넷 에센스 와이파이 ·/,tv:/^지니TV 모든G/,stb:/^지니TV 사운드바/},
- LG:{tab:/프리미엄 안심 보상/,net:/^프리미엄 안심 보상 1G ·/,tv:/^기본형 방송패스/,stb:/^U\+tv 사운드바/}};
-window.WPRESET_TXT={SK:'기가인터넷 와이파이 + B tv+ max',KT:'인터넷 에센스 와이파이 + 지니TV 모든G + 사운드바',LG:'프리미엄 안심 보상 1G + 기본형 방송패스 + 사운드바'};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="wPreset">(function(){var K='wPresetV1';
 function $(i){return document.getElementById(i)}
-function pick(id,re){var s=$(id);if(!s||!re)return false;var o=[].find.call(s.options,function(x){return re.test(x.textContent)});if(!o)return false;s.value=o.value;return true}
-window.wPreset=function(force){try{if(typeof WS==='undefined')return false;var c=WS.car,q=P[c];if(!q)return false;
+function load(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}}
+function nm(id){var s=$(id);var o=s&&s.selectedOptions[0];return o&&s.value!==''?o.textContent.replace(/ · .*$/,''):''}
+function pick(id,name){var s=$(id);if(!s||!name)return false;var o=[].find.call(s.options,function(x){return x.textContent.replace(/ · .*$/,'')===name});if(!o)return false;s.value=o.value;return true}
+var CN={SK:'SK',KT:'KT',LG:'LG U+'};
+function txt(q){return [q.net,q.tv,q.stb].filter(Boolean).join(' + ')}
+window.wPresetGet=load;
+window.wPreset=function(force){try{if(typeof WS==='undefined')return false;var q=load()[WS.car];if(!q||!q.net)return false;
  if(!force&&(($('wNet')&&$('wNet').value)||($('wTv')&&$('wTv').value)))return false;
- var tb=[].find.call(document.querySelectorAll('#wNetTab button'),function(b){return q.tab.test(b.textContent)});if(tb)tb.click();
- if(!pick('wNet',q.net))return false;pick('wTv',q.tv);wOpts();if(q.stb)pick('wStb',q.stb);wPaint();return true}catch(e){return false}};
+ var tb=[].find.call(document.querySelectorAll('#wNetTab button'),function(b){return b.textContent===q.tab});if(tb)tb.click();
+ if(!pick('wNet',q.net))return false;if(q.tv)pick('wTv',q.tv);wOpts();if(q.wifi)pick('wWifi',q.wifi);if(q.stb)pick('wStb',q.stb);wPaint();bar();return true}catch(e){return false}};
+window.wPresetSave=function(){if(typeof WS==='undefined')return;var n=nm('wNet');if(!n){bar('인터넷을 먼저 고르세요');return}
+ var o=load();o[WS.car]={tab:WS.tab||'',net:n,wifi:nm('wWifi'),tv:nm('wTv'),stb:nm('wTv')?nm('wStb'):''};bar(save(o)?'저장했습니다':'이 기기에 저장할 수 없습니다');my()};
+window.wPresetClear=function(car){var o=load();delete o[car||WS.car];save(o);bar('해제했습니다');my()};
+function bar(msg){var h=document.querySelector('#tab-w .mkHdr');if(!h||typeof WS==='undefined')return;var b=$('wpsBar');if(!b){b=document.createElement('div');b.id='wpsBar';h.appendChild(b)}
+ var q=load()[WS.car];b.innerHTML=(msg?'<span class="note">'+msg+'</span>':'')+'<button type="button" id="wpsSave" class="'+(q?'on':'')+'" title="'+(q?'지금 기본: '+txt(q).replace(/"/g,''):'지금 고른 인터넷·TV를 이 통신사 기본으로')+'">⭐ 이 구성을 기본으로</button>'+(q?'<button type="button" id="wpsClr">기본 해제</button>':'');
+ $('wpsSave').onclick=wPresetSave;if(q)$('wpsClr').onclick=function(){wPresetClear()}}
+function my(){var m=$('wpsMy');if(!m)return;var o=load();m.innerHTML=['SK','KT','LG'].map(function(c){var q=o[c];return '<div class="wpsR"><b>'+CN[c]+'</b><span>'+(q?txt(q).replace(/</g,'&lt;'):'<span class="note">없음 — 빈 화면으로 시작</span>')+'</span>'+(q?'<button type="button" class="btn" data-c="'+c+'">해제</button>':'')+'</div>'}).join('');
+ [].forEach.call(m.querySelectorAll('button[data-c]'),function(x){x.onclick=function(){wPresetClear(x.dataset.c)}})}
 function hook(){if(typeof window.wFill!=='function'||typeof window.wOpts!=='function'||typeof WS==='undefined')return false;if(window.__wpsHooked)return true;window.__wpsHooked=true;
- if(/jsdom/i.test(navigator.userAgent||''))return true; /* 계산 시험은 빈 상태에서 시작 */
- var f=window.wFill;window.wFill=function(){var r=f.apply(this,arguments);try{wPreset()}catch(e){}return r};
- try{wPreset()}catch(e){}return true}
-if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}})();</script><script>
+ var f=window.wFill;window.wFill=function(){var r=f.apply(this,arguments);try{wPreset()}catch(e){}try{bar()}catch(e){}return r};
+ try{wPreset()}catch(e){}bar();my();setTimeout(bar,500);return true}
+if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}
+document.addEventListener('click',function(){setTimeout(function(){if(!$('wpsBar'))bar()},80)},true)})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
