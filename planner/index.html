@@ -564,7 +564,7 @@ select#plan,select#plan2{cursor:pointer}
 #infoBar .ibProm{grid-column:1/-1}
 #infoBar .ibNo{display:flex;gap:6px;align-items:center;height:30px;font-size:14px;font-weight:600;margin:0}
 #infoBar .ibNo input{width:auto;height:auto}
-#infoBar .ibSt{grid-column:2;text-align:right;font-size:14px;font-weight:700;align-self:center}
+#infoBar .ibSt{display:none!important;grid-column:2;text-align:right;font-size:14px;font-weight:700;align-self:center}
 #infoBar .ibLeft{color:#e8336f}#infoBar .ibOk{color:#2e7d32}
 #bInfo{font-size:15px!important;font-weight:700!important;padding:6px 16px!important}
 #bInfo.need{background:#e8336f!important;border-color:#e8336f!important;color:#fff!important}#bInfo.need .rqN{background:#fff;color:#e8336f}#ibDone{grid-column:1/-1;height:48px;font-size:17px;font-weight:700;border:0;border-radius:8px;background:#333;color:#fff;cursor:pointer}#ibDone.need{background:#ccc;color:#666}
@@ -2272,8 +2272,8 @@ function build(){if($('infoBar'))return true;var t=document.querySelector('secti
 function miss(){try{return infoMiss()}catch(e){return []}}
 function mark(){var m=miss();Object.keys(F).forEach(function(k){var el=$(F[k]);if(!el)return;var bad=m.some(function(x){return x.indexOf(k)===0&&(x.length===k.length||x[k.length]===' '||x[k.length]==='(')});el.classList.toggle('rqMiss',bad);var lb=el.closest('div')&&el.closest('div').querySelector('label');if(lb&&/^i/.test(F[k]))lb.classList.add('rqLab')})}
 function fix(){var m=miss(),blocked=document.body.classList.contains('blocked');BT.forEach(function(id){var b=$(id);if(!b)return;if(!blocked&&m.length&&b.disabled){b.disabled=false;b.classList.add('needInfo');b.title='필수 항목을 먼저 채워 주세요 — 누르면 입력 창이 열립니다'}else if(!m.length||blocked){b.classList.remove('needInfo');b.title=''}});
- var BI=$('bInfo');if(BI){var nn=m.filter(function(x){return !/요금제/.test(x)}).length;BI.classList.toggle('need',!!nn&&!blocked);BI.classList.toggle('ok',!nn);BI.innerHTML=nn?'📝 상담 정보 입력 <span class="rqN">'+nn+'칸 남음</span>':'✓ 상담 정보 입력됨'}
- var DN=$('ibDone');if(DN){var n2=m.filter(function(x){return !/요금제/.test(x)}).length;DN.classList.toggle('need',!!n2);DN.textContent=n2?'빨간 칸 '+n2+'개를 채워 주세요':'✓ 입력 완료 — 닫기'}
+ var BI=$('bInfo');if(BI){var nn=m.filter(function(x){return !/요금제/.test(x)}).length;BI.classList.toggle('need',!!nn&&!blocked);BI.classList.toggle('ok',!nn);BI.innerHTML=nn?'📝 상담 정보 입력':'✓ 상담 정보 입력'}
+ var DN=$('ibDone');if(DN){var n2=m.filter(function(x){return !/요금제/.test(x)}).length;DN.classList.toggle('need',!!n2);DN.textContent=n2?'빨간 칸을 채워 주세요':'✓ 입력 완료'}
  var L=$('ibLeft');if(L){if(blocked){L.textContent=''}else if(m.length){L.className='ibLeft';L.textContent='⚠ 빨간 칸 '+m.filter(function(x){return !/요금제/.test(x)}).length+'개 남음'+(m.some(function(x){return /요금제/.test(x)})?' · 요금제도':'');L.title='채우면 상담서 저장·문자·서식지가 열립니다'}else{L.className='ibOk';L.textContent='✓ 다 채움'}}
  mark()}
 BT.forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){if(b.classList.contains('needInfo')&&miss().length){e.preventDefault();e.stopImmediatePropagation();openInfo()}},true)});
