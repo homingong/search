@@ -598,6 +598,30 @@ select#plan,select#plan2{cursor:pointer}
 #dhBox #bInfo{grid-column:1/-1;min-height:48px;font-size:16px!important}
 #dhBox #bNew{grid-column:1/-1}
 @media (max-width:1300px){#dhBox{grid-template-columns:1fr}.hv{grid-template-columns:200px minmax(0,1fr)}.hvPic img{height:190px}}
+</style><style id="mdPickCss">
+#mdM{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#mdM.hide{display:none}
+#mdD{background:#fff;width:min(1100px,96vw);height:min(880px,92vh);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;color:#222}
+#mdTop{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #e3e3e3}
+#mdTop h3{margin:0 6px 0 2px;font-size:22px;font-weight:700;white-space:nowrap}
+#mdQ{flex:1 1 auto;height:48px!important;border:1px solid #ccc;border-radius:24px;padding:0 20px;font-size:19px!important}
+#mdX{width:48px;height:48px;border-radius:50%;border:3px solid #222;background:#fff;font-size:24px;font-weight:700;cursor:pointer}
+#mdTabs{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #eee}
+#mdTabs button{font-size:18px;padding:8px 22px;border:1px solid #ccc;border-radius:22px;background:#fff;color:#333;cursor:pointer;font-weight:600}
+#mdTabs button.on{background:#333;color:#fff;border-color:#333}
+#mdL{flex:1 1 auto;overflow:auto;padding:4px 14px 14px}
+.mdR{display:flex;align-items:center;gap:16px;padding:12px 10px;border-bottom:1px solid #eee;cursor:pointer}
+.mdR:hover{background:#fafafa}.mdR.on{background:#fdeef3}
+.mdR img,.mdR .mdNo{width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+.mdR .mdNo{display:block}
+.mdR .mdN{flex:1 1 auto;font-size:22px;font-weight:600;min-width:0}
+.mdR .mdN small{display:block;font-size:14px;color:#888;font-weight:400}
+.mdR .mdP{font-size:19px;color:#333;white-space:nowrap}
+.mdC{display:grid;grid-template-columns:1fr;gap:10px;padding:14px}
+.mdC button{font-size:22px;padding:18px;border:1px solid #ccc;border-radius:10px;background:#fff;cursor:pointer;text-align:left}
+.mdC button.on{border-color:#eb4079;background:#fdeef3;color:#c2185b;font-weight:700}
+#mdEmpty{padding:40px;text-align:center;color:#888;font-size:18px}
+#mpFam,#mpCap{cursor:pointer}
 </style></head>
 <body>
 <header>
@@ -2325,7 +2349,31 @@ function draw(r){try{var el=$('devInfo');if(!el)return;var s=r&&r.mo&&typeof SPE
  var im=el.querySelector('.hvPic img');if(im&&s)im.onclick=function(){devModal(s,'img')};var mb=el.querySelector('.hvMore');if(mb)mb.onclick=function(){devModal(s,'spec')}}catch(e){}}
 function hook(){if(typeof window.renderDev!=='function'||typeof SPECS==='undefined')return false;if(window.__dhHooked)return true;if(!wrap())return false;window.__dhHooked=true;
  var f=window.renderDev;window.renderDev=function(r){var x=f.apply(this,arguments);draw(r);return x};try{if(typeof LAST!=='undefined'&&LAST)draw(LAST)}catch(e){}[300,1000,2500].forEach(function(t){setTimeout(wrap,t)});new MutationObserver(function(){var di=$('devInfo'),h=$('dhBox');if(h&&di&&di.parentNode!==h){wrap()}}).observe(document.body,{childList:true,subtree:true});return true}
-if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}})();</script><script>
+if(!hook()){var n=0,iv=setInterval(function(){if(hook()||++n>600)clearInterval(iv)},100)}})();</script><div id="mdM" class="hide"><div id="mdD"><div id="mdTop"><h3 id="mdT">모델 선택</h3><input id="mdQ" type="search" placeholder="모델 이름 검색 (예: 폴드, S26, 아이폰)" autocomplete="off"><button type="button" id="mdX" title="닫기">✕</button></div><div id="mdTabs"></div><div id="mdL"></div></div></div><script id="mdPickJs">(function(){var TG=null,BR='전체';function $(i){return document.getElementById(i)}
+function esc2(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function br(t){var m=/^\[(.+?)\]\s*/.exec(t);return m?m[1]:'기타'}
+function nm(t){return t.replace(/^\[.+?\]\s*/,'').split(' · ')[0]}
+function pr(t){var i=t.indexOf(' · ');return i>=0?t.slice(i+3):''}
+function img(v){try{var S=SPECS[v]||SPECS['SM-'+v];return S?((S.colors&&S.colors[0]&&S.colors[0].img)||S.img||''):''}catch(e){return ''}}
+function draw(){var sel=$(TG);var L=[].slice.call(sel.options).filter(function(o){return o.value!==''});var cur=sel.value;
+ if(TG==='mpCap'){$('mdTabs').style.display='none';$('mdQ').style.display='none';$('mdL').innerHTML='<div class="mdC">'+L.map(function(o){return '<button type="button" data-v="'+esc2(o.value)+'" class="'+(o.value===cur?'on':'')+'">'+esc2(o.text)+'</button>'}).join('')+'</div>';
+  [].forEach.call($('mdL').querySelectorAll('button'),function(b){b.onclick=function(){pick(b.dataset.v)}});return}
+ $('mdTabs').style.display='';$('mdQ').style.display='';var have={};L.forEach(function(o){have[br(o.text)]=1});var brs=['전체'].concat(['삼성','애플'].filter(function(b){return have[b]}),Object.keys(have).filter(function(b){return b!=='삼성'&&b!=='애플'&&b!=='기타'}),have['기타']?['기타']:[]);if(brs.indexOf(BR)<0)BR='전체';
+ $('mdTabs').innerHTML=brs.map(function(b){return '<button type="button" class="'+(b===BR?'on':'')+'" data-b="'+esc2(b)+'">'+esc2(b)+'</button>'}).join('');
+ [].forEach.call($('mdTabs').querySelectorAll('button'),function(x){x.onclick=function(){BR=x.dataset.b;draw()}});
+ var q=($('mdQ').value||'').replace(/\s/g,'').toLowerCase();var R=L.filter(function(o){return (BR==='전체'||br(o.text)===BR)&&(!q||(o.text+o.value).replace(/\s/g,'').toLowerCase().indexOf(q)>=0)});
+ if(!R.length){$('mdL').innerHTML='<div id="mdEmpty">맞는 모델이 없습니다</div>';return}
+ $('mdL').innerHTML=R.map(function(o){var im=img(o.value);return '<div class="mdR'+(o.value===cur?' on':'')+'" data-v="'+esc2(o.value)+'">'+(im?'<img src="'+esc2(im)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=mdNo></span>\'">':'<span class="mdNo"></span>')+'<div class="mdN">'+esc2(nm(o.text))+'<small>'+esc2(br(o.text))+'</small></div><div class="mdP">'+esc2(pr(o.text))+'</div></div>'}).join('');
+ [].forEach.call($('mdL').querySelectorAll('.mdR'),function(r){r.onclick=function(){pick(r.dataset.v)}})}
+function pick(v){var s=$(TG);s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));close()}
+function open(id){TG=id;$('mdT').textContent=id==='mpCap'?'용량 · 출고가 선택':'모델 선택';$('mdQ').value='';$('mdM').classList.remove('hide');draw();setTimeout(function(){var o=$('mdL').querySelector('.on');if(o)o.scrollIntoView({block:'center'})},30)}
+function close(){$('mdM').classList.add('hide');TG=null}
+window.mdPickOpen=open;
+function h(e){var s=e.target&&e.target.closest&&e.target.closest('#mpFam,#mpCap');if(!s||s.disabled)return;if(e.type==='keydown'&&!(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'))return;e.preventDefault();s.blur();open(s.id)}
+function bind(){if(window.__mdBound)return;window.__mdBound=1;document.addEventListener('mousedown',h,true);document.addEventListener('touchstart',h,{capture:true,passive:false});document.addEventListener('keydown',h,true)}
+function go(){$('mdX').onclick=close;$('mdM').addEventListener('click',function(e){if(e.target.id==='mdM')close()});$('mdQ').addEventListener('input',draw);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mdM').classList.contains('hide'))close()});bind()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
