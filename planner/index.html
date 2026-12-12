@@ -735,6 +735,13 @@ label:has(> #dualOn){display:none!important}
 #tab-c>#mkInB.cBand .mkSepG>div>.fr>select{grid-column:2}
 #tab-c>#mkInB.cBand .mkSepG>div>.fr>.sepAmt{grid-column:2}
 #tab-c>#mkInB.cBand .mkSepG>div>#bgAllBtn{margin-top:6px;width:100%}
+/* 12/12 23:40 대표: 부가서비스는 예전처럼 단추 3개(필수 부가 전체 유치 · 골라서 · 미유치)로, 골라서 목록은 부가 칸 바로 아래 */
+#tab-c>#mkInB.cBand #bugaSel{display:none!important}
+#tab-c>#mkInB.cBand #buga{display:grid!important;grid-template-columns:repeat(3,1fr);height:36px;margin:0!important}
+#tab-c>#mkInB.cBand #buga button{font-size:13px!important;padding:0 4px!important;white-space:nowrap}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr>#buga{grid-column:2;grid-row:1}#tab-c>#mkInB.cBand .mkSepG>div>.fr>#sepBg{grid-column:2;grid-row:2}
+#tab-c>#mkInB.cBand #bugaPick{grid-column:3/5!important;margin-top:-4px}
+#tab-c>#mkInB.cBand #insManW,#tab-c>#mkInB.cBand #insNote{grid-column:2/3!important}
 </style><style id="usimCss">
 #tab-u{max-width:none!important;background:#f4f4f4;padding:0!important}
 .usMain{grid-template-columns:1.15fr 1fr .9fr!important}
