@@ -654,6 +654,17 @@ select#plan,select#plan2{cursor:pointer}
 #fcMsg{color:#2e7d32;font-weight:700;margin-top:8px}
 @media print{.fcTop,.fcGo,.fcX{display:none!important}}
 @media(max-width:1200px){.fcMain{grid-template-columns:1fr 1fr}.fcRes{grid-column:1/-1}}
+</style><style id="toolHideCss">
+#dhBox section.mkTool{position:relative}
+#tlHideBtn{position:absolute;top:-1px;right:-1px;z-index:3;font-size:12px;line-height:1;padding:5px 9px;border:1px solid #d7d7d7;border-radius:0 0 0 8px;background:#fafafa;color:#777;cursor:pointer}
+#tlHideBtn:hover{background:#f0f0f0;color:#333}
+#dhBox section.mkTool{padding-top:26px!important}
+#tlShowBtn{display:none}
+body.tlHide #dhBox{grid-template-columns:minmax(0,1fr) 46px!important}
+body.tlHide #dhBox section.mkTool{padding:0!important;overflow:hidden}
+body.tlHide #dhBox section.mkTool>*:not(#tlShowBtn){display:none!important}
+body.tlHide #tlShowBtn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;flex:1 1 auto;padding:16px 0;border:0;background:#fafafa;color:#888;cursor:pointer;font-size:12px;line-height:1.3;text-align:center}
+body.tlHide #tlShowBtn:hover{background:#f0f0f0;color:#333}
 </style></head>
 <body>
 <header>
@@ -2445,7 +2456,20 @@ function go(){init();draw();
  $('fcAdd').onclick=function(){ROWS.push(blank(''));draw()};$('fcClr').onclick=function(){init();draw()};
  $('fcCopy').onclick=function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('문자로 붙여 넣을 내용을 복사했습니다')},function(){msg('복사가 막혀 있습니다')})}catch(e){msg('복사 실패')}}}
 window.famCostText=text;window.famCostFromMobile=fromMobile;window.famCostFromWired=fromWired;window.famCostRows=function(){return {rows:ROWS,net:NET,tot:tot()}};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="toolHideJs">(function(){
+var K='tlHideV1';function get(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+function put(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}}
+function apply(v){document.body.classList.toggle('tlHide',!!v)}
+window.toolHide=function(v){if(v===undefined)v=!document.body.classList.contains('tlHide');apply(v);put(v);return v};
+function add(){var t=document.querySelector('#dhBox section.mkTool');if(!t)return false;
+ if(!document.getElementById('tlHideBtn')){var b=document.createElement('button');b.type='button';b.id='tlHideBtn';b.textContent='🙈 버튼 숨기기';b.title='고객에게 보이지 않게 버튼 모음을 접습니다';t.appendChild(b)}
+ if(!document.getElementById('tlShowBtn')){var c=document.createElement('button');c.type='button';c.id='tlShowBtn';c.innerHTML='<span style="font-size:18px">👁</span><span>버튼<br>보이기</span>';c.title='버튼 모음 다시 펼치기';t.appendChild(c)}
+ return true}
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('#tlHideBtn,#tlShowBtn');if(!x)return;e.preventDefault();window.toolHide(x.id==='tlHideBtn')},true);
+apply(get());
+var n=0,iv=setInterval(function(){add();if(++n>100)clearInterval(iv)},100);
+new MutationObserver(function(){if(document.querySelector('#dhBox section.mkTool')&&!document.getElementById('tlHideBtn'))add()}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
