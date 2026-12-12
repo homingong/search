@@ -719,6 +719,22 @@ label:has(> #dualOn){display:none!important}
 #mkInB h3 .sepTot{float:right;font-size:14px;color:#333;font-weight:600}
 #sdLine{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding:8px 2px;border-top:1px dashed #e3e3e3;font-size:15px;color:#555}
 #sdLine+.mkFoot{margin-top:0!important}#sdLine b{color:#eb4079;font-size:17px}
+
+/* 12/12 23:10 몽키처럼: 별도청구금액 Ⓒ 를 세 칸(Ⓐ·Ⓑ·최종) 아래 가로 띠 한 줄로 — 계산 칸 밖 */
+#tab-c>#mkInB.cBand{margin:10px 0 0;background:#fff;border:1px solid #d7d7d7;padding:0;display:block}
+#tab-c>#mkInB.cBand>h3{margin:0!important;padding:12px 18px!important;border-bottom:1px solid #e6e6e6;font-size:18px!important;font-weight:500!important;display:flex;align-items:center;gap:6px}
+#tab-c>#mkInB.cBand>h3 .note{display:none}
+#tab-c>#mkInB.cBand .mkSepG{padding:14px 18px 16px;gap:10px 28px!important}
+#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide){display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:12px}
+#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide)>label{grid-row:1;grid-column:1;margin:0!important;line-height:36px;font-size:15px!important;color:#333!important}
+#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide)>select,#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide)>input,#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide)>.mdlW{grid-row:1;grid-column:2}
+#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide)>.sepAmt{grid-column:2;margin-top:2px}
+#tab-c>#mkInB.cBand .mkSepG>div:not(.sepWide)>*:not(label):not(select):not(input):not(.mdlW):not(.sepAmt){grid-column:2}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:12px;margin:0!important}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr>label{grid-column:1;margin:0!important;line-height:36px;font-size:15px!important;color:#333!important}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr>select{grid-column:2}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr>.sepAmt{grid-column:2}
+#tab-c>#mkInB.cBand .mkSepG>div>#bgAllBtn{margin-top:6px;width:100%}
 </style><style id="usimCss">
 #tab-u{max-width:none!important;background:#f4f4f4;padding:0!important}
 .usMain{grid-template-columns:1.15fr 1fr .9fr!important}
@@ -2660,7 +2676,8 @@ function build(){var G=document.querySelector('#mkInB .mkSepG');var px=$('proxy'
  var h=document.querySelector('#mkInB h3');if(h&&!$('sepTot')){var t=document.createElement('span');t.className='sepTot';t.id='sepTot';h.appendChild(t)}
  // 원래 대납 칸 자리(목표 마진 줄)
  return true}
-function paint(){var r=GL();if(!r||!$('bugaSel'))return;
+function band(){var c=$('mkInB'),g=document.querySelector('#tab-c>.mk3');if(!c||!g)return;c.classList.add('cBand');if(g.nextElementSibling!==c)g.parentNode.insertBefore(c,g.nextSibling)}
+function paint(){var r=GL();if(!r||!$('bugaSel'))return;band();
  var us={'':'',keep:'0원',nano:'첫 달 7,700원',esim:'첫 달 2,750원',agent:'대리점 대납'}[$('usim').value];
  $('sepUs').textContent=r.usimFee?('첫 달 '+won(r.usimFee)):(us||'');$('sepIn').textContent=r.ins?('월 '+won(r.ins)):'';$('sepBg').textContent=r.bsum?('월 '+won(r.bsum)):'0원';
  var pv=+String($('proxy').value).replace(/[^\d]/g,'')||0;$('sepPx').textContent=pv?('−'+won(pv)):'';
@@ -2675,7 +2692,7 @@ function paint(){var r=GL();if(!r||!$('bugaSel'))return;
 var LL=null,obs=false;function chk(){var x=GL();if(x&&x!==LL){LL=x;try{paint()}catch(e){}}}
 function watch(){if(obs)return;var f=document.getElementById('mkFootB'),m=document.getElementById('mon');if(!f)return;obs=true;var mo=new MutationObserver(chk);mo.observe(f,{subtree:true,childList:true,characterData:true});if(m)mo.observe(m,{subtree:true,childList:true})}
 function hook(){if(typeof window.run!=='function'||window.run.__ff)return typeof window.run==='function';var o=window.run;window.run=function(){var x=o.apply(this,arguments);try{paint()}catch(e){}return x};window.run.__ff=1;return true}
-var n=0,iv=setInterval(function(){var a=build(),b=hook();watch();chk();if(a&&b){try{paint()}catch(e){}}if((a&&b&&n>20)||++n>200)clearInterval(iv)},100);
+var n=0,iv=setInterval(function(){var a=build(),b=hook();watch();chk();try{band()}catch(e){}if(a&&b){try{paint()}catch(e){}}if((a&&b&&n>20)||++n>200)clearInterval(iv)},100);
 })();</script><script id="usimJs">(function(){
 function $(i){return document.getElementById(i)}
 function num(v){return +String(v||'').replace(/[^\d]/g,'')||0}
