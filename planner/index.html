@@ -650,6 +650,23 @@ select#plan,select#plan2{cursor:pointer}
 .fcBig .k{font-size:14px;font-weight:500}.fcBig .v{font-size:34px;font-weight:700;letter-spacing:-.02em;text-align:right;margin:2px 0 8px}
 .fcBig.down .k,.fcBig.down .v{color:#2e7d32}.fcBig.up .k,.fcBig.up .v{color:#c62828}
 .fcYr{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#888;margin-top:4px}.fcYr b{font-size:16px;font-weight:600;color:#333}
+.fcSy{max-width:1560px;margin:12px auto 0;background:#fff;border:1px solid #e2e2e2;padding:20px 24px 22px}
+.fcSyH{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fcSyH h3{margin:0;font-size:17px;font-weight:600;color:#555;letter-spacing:-.02em}.fcSyH h3 small{font-size:12px;color:#aaa;font-weight:400;margin-left:6px}
+.fcSyGo{margin-left:auto;font-size:12px;padding:4px 10px;border:1px solid #e8a3bc;border-radius:12px;background:#fff;color:#c2185b;cursor:pointer;font-weight:600}
+.fcSyB{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.fcSyIn label,.fcSyL{display:block;font-size:13px;color:#888;margin-bottom:12px}
+.fcSyW{display:flex;align-items:baseline;border-bottom:1px solid #e6e6e6;margin-top:4px}
+.fcSyW input{flex:1;border:0!important;outline:none;background:transparent;font-size:20px!important;font-weight:500;text-align:right;padding:4px 0!important;height:auto!important;color:#333;min-width:0}
+.fcSyW:focus-within{border-bottom-color:#eb4079}
+.fcSyW i{font-style:normal;font-size:14px;color:#888;margin-left:2px}
+.fcSyT{margin-top:6px;height:40px;grid-template-columns:repeat(4,1fr)!important;display:grid}
+.fcSyT button{font-size:14px!important}
+.fcSyOut .r{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid #f1f1f1;font-size:14px;color:#666}
+.fcSyOut .r b{font-size:17px;font-weight:600;color:#333}
+.fcSyOut .r.k{border-top:1px solid #333;border-bottom:0;margin-top:6px;padding-top:14px}
+.fcSyOut .r.k span{font-size:15px;color:#333;font-weight:600}.fcSyOut .r.k b{font-size:26px;color:#eb4079}
+.fcSyOut .r.k2 b{font-size:20px}
 .fcNote{margin-top:12px;font-size:13px;color:#888;line-height:1.6}
 #fcMsg{color:#2e7d32;font-weight:700;margin-top:8px}
 @media print{.fcTop,.fcGo,.fcX{display:none!important}}
@@ -835,6 +852,13 @@ body.tlHide.tlNone #tlStrip:hover{background:#f0f0f0;color:#333}
 <div class="fcMain"><div class="fcP" id="fcPB"><h3>지금 가계 통신비</h3><div class="fcRows" id="fcBody"></div><div class="fcTot" id="fcTotB"></div></div>
 <div class="fcP fcAfter" id="fcPA"><h3>바꾼 뒤 가계 통신비</h3><div class="fcRows" id="fcBodyA"></div><div class="fcTot" id="fcTotA"></div></div>
 <div class="fcP fcRes" id="fcSum"></div></div>
+<div class="fcSy" id="fcSy"><div class="fcSyH"><h3>선약 기기할인 계산 <small>36~48개월 판매</small></h3><button type="button" class="fcSyGo" id="fcSyGo">⬇ 무선 상담에서</button></div>
+<div class="fcSyB"><div class="fcSyIn">
+<label>N개월 이후 요금제 (원 요금제) 월정액<span class="fcSyW"><input id="fcSyPl" inputmode="numeric" placeholder="0"><i>원</i></span></label>
+<label>출고가<span class="fcSyW"><input id="fcSyPr" inputmode="numeric" placeholder="0"><i>원</i></span></label>
+<div class="fcSyL">할부개월수<div class="fcSeg fcSyT" id="fcSyT"><button type="button" data-n="24">24개월</button><button type="button" data-n="30">30개월</button><button type="button" data-n="36" class="on">36개월</button><button type="button" data-n="48">48개월</button></div></div>
+<label>잡아야 하는 기기값<span class="fcSyW"><input id="fcSyDv" inputmode="numeric" placeholder="0"><i>원</i></span></label>
+</div><div class="fcSyOut" id="fcSyOut"></div></div></div>
 <div class="fcNote" id="fcNote">「⬇ 무선 상담」은 지금 무선 상담 화면의 유지기간 월 청구금액을, 「⬇ 유선 상담」은 유선 상담의 결합 후 월 납부 금액을 넣습니다(위 「할부 포함 / 요금만」 기준). 지금 금액도 같은 기준으로 넣어 주세요. 이 화면 내용은 저장되지 않습니다.</div>
 </section></main>
 <main id="tab-w" class="one hide">
@@ -2444,7 +2468,7 @@ function dHtml(d){return d==null?'<span class="fcDv none">—</span>':'<span cla
 function tot(){var B=0,A=0,nb=0,na=0;ROWS.concat([NET]).forEach(function(r){var b=num(r.bm),a=num(r.am);if(b!=null){B+=b;nb++}if(a!=null){A+=a;na++}});return {B:B,A:A,d:A-B,nb:nb,na:na}}
 function sum(){var t=tot();$('fcTotB').innerHTML='<span>월 합계 <small>VAT 포함</small></span><b>'+won(t.B)+'</b>';$('fcTotA').innerHTML='<span>월 합계 <small>VAT 포함</small></span><b>'+won(t.A)+'</b>';
  var cls=t.d<0?'down':t.d>0?'up':'';$('fcSum').innerHTML='<h3 class="fcDH">달라지는 금액</h3><div class="fcRows">'+ROWS.concat([NET]).map(function(r,i){return '<div class="fcR'+(r===NET?' net':'')+'">'+dHtml(dOf(r))+'</div>'}).join('')+'</div>'+
-  '<div class="fcBig '+cls+'"><div class="k">'+(t.d<0?'매달 줄어드는 금액':t.d>0?'매달 늘어나는 금액':'월 차이')+'</div><div class="v">'+won(Math.abs(t.d))+'</div><div class="fcYr"><span>1년이면</span><b>'+won(Math.abs(t.d)*12)+'</b></div><div class="fcYr"><span>2년이면</span><b>'+won(Math.abs(t.d)*24)+'</b></div></div>'}
+  '<div class="fcBig '+cls+'"><div class="k">'+(t.d<0?'매달 줄어드는 금액':t.d>0?'매달 늘어나는 금액':'월 차이')+'</div><div class="v">'+won(Math.abs(t.d))+'</div><div class="fcYr"><span>1년이면</span><b>'+won(Math.abs(t.d)*12)+'</b></div><div class="fcYr"><span>2년이면</span><b>'+won(Math.abs(t.d)*24)+'</b></div><div class="fcYr"><span>3년이면</span><b>'+won(Math.abs(t.d)*36)+'</b></div></div>'}
 function draw(){$('fcBody').innerHTML=ROWS.map(function(r,i){return rowB(r,i)}).join('')+rowB(NET,'net',true);$('fcBodyA').innerHTML=ROWS.map(function(r,i){return rowA(r,i)}).join('')+rowA(NET,'net',true);sum();
  [].forEach.call(document.querySelectorAll('#fcBody [data-k],#fcBodyA [data-k]'),function(el){var ev=el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,function(){var i=el.dataset.i,r=i==='net'?NET:ROWS[+i],k=el.dataset.k;
   if(k==='bm'||k==='am'){var o=el.value,n=fmt(o);if(n!==o)el.value=n;r[k]=num(el.value)}else r[k]=el.value;
@@ -2460,10 +2484,23 @@ function fromWired(){try{var w=typeof WLAST!=='undefined'?WLAST:null;if(!w||!(w.
 function msg(t){var n=$('fcNote');if(!n)return;var m=$('fcMsg');if(!m){m=document.createElement('div');m.id='fcMsg';n.parentNode.insertBefore(m,n)}m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(function(){m.textContent=''},4000)}
 function text(){var t=tot(),L=['[청춘대길 가계 통신비 비교]'];ROWS.forEach(function(r){if(num(r.bm)==null&&num(r.am)==null)return;L.push('· '+(r.name||'가족')+': 지금 '+won(num(r.bm)||0)+(r.bp?' ('+r.bp+')':'')+' → 바꾼 뒤 '+won(num(r.am)||0)+(r.ap?' ('+r.ap+')':''))});
  if(num(NET.bm)!=null||num(NET.am)!=null)L.push('· 인터넷·TV: 지금 '+won(num(NET.bm)||0)+' → 바꾼 뒤 '+won(num(NET.am)||0)+(NET.ap?' ('+NET.ap+')':''));
- L.push('합계: 지금 월 '+won(t.B)+' → 바꾼 뒤 월 '+won(t.A));L.push((t.d<=0?'매달 ':'매달 늘어나는 금액 ')+won(Math.abs(t.d))+(t.d<=0?' 절약 · 1년 '+won(-t.d*12)+' · 2년 '+won(-t.d*24):''));L.push('※ 상담 기준 예상 금액이며 실제 청구 금액은 통신사 청구서 기준입니다.');return L.join('\n')}
-function go(){init();draw();
+ L.push('합계: 지금 월 '+won(t.B)+' → 바꾼 뒤 월 '+won(t.A));L.push((t.d<=0?'매달 ':'매달 늘어나는 금액 ')+won(Math.abs(t.d))+(t.d<=0?' 절약 · 1년 '+won(-t.d*12)+' · 2년 '+won(-t.d*24)+' · 3년 '+won(-t.d*36):''));L.push('※ 상담 기준 예상 금액이며 실제 청구 금액은 통신사 청구서 기준입니다.');return L.join('\n')}
+var SYR={24:6.261,30:7.802,36:9.356,48:12.509},SYN=36;
+function syCalc(){var pl=num($('fcSyPl').value)||0,pr=num($('fcSyPr').value)||0,dv=num($('fcSyDv').value)||0,rt=SYR[SYN];
+ var tot=Math.round(pr*(1+rt/100)),mon=Math.round(tot/SYN),fee=Math.round(pl*0.75);
+ var R=function(k,v,c){return '<div class="r'+(c?' '+c:'')+'"><span>'+k+'</span><b>'+v+'</b></div>'};
+ $('fcSyOut').innerHTML=R('할부이자율 ('+SYN+'개월)',rt.toFixed(3)+'%')+R('이자 포함 단말 총액',won(tot))+R('이자 포함 월 할부',won(mon))+R('선약 요금 (요금제 × 75%)',won(fee))+R('단말 + 요금 (월)',won(mon+fee),'k')+R('남아야 하는 할부원금',won(pr-dv),'k2');
+ return {rate:rt,tot:tot,mon:mon,fee:fee,sum:mon+fee,left:pr-dv}}
+function syGo(){[].forEach.call(['fcSyPl','fcSyPr','fcSyDv'],function(id){var el=$(id);el.addEventListener('input',function(){var n=fmt(el.value);if(n!==el.value)el.value=n;syCalc()})});
+ [].forEach.call($('fcSyT').querySelectorAll('button'),function(b){b.onclick=function(){SYN=+b.dataset.n;[].forEach.call($('fcSyT').querySelectorAll('button'),function(x){x.className=x===b?'on':''});syCalc()}});
+ $('fcSyGo').onclick=function(){try{var r=typeof LAST!=='undefined'?LAST:null;if(!r||!r.c){msg('무선 상담을 먼저 해 주세요');return}
+  var p2=r.c.plan2&&r.c.plan2[2]?r.c.plan2:r.c.plan;if(p2&&p2[2])$('fcSyPl').value=fmt(p2[2]);if(r.price)$('fcSyPr').value=fmt(r.price);
+  var t=+r.c.term;if(SYR[t]){SYN=t;[].forEach.call($('fcSyT').querySelectorAll('button'),function(x){x.className=+x.dataset.n===t?'on':''})}syCalc();msg('무선 상담의 요금제·출고가를 넣었습니다')}catch(e){msg('불러오기 실패')}};
+ syCalc()}
+window.famCostSy=function(o){if(o){if(o.pl!=null)$('fcSyPl').value=fmt(o.pl);if(o.pr!=null)$('fcSyPr').value=fmt(o.pr);if(o.dv!=null)$('fcSyDv').value=fmt(o.dv);if(o.n&&SYR[o.n]){SYN=o.n}}return syCalc()};
+function go(){init();draw();syGo();
  [].forEach.call($('fcMode').querySelectorAll('button'),function(b){b.onclick=function(){MODE=b.dataset.m;[].forEach.call($('fcMode').querySelectorAll('button'),function(x){x.className=x===b?'on':''})}});
- $('fcAdd').onclick=function(){ROWS.push(blank(''));draw()};$('fcClr').onclick=function(){init();draw()};
+ $('fcAdd').onclick=function(){ROWS.push(blank(''));draw()};$('fcClr').onclick=function(){init();draw();['fcSyPl','fcSyPr','fcSyDv'].forEach(function(i){$(i).value=''});syCalc()};
  $('fcCopy').onclick=function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('문자로 붙여 넣을 내용을 복사했습니다')},function(){msg('복사가 막혀 있습니다')})}catch(e){msg('복사 실패')}}}
 window.famCostText=text;window.famCostFromMobile=fromMobile;window.famCostFromWired=fromWired;window.famCostRows=function(){return {rows:ROWS,net:NET,tot:tot()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="toolHideJs">(function(){
