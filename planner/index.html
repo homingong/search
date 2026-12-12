@@ -655,16 +655,26 @@ select#plan,select#plan2{cursor:pointer}
 @media print{.fcTop,.fcGo,.fcX{display:none!important}}
 @media(max-width:1200px){.fcMain{grid-template-columns:1fr 1fr}.fcRes{grid-column:1/-1}}
 </style><style id="toolHideCss">
-#dhBox section.mkTool{position:relative}
-#tlHideBtn{position:absolute;top:-1px;right:-1px;z-index:3;font-size:12px;line-height:1;padding:5px 9px;border:1px solid #d7d7d7;border-radius:0 0 0 8px;background:#fafafa;color:#777;cursor:pointer}
-#tlHideBtn:hover{background:#f0f0f0;color:#333}
-#dhBox section.mkTool{padding-top:26px!important}
-#tlShowBtn{display:none}
-body.tlHide #dhBox{grid-template-columns:minmax(0,1fr) 46px!important}
-body.tlHide #dhBox section.mkTool{padding:0!important;overflow:hidden}
-body.tlHide #dhBox section.mkTool>*:not(#tlShowBtn){display:none!important}
-body.tlHide #tlShowBtn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;flex:1 1 auto;padding:16px 0;border:0;background:#fafafa;color:#888;cursor:pointer;font-size:12px;line-height:1.3;text-align:center}
-body.tlHide #tlShowBtn:hover{background:#f0f0f0;color:#333}
+#dhBox section.mkTool{position:relative;padding-top:30px!important}
+#tlCtl{position:absolute;top:-1px;right:-1px;z-index:4;display:flex}
+#tlCtl button{font-size:12px;line-height:1;padding:6px 10px;border:1px solid #d7d7d7;background:#fafafa;color:#666;cursor:pointer;margin:0 0 0 -1px}
+#tlCtl button:first-child{border-radius:0 0 0 8px}
+#tlCtl button:hover{background:#f0f0f0;color:#333}
+#tlSet{position:absolute;top:28px;right:6px;z-index:6;width:270px;background:#fff;border:1px solid #d7d7d7;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:12px 14px;display:none;font-size:13px;color:#333;max-height:70vh;overflow:auto}
+#tlSet.open{display:block}
+#tlSet h4{margin:0 0 4px;font-size:14px;font-weight:600}
+#tlSet p{margin:0 0 8px;color:#999;font-size:12px;line-height:1.45}
+#tlSet label{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f2f2f2;cursor:pointer}
+#tlSet label input{width:16px;height:16px;accent-color:#eb4079;margin:0}
+#tlSet .tlF{display:flex;justify-content:flex-end;margin-top:8px}
+#tlSet .tlF button{font-size:13px;padding:5px 14px;border:1px solid #d7d7d7;border-radius:6px;background:#fff;cursor:pointer}
+body.tlHide #dhBox .tlOff{display:none!important}
+#tlStrip{display:none}
+body.tlHide.tlNone #dhBox{grid-template-columns:minmax(0,1fr) 46px!important}
+body.tlHide.tlNone #dhBox section.mkTool{padding:0!important}
+body.tlHide.tlNone #dhBox section.mkTool>*:not(#tlStrip):not(#tlSet){display:none!important}
+body.tlHide.tlNone #tlStrip{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;flex:1 1 auto;padding:16px 0;border:0;background:#fafafa;color:#888;cursor:pointer;font-size:12px;line-height:1.3}
+body.tlHide.tlNone #tlStrip:hover{background:#f0f0f0;color:#333}
 </style></head>
 <body>
 <header>
@@ -2457,18 +2467,36 @@ function go(){init();draw();
  $('fcCopy').onclick=function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('문자로 붙여 넣을 내용을 복사했습니다')},function(){msg('복사가 막혀 있습니다')})}catch(e){msg('복사 실패')}}}
 window.famCostText=text;window.famCostFromMobile=fromMobile;window.famCostFromWired=fromWired;window.famCostRows=function(){return {rows:ROWS,net:NET,tot:tot()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="toolHideJs">(function(){
-var K='tlHideV1';function get(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
-function put(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}}
-function apply(v){document.body.classList.toggle('tlHide',!!v)}
-window.toolHide=function(v){if(v===undefined)v=!document.body.classList.contains('tlHide');apply(v);put(v);return v};
-function add(){var t=document.querySelector('#dhBox section.mkTool');if(!t)return false;
- if(!document.getElementById('tlHideBtn')){var b=document.createElement('button');b.type='button';b.id='tlHideBtn';b.textContent='🙈 버튼 숨기기';b.title='고객에게 보이지 않게 버튼 모음을 접습니다';t.appendChild(b)}
- if(!document.getElementById('tlShowBtn')){var c=document.createElement('button');c.type='button';c.id='tlShowBtn';c.innerHTML='<span style="font-size:18px">👁</span><span>버튼<br>보이기</span>';c.title='버튼 모음 다시 펼치기';t.appendChild(c)}
- return true}
-document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('#tlHideBtn,#tlShowBtn');if(!x)return;e.preventDefault();window.toolHide(x.id==='tlHideBtn')},true);
-apply(get());
+var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function keep(){var v=ls(KK);if(!v)return DEF.slice();try{var a=JSON.parse(v);return Array.isArray(a)?a:DEF.slice()}catch(e){return DEF.slice()}}
+function tool(){return document.querySelector('#dhBox section.mkTool')}
+function items(){var t=tool();if(!t)return [];return [].filter.call(t.querySelectorAll('.mkToolA > button, .mkToolA > .btn'),function(b){return b.id!=='tlStrip'})}
+function key(b){return b.id||b.textContent.replace(/\s+/g,' ').trim()}
+function label(b){return b.textContent.replace(/\s+/g,' ').replace(/^[^0-9A-Za-z가-힣]+/u,'').trim()}
+function apply(){var simple=ls(KM)==='1',K=keep(),n=0;items().forEach(function(b){var on=K.indexOf(key(b))>=0;if(on)n++;b.classList.toggle('tlOff',!on)});
+ document.body.classList.toggle('tlHide',simple);document.body.classList.toggle('tlNone',simple&&n===0);
+ var m=document.getElementById('tlMode');var tx=simple?'상세 ▾':'간단히 ▴';if(m&&m.textContent!==tx)m.textContent=tx}
+window.toolHide=function(v){if(v===undefined)v=ls(KM)!=='1';ls(KM,v?'1':'0');apply();return v};
+window.toolKeep=function(a){if(a!==undefined){ls(KK,JSON.stringify(a));apply()}return keep()};
+function panel(){var box=document.getElementById('tlSet'),K=keep();
+ box.innerHTML='<h4>간단히 볼 때 남길 버튼</h4><p>체크한 버튼만 「간단히」에서 보입니다. 이 기기에만 저장돼요.</p>'+items().map(function(b){var k=key(b);return '<label><input type="checkbox" data-k="'+k.replace(/"/g,'&quot;')+'"'+(K.indexOf(k)>=0?' checked':'')+'>'+label(b).replace(/</g,'&lt;')+'</label>'}).join('')+'<div class="tlF"><button type="button" id="tlSetX">닫기</button></div>'}
+function add(){var t=tool();if(!t)return false;
+ if(!document.getElementById('tlCtl')){var c=document.createElement('div');c.id='tlCtl';c.innerHTML='<button type="button" id="tlGear" title="간단히 볼 때 남길 버튼 고르기">⚙</button><button type="button" id="tlMode">간단히 ▴</button>';t.appendChild(c)}
+ if(!document.getElementById('tlSet')){var s=document.createElement('div');s.id='tlSet';t.appendChild(s)}
+ if(!document.getElementById('tlStrip')){var st=document.createElement('button');st.type='button';st.id='tlStrip';st.innerHTML='<span>상세</span><span>▾</span>';st.title='버튼 전부 보기';t.appendChild(st)}
+ apply();return true}
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('#tlMode,#tlStrip,#tlGear,#tlSetX');var box=document.getElementById('tlSet');
+ if(!x){if(box&&box.classList.contains('open')&&!e.target.closest('#tlSet'))box.classList.remove('open');return}
+ e.preventDefault();e.stopPropagation();
+ if(x.id==='tlMode')window.toolHide();else if(x.id==='tlStrip')window.toolHide(false);
+ else if(x.id==='tlGear'){if(box.classList.contains('open'))box.classList.remove('open');else{panel();box.classList.add('open')}}
+ else box.classList.remove('open')},true);
+document.addEventListener('change',function(e){var c=e.target;if(!c.closest||!c.closest('#tlSet')||c.type!=='checkbox')return;
+ var K=[].map.call(document.querySelectorAll('#tlSet input:checked'),function(i){return i.dataset.k});window.toolKeep(K)},true);
+apply();
 var n=0,iv=setInterval(function(){add();if(++n>100)clearInterval(iv)},100);
-new MutationObserver(function(){if(document.querySelector('#dhBox section.mkTool')&&!document.getElementById('tlHideBtn'))add()}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(function(){if(!tool())return;if(!document.getElementById('tlCtl'))add();else apply()}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
