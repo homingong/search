@@ -742,6 +742,15 @@ label:has(> #dualOn){display:none!important}
 #tab-c>#mkInB.cBand .mkSepG>div>.fr>#buga{grid-column:2;grid-row:1}#tab-c>#mkInB.cBand .mkSepG>div>.fr>#sepBg{grid-column:2;grid-row:2}
 #tab-c>#mkInB.cBand #bugaPick{grid-column:3/5!important;margin-top:-4px}
 #tab-c>#mkInB.cBand #insManW,#tab-c>#mkInB.cBand #insNote{grid-column:2/3!important}
+/* 12/13 00:21 대표: 부가 단추 3개를 위(이름과 같은 줄), 금액은 아래 · 부가 칸 넓게, 대납 칸 좁게 */
+#tab-c>#mkInB.cBand .mkSepG{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr) minmax(0,.7fr)!important}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr{grid-template-rows:auto auto}
+#tab-c>#mkInB.cBand #buga{grid-row:1!important;grid-column:2!important;align-self:start}
+#tab-c>#mkInB.cBand #sepBg{grid-row:2!important;grid-column:2!important}
+#tab-c>#mkInB.cBand .mkSepG>div>.fr>label{grid-row:1!important}
+#tab-c>#mkInB.cBand #buga button{font-size:14px!important;overflow:visible;text-overflow:clip;letter-spacing:-.02em}
+#tab-c>#mkInB.cBand #buga{grid-template-columns:1.5fr 1fr 1fr!important}
+#tab-c>#mkInB.cBand #proxy{min-width:0}
 </style><style id="usimCss">
 #tab-u{max-width:none!important;background:#f4f4f4;padding:0!important}
 .usMain{grid-template-columns:1.15fr 1fr .9fr!important}
