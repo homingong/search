@@ -794,6 +794,17 @@ label:has(> #dualOn){display:none!important}
 #siBox .siChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#siBox .siChips button{font-size:12px;padding:4px 8px;border:1px solid #ddd;background:#fafafa;border-radius:14px;cursor:pointer}
 #siBox .siBtns{display:grid;gap:8px;margin:10px 0}#siBox .siBtns .btn{width:100%;min-height:42px;font-size:15px}
 @media (max-width:900px){#siBox .siBody{grid-template-columns:1fr}#siBox .siPrevW{max-height:46vh}}
+</style><style id="paMemoCss">
+#bImg,#bTxt{display:none!important}
+.paPg{max-height:none!important}
+#paBar{flex-wrap:wrap}
+#paMemoBar{position:sticky;top:52px;z-index:2;background:#fff;padding:6px 12px 10px;border-top:1px solid #eee;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+#paMemoBar label{display:block;font-size:13px;font-weight:600}#paMemoBar .note{font-weight:400}
+#paMemoBar textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:14px/1.45 inherit;padding:6px 8px;border:1px solid #ddd;border-radius:6px;resize:vertical}
+#paChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#paChips button{font-size:12px;padding:3px 9px;border:1px solid #ddd;background:#fafafa;border-radius:14px;cursor:pointer;color:#333}
+.paPg .pmo{border:1.5px solid #333;border-radius:2mm;padding:2.5mm 3.5mm;white-space:pre-wrap;word-break:keep-all}
+.paPg .pmo b{display:block;margin-bottom:1mm}
+@media print{#paMemoBar{display:none!important}}
 </style></head>
 <body>
 <header>
@@ -830,9 +841,8 @@ label:has(> #dualOn){display:none!important}
 <div id="devInfo" class="card devInfo hide"></div>
 <section class="card mkTool"><div class="acts mkToolA">
     <button class="btn" id="bNew" title="지금 상담 입력을 모두 지우고 처음부터">🔄 새 상담 (초기화)</button>
-    <button class="btn pri" id="bSend" title="상담서 이미지 + 아래 메모 한 장으로 문자·카톡 보내기">📷 이미지로 보내기 (메모)</button>
-     <button class="btn" id="bImg">고객용 상담서 이미지 저장</button>
-    <button class="btn" id="bPa">🖨 구매 안내서 (A4)</button>
+    <button class="btn pri" id="bImg">고객용 상담서 이미지 저장</button>
+    <button class="btn pri" id="bPa" title="고객에게 주는 안내서 — 메모 넣고 카톡·문자로 보내기·인쇄">🧾 구매 안내서 (보내기·출력)</button>
     <button class="btn" id="bSj">통신사 서식지 출력</button>
     <button class="btn" id="bRep" title="몽키·실제 청구와 금액이 다를 때">⚠ 몽키와 다름 신고</button>
     <button class="btn" id="bTxt">상담 내용 문자로 복사</button>
@@ -1125,7 +1135,7 @@ label:has(> #dualOn){display:none!important}
 </main>
 
 <div id="custSheet"></div>
-<div id="paBox"><div id="paBar"><b>구매 안내서 (A4 세로 한 장)</b><button class="btn pri" id="paPrintB">🖨 인쇄</button><button class="btn" id="paPdfB">📄 PDF 저장</button><span class="note" id="paMsg"></span><button class="btn" id="paClose">닫기</button></div><div class="paPg" id="paPg"></div></div>
+<div id="paBox"><div id="paBar"><b>구매 안내서 (A4 세로 한 장)</b><button class="btn pri" id="paPrintB">🖨 인쇄</button><button class="btn" id="paPdfB">📄 PDF 저장</button><button class="btn pri" id="paShare">📤 보내기 (카톡·문자)</button><button class="btn" id="paCopy">📋 이미지 복사</button><button class="btn" id="paImg">💾 이미지 저장</button><span class="note" id="paMsg"></span><button class="btn" id="paClose">닫기</button></div><div id="paMemoBar"><label>안내서 메모 <span class="note">(선택 · 안내서 아래 「메모」 칸, 서명 위에 들어갑니다 · 저장 안 함)</span><textarea id="paMemo" rows="2" maxlength="300" placeholder="예) 개통 예정일 전에 다시 연락드리겠습니다. 궁금한 점은 이 번호로 문자 주세요."></textarea></label><div id="paChips"></div></div><div class="paPg" id="paPg"></div></div>
 <div id="sjBox"><div id="sjBar"><b id="sjTitle">통신사 서식지</b>
  <label style="margin:0">매장 연락처 <input id="sjTel" placeholder="예: 02-000-0000"></label>
  <label style="margin:0">매장 주소 <input id="sjAddr" placeholder="서식지 판매점 주소" style="min-width:260px"></label>
@@ -2640,7 +2650,7 @@ function go(){init();draw();syGo();
  $('fcCopy').onclick=function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('문자로 붙여 넣을 내용을 복사했습니다')},function(){cpBox(t)})}catch(e){msg('복사 실패')}}}
 window.famCostText=text;window.famCostFromMobile=fromMobile;window.famCostFromWired=fromWired;window.famCostRows=function(){return {rows:ROWS,net:NET,tot:tot()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="toolHideJs">(function(){
-var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo','bSend'];
+var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo','bPa'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function keep(){var v=ls(KK);if(!v)return DEF.slice();try{var a=JSON.parse(v);return Array.isArray(a)?a:DEF.slice()}catch(e){return DEF.slice()}}
 function tool(){return document.querySelector('#dhBox section.mkTool')}
@@ -2875,6 +2885,41 @@ $('siSave').onclick=async function(){msg('이미지 만드는 중…');try{await
 $('siText').onclick=async function(){var t=CUR.text+(memoTxt()?'\n\n'+memoTxt():'');try{await navigator.clipboard.writeText(t);msg('글자로 복사했습니다.')}catch(e){if(window.cpBox)cpBox(t)}};
 [['bSend','c'],['usSend','u'],['fcSend','f'],['wSend','w']].forEach(function(x){var b=$(x[0]);if(b)b.addEventListener('click',function(){open(x[1])})});
 window.siOpen=open;window.siBlob=blob;window.siGrab=grab;
+})();</script><script id="paMemoJs">(function(){
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CH=['개통 예정일 전에 다시 연락드리겠습니다.','궁금한 점은 이 번호로 편하게 문자 주세요.','신분증 지참하시고 매장 방문해 주세요.','오늘 상담 감사합니다.'];
+function msg(t){var m=$('paMsg');if(m)m.textContent=t||''}
+// 메모 칸: 「약속」 아래, 서명 줄 바로 위 (서명은 맨 아래로)
+function apply(){var pg=$('paPg');if(!pg)return;var sg=pg.querySelector('.sg');if(!sg)return;var m=($('paMemo').value||'').trim(),el=pg.querySelector('.pmo');
+ if(!m){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.className='nt pmo';sg.parentNode.insertBefore(el,sg)}
+ el.innerHTML='<b>메모</b>'+esc(m)}
+window.paMemoApply=apply;
+function today(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function nm(){var L=(typeof LAST!=='undefined'&&LAST)?LAST:null;return '구매안내서_'+((L&&L.mo&&L.mo.pet)||'').replace(/\s/g,'')+'_'+today()+'.png'}
+function lib(u,g){return new Promise(function(res,rej){if(window[g])return res();var sc=document.createElement('script');sc.src=u;sc.onload=function(){res()};sc.onerror=rej;document.head.appendChild(sc)})}
+async function blob(){if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas');apply();
+ var el=$('paPg'),sh=el.style.boxShadow,mg=el.style.margin;el.style.boxShadow='none';el.style.margin='0';
+ try{var cv=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});return await new Promise(function(r){cv.toBlob(r,'image/png')})}finally{el.style.boxShadow=sh;el.style.margin=mg}}
+async function lg(){try{if(typeof logGuide==='function')return await logGuide('구매 안내서')}catch(e){}return ''}
+async function save(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm();document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function go(){if(!$('paMemo')||!$('bPa'))return false;
+ $('paChips').innerHTML=CH.map(function(c){return '<button type="button">'+esc(c)+'</button>'}).join('')+'<button type="button" data-x="1">지우기</button>';
+ [].forEach.call($('paChips').querySelectorAll('button'),function(b){b.onclick=function(){var t=$('paMemo');t.value=b.dataset.x?'':((t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+b.textContent);apply()}});
+ $('paMemo').addEventListener('input',apply);
+ $('bPa').addEventListener('click',function(){$('paMemo').value='';apply();msg('');
+  var sh=$('paShare');if(sh)sh.style.display=(navigator.canShare&&navigator.share)?'':'none';var cp=$('paCopy');if(cp)cp.style.display=(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)?'':'none'});
+ $('paClose').addEventListener('click',function(){$('paMemo').value=''});
+ $('paShare').onclick=async function(){msg('이미지 만드는 중…');try{var b=await blob();var f=new File([b],nm(),{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'구매 안내서'});msg('보냈습니다.'+await lg());return}
+   await save(b);msg('이 화면에서는 공유창을 열 수 없어 이미지로 저장했습니다 — 카톡·문자에서 사진으로 첨부해 주세요.'+await lg())}catch(e){if(e&&e.name==='AbortError'){msg('보내기를 취소했습니다.');return}msg('보내기에 실패했습니다 — 「이미지 저장」을 눌러 주세요.')}};
+ $('paCopy').onclick=async function(){msg('이미지 만드는 중…');try{var b=await blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);msg('복사했습니다 — 카톡 PC 대화창에 Ctrl+V 하세요.'+await lg())}catch(e){msg('이 화면에서는 이미지 복사가 막혀 있습니다 — 「이미지 저장」을 써 주세요.')}};
+ $('paImg').onclick=async function(){msg('이미지 만드는 중…');try{await save(await blob());msg('저장했습니다 — 카톡·문자에서 사진으로 첨부해 주세요.'+await lg())}catch(e){msg('이미지 저장에 실패했습니다.')}};
+ // 인쇄·PDF 전에도 메모 반영
+ ['paPrintB','paPdfB'].forEach(function(id){var b=$(id);if(b)b.addEventListener('pointerdown',apply)});
+ window.paBlob=blob;return true}
+if(!go()){var n=0,iv=setInterval(function(){if(go()||++n>100)clearInterval(iv)},100)}
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
