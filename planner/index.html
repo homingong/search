@@ -776,6 +776,24 @@ label:has(> #dualOn){display:none!important}
 #usMvL{display:block;width:100%;box-sizing:border-box;height:230px;font-size:14px;padding:4px;border:1px solid #ddd;border-radius:6px;margin:0 0 8px;color:#333;background:#fff}
 #usMvL option{padding:5px 4px;border-bottom:1px solid #f3f3f3}
 #usMvSrc{font-size:12px;color:#999;margin:-2px 0 10px}
+</style><style id="sendImgCss">
+#siBox{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#siBox.hide{display:none!important}
+#siBox .siIn{background:#fff;color:#1d1d1b;border-radius:12px;max-width:1120px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+#siBox .siHd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e6e6e6}#siBox .siHd b{font-size:16px}#siBox .siHd .btn{margin-left:auto}
+#siBox .siBody{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:16px;overflow:auto}
+#siBox .siPrevW{background:#f1f1f1;border-radius:8px;padding:12px;overflow:auto;max-height:76vh}
+.siSheet{width:720px;max-width:none;background:#fff;color:#1d1d1b;padding:28px;font:15px/1.55 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;transform-origin:0 0}
+.siSheet h3{margin:0 0 4px;font-size:22px}.siSheet table{width:100%;border-collapse:collapse}.siSheet table td{border-bottom:1px solid #e3e1db;padding:7px 4px;color:#1d1d1b}
+.siSheet .bx{display:flex;gap:10px;margin:14px 0}.siSheet .bx div{flex:1;background:#eef4f8;border-radius:10px;padding:10px}.siSheet .bx b{display:block;font-size:20px}
+.siSheet .siTx{white-space:pre-wrap;word-break:keep-all}.siSheet .siTx .t{font-size:20px;font-weight:700;margin:0 0 8px}.siSheet .siTx .l{padding:6px 0;border-bottom:1px solid #eee}.siSheet .siTx .s{font-weight:700;color:#1f5f8b}.siSheet .siTx .n{color:#888;font-size:13px;border:0}
+.siMemoOut{margin-top:16px;border:2px solid #eb4079;border-radius:10px;padding:12px 14px;white-space:pre-wrap;word-break:keep-all;font-size:16px;background:#fff6f9}
+.siMemoOut::before{content:"상담사 메모";display:block;font-size:12px;font-weight:700;color:#eb4079;margin-bottom:4px}
+.siFoot{margin-top:14px;font-size:12px;color:#999;text-align:right}
+#siBox .siL{display:block;font-size:13px;color:#666}#siBox textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:15px/1.5 inherit;padding:8px;border:1px solid #ddd;border-radius:6px;resize:vertical}
+#siBox .siChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#siBox .siChips button{font-size:12px;padding:4px 8px;border:1px solid #ddd;background:#fafafa;border-radius:14px;cursor:pointer}
+#siBox .siBtns{display:grid;gap:8px;margin:10px 0}#siBox .siBtns .btn{width:100%;min-height:42px;font-size:15px}
+@media (max-width:900px){#siBox .siBody{grid-template-columns:1fr}#siBox .siPrevW{max-height:46vh}}
 </style></head>
 <body>
 <header>
@@ -812,7 +830,8 @@ label:has(> #dualOn){display:none!important}
 <div id="devInfo" class="card devInfo hide"></div>
 <section class="card mkTool"><div class="acts mkToolA">
     <button class="btn" id="bNew" title="지금 상담 입력을 모두 지우고 처음부터">🔄 새 상담 (초기화)</button>
-    <button class="btn pri" id="bImg">고객용 상담서 이미지 저장</button>
+    <button class="btn pri" id="bSend" title="상담서 이미지 + 아래 메모 한 장으로 문자·카톡 보내기">📷 이미지로 보내기 (메모)</button>
+     <button class="btn" id="bImg">고객용 상담서 이미지 저장</button>
     <button class="btn" id="bPa">🖨 구매 안내서 (A4)</button>
     <button class="btn" id="bSj">통신사 서식지 출력</button>
     <button class="btn" id="bRep" title="몽키·실제 청구와 금액이 다를 때">⚠ 몽키와 다름 신고</button>
@@ -933,7 +952,7 @@ label:has(> #dualOn){display:none!important}
 <main id="tab-h" class="one hide"><section class="fcW">
 <div class="fcHdr"><span>가계 통신비 비교</span><span class="fcHdrS">지금 내는 금액과 바꾼 뒤 금액 · 월, VAT 포함</span></div>
 <div class="fcTop"><div class="fcSeg" id="fcMode"><button type="button" data-m="all" class="on">할부 포함해서 비교</button><button type="button" data-m="fee">요금만 비교</button></div>
-<button type="button" class="fcTb" id="fcAdd">＋ 가족 추가</button><button type="button" class="fcTb" id="fcCopy">출력&amp;공유 (문자 복사)</button><button type="button" class="fcTb" id="fcClr">처음부터</button></div>
+<button type="button" class="fcTb" id="fcAdd">＋ 가족 추가</button><button type="button" class="fcTb siTb" id="fcSend">📷 이미지로 보내기</button><button type="button" class="fcTb" id="fcCopy">출력&amp;공유 (문자 복사)</button><button type="button" class="fcTb" id="fcClr">처음부터</button></div>
 <div class="fcMain"><div class="fcP" id="fcPB"><h3>지금 가계 통신비</h3><div class="fcRows" id="fcBody"></div><div class="fcTot" id="fcTotB"></div></div>
 <div class="fcP fcAfter" id="fcPA"><h3>바꾼 뒤 가계 통신비</h3><div class="fcRows" id="fcBodyA"></div><div class="fcTot" id="fcTotA"></div></div>
 <div class="fcP fcRes" id="fcSum"></div></div>
@@ -950,7 +969,7 @@ label:has(> #dualOn){display:none!important}
 <div class="fcHdr"><span>유심·알뜰폰 상담</span><span class="fcHdrS">단말 없이 유심만 · 월, VAT 포함</span></div>
 <div class="fcTop"><div class="fcSeg" id="usCar"><button type="button" data-c="SK" class="on">SK</button><button type="button" data-c="KT">KT</button><button type="button" data-c="LG">LG U+</button><button type="button" data-c="MV">알뜰폰</button></div>
 <div class="fcSeg" id="usJt"><button type="button" data-j="new">신규</button><button type="button" data-j="mnp" class="on">번호이동</button><button type="button" data-j="chg">유심만 교체</button></div>
-<button type="button" class="fcTb" id="usCopy">출력&amp;공유 (문자 복사)</button><button type="button" class="fcTb" id="usClr">처음부터</button></div>
+<button type="button" class="fcTb siTb" id="usSend">📷 이미지로 보내기</button><button type="button" class="fcTb" id="usCopy">출력&amp;공유 (문자 복사)</button><button type="button" class="fcTb" id="usClr">처음부터</button></div>
 <div class="fcMain usMain">
 <div class="fcP" id="usPP"><h3>요금제</h3>
  <div id="usMno"><label class="usL">요금제 찾기<input id="usQ" type="search" placeholder="이름·금액으로 찾기 (예: 55, 라이트)"></label>
@@ -981,7 +1000,7 @@ label:has(> #dualOn){display:none!important}
 <main id="tab-w" class="one hide">
 <section class="card wired">
   <h2>유선 상담 <span class="note">— 몽키 유선상담과 같은 배치 (3년 약정 · VAT 포함) · <span id="wSrc"></span></span></h2>
-  <div class="wTop"><div class="seg" id="wCar"></div><div class="acts"><button class="btn" id="wCopy">출력&amp;공유 (문자로 복사)</button><span class="note" id="wMsg"></span></div></div>
+  <div class="wTop"><div class="seg" id="wCar"></div><div class="acts"><button class="btn pri" id="wSend">📷 이미지로 보내기</button><button class="btn" id="wCopy">출력&amp;공유 (문자로 복사)</button><span class="note" id="wMsg"></span></div></div>
   <div class="wMain">
    <div class="wSlots" id="wLines"></div>
    <div class="wTiles">
@@ -2621,7 +2640,7 @@ function go(){init();draw();syGo();
  $('fcCopy').onclick=function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('문자로 붙여 넣을 내용을 복사했습니다')},function(){cpBox(t)})}catch(e){msg('복사 실패')}}}
 window.famCostText=text;window.famCostFromMobile=fromMobile;window.famCostFromWired=fromWired;window.famCostRows=function(){return {rows:ROWS,net:NET,tot:tot()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="toolHideJs">(function(){
-var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo'];
+var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo','bSend'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function keep(){var v=ls(KK);if(!v)return DEF.slice();try{var a=JSON.parse(v);return Array.isArray(a)?a:DEF.slice()}catch(e){return DEF.slice()}}
 function tool(){return document.querySelector('#dhBox section.mkTool')}
@@ -2799,6 +2818,63 @@ function go(){if(!$('usCoS')||!$('usMvN'))return false;
  coSel();return true}
 window.mvplPick=function(co,name){$('usCoS').value=co;coSel();$('usMvQ').value=name;list();var sel=$('usMvL');var k=(sel._L||[]).findIndex(function(r){return r[0]===name});if(k<0)return false;sel.selectedIndex=k;pick();return true};
 if(!go()){var n=0,iv=setInterval(function(){if(go()||++n>100)clearInterval(iv)},100)}
+})();</script><div id="siBox" class="hide"><div class="siIn">
+<div class="siHd"><b>고객에게 이미지로 보내기</b><span class="note">상담서 아래에 메모를 붙여 한 장으로 보냅니다</span><button type="button" class="btn" id="siClose">닫기</button></div>
+<div class="siBody"><div class="siPrevW"><div class="siSheet" id="siSheet"><div id="siMain"></div><div id="siMemoOut" class="siMemoOut hide"></div><div class="siFoot" id="siFoot"></div></div></div>
+<div class="siSide"><label class="siL">이미지 아래 메모<textarea id="siMemo" rows="6" maxlength="400" placeholder="예) 오늘 상담 감사합니다. 개통 예정일 전에 다시 연락드리겠습니다. 궁금한 점은 이 번호로 문자 주세요."></textarea></label>
+<div class="siChips" id="siChips"></div>
+<div class="siBtns"><button type="button" class="btn pri" id="siShare">📤 보내기 (문자·카톡)</button><button type="button" class="btn" id="siCopy">📋 이미지 복사 (카톡 PC 붙여넣기)</button><button type="button" class="btn" id="siSave">💾 이미지 저장</button><button type="button" class="btn" id="siText">문자로 복사 (글자만)</button></div>
+<div class="note" id="siMsg"></div><div class="note">메모는 이 기기에 기억돼 다음 상담 때 그대로 나옵니다. 고객 정보는 저장하지 않습니다.</div></div></div>
+</div></div>
+<script id="sendImgJs">(function(){
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var CUR=null; // {kind,name,text}
+var CHIPS=['오늘 상담 감사합니다.','개통 예정일 전에 다시 연락드리겠습니다.','궁금한 점은 이 번호로 편하게 문자 주세요.','신분증 지참하시고 매장 방문해 주세요.','위 금액은 상담 기준 예상 금액입니다.'];
+function msg(t){$('siMsg').textContent=t||''}
+function today(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function g(n){try{return eval(n)}catch(e){return undefined}}
+// 다른 탭 「문자 복사」 버튼이 만드는 문장을 그대로 받아 온다(클립보드에 쓰지 않음)
+function grab(btnId){return new Promise(function(res){var b=$(btnId);if(!b||!b.onclick){res('');return}
+ var nc=navigator.clipboard,ow=nc&&nc.writeText,ocp=window.cpBox,done=false;function fin(t){if(done)return;done=true;try{if(nc)nc.writeText=ow}catch(e){}window.cpBox=ocp;res(t||'')}
+ try{if(nc)nc.writeText=function(t){fin(t);return Promise.resolve()}}catch(e){}
+ window.cpBox=function(t){fin(t);return true};
+ try{var r=b.onclick();if(r&&r.then)r.then(function(){setTimeout(function(){fin('')},50)},function(){fin('')});else setTimeout(function(){fin('')},50)}catch(e){fin('')}})}
+function txSheet(t){var L=String(t||'').split('\n').filter(function(x){return x.trim()});if(!L.length)return '';var h='<div class="siTx"><div class="t">'+esc(L[0])+'</div>';
+ L.slice(1).forEach(function(x){h+='<div class="l'+(/^■/.test(x)?' s':'')+(/^※/.test(x)?' n':'')+'">'+esc(x)+'</div>'});return h+'</div>'}
+function store(){try{var I=typeof info==='function'?info():{};return I.store||''}catch(e){return ''}}
+function paint(){var m=$('siMemo').value.trim();$('siMemoOut').textContent=m;$('siMemoOut').classList.toggle('hide',!m);ls('siMemoV1',$('siMemo').value)}
+function fit(){var w=$('siSheet').parentNode,sh=$('siSheet');sh.style.transform='';var k=Math.min(1,(w.clientWidth-24)/720);if(k>0&&k<1){sh.style.transform='scale('+k+')';sh.style.marginBottom=(-(1-k)*sh.offsetHeight)+'px'}else sh.style.marginBottom=''}
+async function open(kind){var main='',text='',name='상담';
+ if(kind==='c'){var L=g('LAST');if(!L||L.block.length||(typeof infoMiss==='function'&&infoMiss().length)){var a=$('actMsg');if(a)a.textContent='상담 조건과 필수 정보(고객·상담자 등)를 먼저 채워 주세요.';return}
+  main=custSheet(L);text=typeof custText==='function'?custText(L):'';name='상담서_'+((L.mo&&L.mo.pet)||'').replace(/\s/g,'')}
+ else{var id={u:'usCopy',f:'fcCopy',w:'wCopy'}[kind];text=await grab(id);if(!text){var mm={u:'usRes',f:'fcMsg',w:'wMsg'}[kind];alert('먼저 상담 내용을 채워 주세요 (요금제·금액).');return}
+  main=txSheet(text);name={u:'유심알뜰',f:'가계통신비',w:'유선'}[kind]+'_상담'}
+ CUR={kind:kind,name:name+'_'+today()+'.png',text:text};
+ $('siMain').innerHTML=main;$('siFoot').textContent='청춘대길 '+store()+' · 상담 기준 예상 금액이며 실제 청구는 통신사 기준입니다';
+ var v=ls('siMemoV1');if(v!=null&&!$('siMemo').value)$('siMemo').value=v;paint();msg('');
+ $('siShare').classList.toggle('hide',!(navigator.canShare&&navigator.share));$('siCopy').classList.toggle('hide',!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write));
+ $('siBox').classList.remove('hide');setTimeout(fit,30)}
+async function blob(){if(!window.html2canvas)throw new Error('이미지 도구를 불러오지 못했습니다');var el=$('siSheet'),t=el.style.transform,mb=el.style.marginBottom;el.style.transform='';el.style.marginBottom='';
+ try{var cv=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});return await new Promise(function(r){cv.toBlob(r,'image/png')})}finally{el.style.transform=t;el.style.marginBottom=mb}}
+async function logIt(){try{if(CUR.kind==='c'&&typeof logGuide==='function'){return await logGuide('상담서 이미지')}}catch(e){}return ''}
+function memoTxt(){var m=$('siMemo').value.trim();return m}
+async function save(b){var bl=b||await blob();var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=CUR.name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);return bl}
+$('siMemo').addEventListener('input',paint);
+$('siChips').innerHTML=CHIPS.map(function(c){return '<button type="button">'+esc(c)+'</button>'}).join('')+'<button type="button" data-x="1">메모 지우기</button>';
+[].forEach.call($('siChips').querySelectorAll('button'),function(b){b.onclick=function(){var t=$('siMemo');if(b.dataset.x){t.value=''}else{t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+b.textContent}paint()}});
+$('siClose').onclick=function(){$('siBox').classList.add('hide');$('siMain').innerHTML=''};
+$('siBox').addEventListener('click',function(e){if(e.target===$('siBox'))$('siClose').onclick()});
+window.addEventListener('resize',function(){if(!$('siBox').classList.contains('hide'))fit()});
+$('siShare').onclick=async function(){msg('이미지 만드는 중…');try{var bl=await blob();var f=new File([bl],CUR.name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'상담 안내'});msg('보냈습니다.'+await logIt());return}
+  await save(bl);msg('이 화면에서는 공유창을 열 수 없어 이미지로 저장했습니다 — 문자·카톡에서 사진으로 첨부해 주세요.'+await logIt())}catch(e){if(e&&e.name==='AbortError'){msg('보내기를 취소했습니다.');return}msg('보내기에 실패했습니다 — 「이미지 저장」을 눌러 주세요.')}};
+$('siCopy').onclick=async function(){msg('이미지 만드는 중…');try{var bl=await blob();await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);msg('이미지를 복사했습니다 — 카톡·문자 창에 붙여넣기(Ctrl+V) 하세요.'+await logIt())}catch(e){msg('이 화면에서는 이미지 복사가 막혀 있습니다 — 「이미지 저장」을 써 주세요.')}};
+$('siSave').onclick=async function(){msg('이미지 만드는 중…');try{await save();msg('저장했습니다 — 문자·카톡에서 사진으로 첨부해 주세요.'+await logIt())}catch(e){msg('이미지 저장에 실패했습니다 — 「문자로 복사」를 써 주세요.')}};
+$('siText').onclick=async function(){var t=CUR.text+(memoTxt()?'\n\n'+memoTxt():'');try{await navigator.clipboard.writeText(t);msg('글자로 복사했습니다.')}catch(e){if(window.cpBox)cpBox(t)}};
+[['bSend','c'],['usSend','u'],['fcSend','f'],['wSend','w']].forEach(function(x){var b=$(x[0]);if(b)b.addEventListener('click',function(){open(x[1])})});
+window.siOpen=open;window.siBlob=blob;window.siGrab=grab;
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
