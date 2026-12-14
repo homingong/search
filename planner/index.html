@@ -2679,9 +2679,9 @@ function go(){init();draw();syGo();
  $('fcCopy').onclick=function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('문자로 붙여 넣을 내용을 복사했습니다')},function(){cpBox(t)})}catch(e){msg('복사 실패')}}}
 window.famCostText=text;window.famCostFromMobile=fromMobile;window.famCostFromWired=fromWired;window.famCostRows=function(){return {rows:ROWS,net:NET,tot:tot()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script id="toolHideJs">(function(){
-var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo','bPa','bSj2'];
+var KM='tlHideV1',KK='tlKeepV1',DEF=['bNew','bInfo','bSj2'];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function keep(){var v=ls(KK);if(!v)return DEF.slice();try{var a=JSON.parse(v);return Array.isArray(a)?a:DEF.slice()}catch(e){return DEF.slice()}}
+function keep(){if(ls('tlMigPa')!=='1'){ls('tlMigPa','1');try{var o=JSON.parse(ls(KK)||'null');if(Array.isArray(o)&&o.indexOf('bPa')>=0){o.splice(o.indexOf('bPa'),1);ls(KK,JSON.stringify(o))}}catch(e){}}var v=ls(KK);if(!v)return DEF.slice();try{var a=JSON.parse(v);return Array.isArray(a)?a:DEF.slice()}catch(e){return DEF.slice()}}
 function tool(){return document.querySelector('#dhBox section.mkTool')}
 function items(){var t=tool();if(!t)return [];return [].filter.call(t.querySelectorAll('.mkToolA > button, .mkToolA > .btn'),function(b){return b.id!=='tlStrip'})}
 function key(b){return b.id||b.textContent.replace(/\s+/g,' ').trim()}
