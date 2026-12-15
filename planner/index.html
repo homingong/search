@@ -834,6 +834,40 @@ label:has(> #dualOn){display:none!important}
 body.bkPrint>*{display:none!important}body.bkPrint #bkBox{display:block!important;position:static;background:none;overflow:visible}
 body.bkPrint #bkBar,body.bkPrint #bkMain{display:none!important}body.bkPrint .bkPg{margin:0;box-shadow:none;break-after:page;page-break-after:always}body.bkPrint .bkTag{display:none}
 @media print{body.bkPrint #bkPages{padding:0}@page{size:A4;margin:0}}
+</style><style id="alRunCss">
+#paBar{gap:10px!important;padding:10px 14px!important;border-bottom:1px solid #eee}
+#paBar>b{font-size:16px}
+#paClose{margin-left:auto;font-size:15px!important;font-weight:700;background:#333!important;color:#fff!important;border-color:#333!important;padding:8px 18px!important;min-height:40px}
+#paRunT{font-size:14px;padding:7px 14px;min-height:38px;border:2px solid #eb4079;color:#eb4079;background:#fff;border-radius:8px;font-weight:700;cursor:pointer}
+#paRunT.on{background:#eb4079;color:#fff}
+#paRunW{display:none;margin:0 0 8px;padding:8px 10px;border:1.5px solid #eb4079;border-radius:8px;background:#fff7fa;font-size:13px}
+#paRunW.on{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#paRunW label{display:inline-flex!important;align-items:center;gap:6px;font-weight:600;margin:0;white-space:nowrap;width:auto!important;font-size:13px}
+#paRunW input[type=checkbox]{width:16px!important;height:16px!important;flex:none;margin:0;accent-color:#eb4079}
+#paRunW select,#paRunW input[type=date]{font-size:13px;padding:4px 6px;max-width:360px}
+#paRunN{flex-basis:100%;color:#c00;font-size:12px}
+#paFoot{position:fixed;left:0;right:0;bottom:0;z-index:52;background:#fff;border-top:1px solid #ddd;box-shadow:0 -3px 12px rgba(0,0,0,.15);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#paFoot .btn{min-height:48px;font-size:15px!important;padding:0 18px!important;border-radius:10px}
+#paFoot #paMsg{flex-basis:100%;text-align:center;margin:0}
+#paFoot #paMsg:empty{display:none}
+#paBox .paPg{margin-bottom:120px}
+@media (max-width:700px){#paFoot .btn{flex:1 1 30%;padding:0 6px!important;font-size:14px!important}}
+@media print{#paFoot,#paRunW,#paRunT{display:none!important}.paPg.hasRun{zoom:.83}}
+.paPg .run{border:2px solid #eb4079;border-radius:2.5mm;padding:2.5mm 3.5mm;margin:2.5mm 0;font-size:9.5pt;line-height:1.35}
+.paPg .run h2{margin:0 0 1.5mm;font-size:12pt}
+.paPg .run h2 span{font-size:9pt;font-weight:400;color:#555;margin-left:2mm}
+.paPg .rtl{display:flex;align-items:stretch;gap:2mm;margin-bottom:2mm}
+.paPg .rs{flex:1;border-radius:2mm;padding:1.5mm 2.5mm}
+.paPg .r1{background:#eef3fb}.paPg .r2{background:#fdeef3}
+.paPg .rs small{display:block;color:#555;font-size:8.5pt}
+.paPg .rar{display:flex;align-items:center;font-size:15pt;color:#eb4079}
+.paPg table.rt{width:100%;border-collapse:collapse}
+.paPg table.rt th,.paPg table.rt td{border-bottom:1px solid #ddd;padding:1mm 1.5mm;text-align:left;vertical-align:top}
+.paPg table.rt th{font-size:8.5pt;color:#555;font-weight:600}
+.paPg table.rt .r{text-align:right}
+.paPg table.rt tr.hot td{background:#fff3f7}
+.paPg .rsv{margin-top:1.5mm;padding:1.2mm 2mm;background:#fff8e1;border-radius:1.5mm}
+.paPg .rn{margin-top:1.5mm;font-size:8.5pt;color:#333;line-height:1.5}
 </style></head>
 <body>
 <header>
@@ -3018,7 +3052,71 @@ window.mvPrA=function(jt){var w=$('usMvPrW');if(!cur||!w||w.classList.contains('
  $('usMvPrN').textContent='신규·번호이동 개통 · 1인 1회선 · 거래처에 따라 불가할 수 있음 (몽키 '+((P&&P.date)||'')+' 기준)';
  return $('usMvPr').checked?cur:0};
 function go(){var c=$('usMvPr');if(!c)return false;c.addEventListener('change',function(){upd();var b=$('usMvF');if(b)b.dispatchEvent(new Event('input',{bubbles:true}))});return true}
-if(!go()){var n=0,iv=setInterval(function(){if(go()||++n>100)clearInterval(iv)},100)}})()</script><script>
+if(!go()){var n=0,iv=setInterval(function(){if(go()||++n>100)clearInterval(iv)},100)}})()</script><script id="alRunJs">(function(){
+function $(i){return document.getElementById(i)}
+function GL(){try{return typeof LAST!=='undefined'?LAST:null}catch(e){return null}}
+var PL={},PR={};try{PL=JSON.parse($('MVPL').textContent).co||{}}catch(e){}try{PR=JSON.parse($('MVPR').textContent).co||{}}catch(e){}
+var ON=false,ST={co:'KTM',plan:'',card:false,mv:''};try{var o=JSON.parse(localStorage.getItem('paRunV1')||'{}');['co','plan','card'].forEach(function(k){if(o[k]!==undefined)ST[k]=o[k]})}catch(e){}
+function keep(){try{localStorage.setItem('paRunV1',JSON.stringify({co:ST.co,plan:ST.plan,card:ST.card}))}catch(e){}}
+function W(n){return (n<0?'−':'')+Math.abs(Math.round(n||0)).toLocaleString('ko-KR')+'원'}
+function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function D(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+function day(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function plans(co){var c=PL[co];return c&&c.cats&&c.cats.USIM||[]}
+function pr(co,n){var m=PR[co];return m&&m[n]||0}
+function cur(){var a=plans(ST.co).find(function(x){return x[0]===ST.plan});if(!a)return null;var p=pr(ST.co,a[0]);return {name:a[0],fee:a[1],pr:p,m:Math.max(0,a[1]-p)}}
+function CN(car){return {SK:'SK',KT:'KT',LG:'LG U+'}[car]||car}
+function inject(r){var pg=$('paPg'),f=cur();if(!pg||!r||!f)return;var c=r.c,open=day(new Date(c.open)),term=+c.term||0;
+ var fin=day(new Date(r.fin)),dflt=add(fin,1),mv=ST.mv?day(new Date(ST.mv+'T00:00')):dflt,early=mv<dflt;
+ var m1=Math.max(0,Math.min(term,Math.round((mv-open)/864e5/30.44))),n2=Math.max(0,term-m1);
+ var iEnd=new Date(open.getFullYear(),open.getMonth()+term,open.getDate()-1),inst=r.im>0&&n2>0;
+ var cd=ST.card?(r.cd2||r.cd1||0):0,sk2=Math.max(0,r.im-cd),alt=inst?sk2+f.m:f.m,t1=r.m1-r.im,cn=CN(c.car),co=PL[ST.co]||{},mn=co.name||ST.co;
+ var sv=(r.m2-alt),h='<div class="run"><h2>🔁 알뜰런 안내 <span>요금은 알뜰폰에서 · 할부금은 '+cn+'에 남아 따로 청구</span></h2>'
+ +'<div class="rtl"><div class="rs r1"><b>① '+cn+' 이용</b><div>'+D(open)+' ~ '+D(add(mv,-1))+(m1?' (약 '+m1+'개월)':'')+'</div><small>요금 + 할부금 → '+cn+' 청구</small></div><div class="rar">▶</div>'
+ +'<div class="rs r2"><b>② 알뜰폰 이동 · '+E(mn)+'</b><div>'+D(mv)+'부터'+(co.net?' · '+E(co.net):'')+'</div><small>요금 → 알뜰폰 청구'+(inst?' · 남은 할부금 → '+cn+' 청구':'')+'</small></div></div>'
+ +'<table class="rt"><tr><th>기간</th><th class="r">'+cn+' 청구</th><th class="r">알뜰폰 청구</th><th class="r">월 합계</th></tr>'
+ +'<tr><td>① ~'+D(add(mv,-1))+'</td><td class="r">요금 '+W(t1)+' + 할부금 '+W(r.im)+'</td><td class="r">—</td><td class="r"><b>'+W(r.m1)+'</b></td></tr>'
+ +(inst?'<tr class="hot"><td>② '+D(mv)+' ~ '+D(iEnd)+' ('+n2+'개월)</td><td class="r">할부금 '+W(sk2)+(cd?'<br><span class="pm">제휴카드 할인 '+W(cd)+' 반영</span>':'')+'</td><td class="r">요금 '+W(f.m)+'</td><td class="r"><b>'+W(alt)+'</b></td></tr>':'')
+ +'<tr><td>'+(inst?'③ '+D(add(iEnd,1))+'부터 (할부 끝)':'② '+D(mv)+'부터')+'</td><td class="r">0원</td><td class="r">요금 '+W(f.m)+'</td><td class="r"><b>'+W(f.m)+'</b></td></tr></table>'
+ +(inst&&sv>0?'<div class="rsv">'+cn+'에 그대로 있으면 ② 기간 월 '+W(r.m2)+' → 알뜰런 월 <b>'+W(alt)+'</b> · 매달 '+W(sv)+', '+n2+'개월 동안 약 <b>'+W(sv*n2)+'</b> 덜 냅니다</div>':'')
+ +'<div class="rn">· 알뜰폰 요금: '+E(f.name)+' '+W(f.fee)+(f.pr?' − 요금 할인 프로모션 '+W(f.pr)+' = <b>'+W(f.m)+'</b> (프로모션 조건·기간은 가입 때 확인)':'')
+ +'<br>· 청구서가 두 곳에서 따로 옵니다: <b>'+cn+'</b>(남은 할부금) + <b>'+E(mn)+'</b>(요금). 두 금액을 더한 것이 매달 내는 돈입니다.'
+ +'<br>· <b>'+D(fin)+'까지 '+cn+' 유지</b> 후 이동해야 위약금이 없습니다.'+(early?' <b style="color:#c00">이동일이 유지기간보다 빠릅니다 — 위약금이 생길 수 있습니다.</b>':'')+'</div></div>';
+ var fb=pg.querySelector('.fin');if(fb)fb.insertAdjacentHTML('afterend',h);else{var sg=pg.querySelector('.sg');if(sg)sg.insertAdjacentHTML('beforebegin',h)}
+ if(fb&&fb.children[2])fb.children[2].innerHTML='<span>'+D(mv)+'부터 월 청구금액<br><small>(알뜰런: '+(inst?cn+' 할부금 + ':'')+'알뜰폰 요금)</small></span><b>'+W(alt)+'</b>';
+ var ab=pg.querySelectorAll('.ab > div');if(ab[1])[].forEach.call(ab[1].querySelectorAll('tr'),function(tr){var x=tr.children[2];if(x)x.style.display='none'});
+ [].forEach.call(pg.querySelectorAll('.tot'),function(t){if(/개월 총 납부 예상/.test(t.textContent))t.innerHTML=term+'개월 총 납부 예상 '+W(r.m1*m1+(inst?sk2:0)*n2+f.m*n2+(c.pre||0)+(c.preCash||0))+' (알뜰런 · '+cn+'+알뜰폰 합계 · 부가·보험 제외)'});
+ pg.classList.add('hasRun');var nt=pg.querySelector('.nt');if(nt)[].forEach.call(nt.querySelectorAll('div'),function(x){if(/요금제 변경/.test(x.textContent))x.remove()});if(nt)nt.insertAdjacentHTML('beforeend','<div>· '+D(mv)+' 이후 알뜰폰('+E(mn)+')으로 번호이동 — 알뜰런</div>')}
+function render(){var r=GL(),pg=$('paPg');if(!r||!pg||typeof paSheet!=='function')return;pg.classList.remove('hasRun');pg.innerHTML=paSheet(r);if(ON)inject(r);var m=$('paMemo');if(m)m.dispatchEvent(new Event('input'))}
+function fillPlans(){var s=$('paRunP');if(!s)return;var a=plans(ST.co);if(!a.find(function(x){return x[0]===ST.plan}))ST.plan=a.length?a[0][0]:'';
+ s.innerHTML=a.map(function(x){var p=pr(ST.co,x[0]);return '<option value="'+E(x[0])+'"'+(x[0]===ST.plan?' selected':'')+'>'+E(x[0])+' · '+(p?W(x[1])+' → '+W(Math.max(0,x[1]-p)):W(x[1]))+(x[4]?' · '+E(x[4]):'')+'</option>'}).join('')}
+function note(){var n=$('paRunN'),r=GL();if(!n)return;var t='';if(r&&ST.mv){var d=day(new Date(ST.mv+'T00:00')),f=add(day(new Date(r.fin)),1);if(d<f)t='이동일이 유지기간('+D(day(new Date(r.fin)))+'까지)보다 빠릅니다 — 위약금이 생길 수 있어요.'}if(!cur())t=t||'알뜰폰 요금제를 골라 주세요.';n.textContent=t}
+function sync(){var b=$('paRunT'),w=$('paRunW');if(!b||!w)return;b.classList.toggle('on',ON);b.textContent=ON?'🔁 알뜰런 안내 넣음 ✓':'🔁 알뜰런 안내 넣기';w.classList.toggle('on',ON);
+ var mv=$('paRunD'),r=GL();if(mv&&r&&!ST.mv)mv.value=iso(add(day(new Date(r.fin)),1));note()}
+function build(){var bar=$('paBar'),box=$('paBox');if(!bar||!box||$('paRunT'))return !!$('paRunT');
+ var cl=$('paClose');if(cl)cl.textContent='✕ 닫기';
+ var t=document.createElement('button');t.type='button';t.id='paRunT';t.title='정규 통신사 유지기간 뒤 알뜰폰으로 옮기는 「알뜰런」 청구 설명을 안내서에 넣습니다';bar.insertBefore(t,cl||null);
+ var ft=document.createElement('div');ft.id='paFoot';['paPrintB','paPdfB','paShare','paCopy','paImg','paMsg'].forEach(function(i){var e=$(i);if(e)ft.appendChild(e)});
+ var pb=$('paPrintB');if(pb)pb.textContent='🖨 인쇄';var sh=$('paShare');if(sh)sh.textContent='📤 카톡·문자로 보내기';box.appendChild(ft);
+ var w=document.createElement('div');w.id='paRunW';
+ w.innerHTML='<b>알뜰런</b><label>알뜰폰 <select id="paRunC">'+Object.keys(PL).map(function(k){return '<option value="'+k+'"'+(k===ST.co?' selected':'')+'>'+E(PL[k].name)+(PL[k].net?' ('+E(PL[k].net)+')':'')+'</option>'}).join('')+'</select></label>'
+  +'<label>요금제(유심) <select id="paRunP"></select></label><label>이동일 <input type="date" id="paRunD"></label>'
+  +'<label title="카드사·통신사 조건에 따라 다릅니다"><input type="checkbox" id="paRunK"'+(ST.card?' checked':'')+'> 이동 뒤에도 제휴카드 할인 받음</label><div id="paRunN"></div>';
+ var mb=$('paMemoBar');if(mb)mb.insertBefore(w,mb.firstChild);else bar.parentNode.insertBefore(w,bar.nextSibling);
+ if(!PL[ST.co])ST.co=Object.keys(PL)[0]||'';var cs=$('paRunC');if(cs)cs.value=ST.co;fillPlans();
+ t.onclick=function(){ON=!ON;sync();render()};
+ $('paRunC').onchange=function(){ST.co=this.value;ST.plan='';fillPlans();keep();note();render()};
+ $('paRunP').onchange=function(){ST.plan=this.value;keep();note();render()};
+ $('paRunD').onchange=function(){var r=GL();ST.mv=this.value;if(r&&this.value===iso(add(day(new Date(r.fin)),1)))ST.mv='';note();render()};
+ $('paRunK').onchange=function(){ST.card=this.checked;keep();render()};
+ var bp=$('bPa');if(bp)bp.addEventListener('click',function(){ON=false;ST.mv='';var g=$('paPg');if(g)g.classList.remove('hasRun');sync()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.style.display==='block'){var c=$('paClose');if(c)c.click()}});
+ sync();return true}
+window.paRun=function(on,co,plan){if(co){ST.co=co;var cs=$('paRunC');if(cs)cs.value=co;ST.plan=plan||'';fillPlans()}if(plan){ST.plan=plan;var ps=$('paRunP');if(ps)ps.value=plan}ON=!!on;sync();render();return cur()};
+if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>100)clearInterval(iv)},100)}
+})();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  let box=document.createElement('div');box.id='plGate';box.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;z-index:99;padding:20px;font:15px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif';document.body.appendChild(box);
