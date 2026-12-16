@@ -2542,7 +2542,8 @@ addEventListener('orientationchange',function(){setTimeout(fitZ,700)});
 var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;setTimeout(fitZ,200)}});
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#tabs button,.tabs button,header button');if(t)setTimeout(fitZ,250)},true);
 })();</script><div id="vpHint">📱 휴대폰을 가로로 돌리면 크게 보입니다 <button type="button" onclick="this.parentNode.remove()">닫기</button></div><script id="psLink">/* 12/11 대표: 정책검색 주소의 플래너에서 정책검색으로 바로 가기 */
-(function(){try{if(!/github\.io$/.test(location.hostname)||!/\/planner\/?/.test(location.pathname))return;var t=document.querySelector('header .tabs');if(!t)return;
+/* 12/16 대표: 정책검색 쪽에 돌아오는 단추가 없어 일단 뺌 — 포털 연동 때 플래너·정책검색 양쪽에 오가는 통로로 다시 넣기 */
+(function(){var OFF=1;if(OFF)return;try{if(!/github\.io$/.test(location.hostname)||!/\/planner\/?/.test(location.pathname))return;var t=document.querySelector('header .tabs');if(!t)return;
  var a=document.createElement('a');a.href='../';a.textContent='🔎 정책검색으로';a.className='psGo';
  a.style.cssText='display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#1f6feb;color:#fff;font-weight:700;text-decoration:none;margin-right:6px';
  t.insertBefore(a,t.firstChild)}catch(e){}})();</script><script id="wiredUi">(function(){
