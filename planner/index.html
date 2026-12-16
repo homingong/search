@@ -1086,7 +1086,7 @@ header .tabs button[data-t="v"],header .tabs button[data-t="f"]{display:none!imp
     <div><label>휴대폰 회선 수 (이 회선 포함)</label><select id="cbN"></select></div>
     <div id="cbNetW"><label>인터넷</label><select id="cbNet"></select></div>
     </div><div id="cbDistW"><label>휴대폰 할인 나누기</label><select id="cbDist"></select></div>
-    <div id="cbOtherW"><label>다른 가족 휴대폰 월정액 합 (원, 선택약정 전)</label><input type="number" step="1000" id="cbOther" value="0"></div>
+    <div id="cbOtherW"><label>다른 가족 휴대폰 월정액 합 (원, 선택약정 전)</label><input type="number" step="1000" id="cbOther" value="0"></div><div id="cbOtherNW" class="hide"><label>그 회선 수 (이 회선 제외)</label><select id="cbOtherN"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
     <div id="cbYearsW" class="hide"><label id="cbYearsL">가족 휴대폰 + 인터넷 가입연수 합 (년, 개월 버림)</label><input type="number" step="1" min="0" id="cbYears" value="0"></div></div>
   <div class="row2"><div><label>복지할인 <span class="note">몽키와 같은 계산</span></label><select id="wfOn">
     <option value="">없음</option><option value="dis">장애인 (월정액 35%)</option><option value="vet">국가유공자 (월정액 35%)</option>
@@ -1487,8 +1487,8 @@ function combo2Disc(c,fee,plan){const R=DISC.combo2&&DISC.combo2[c.car];const cb
   const n=Math.min(Math.max(1,+cb.n||1),R.maxN);const dc=c.method==='선약'?0.25:0;const r10=x=>Math.round(x/10)*10;
   if(!cb.net||cb.net==='없음'){w.push(`${R.name}: KT 인터넷과 함께 결합해야 합니다`);return{amt:0,w}}
   const single=n<2;if(single)w.push(`프리미엄 싱글결합 (휴대폰 1회선): 인터넷 베이직 이상 + 월정액 77,000원 이상 1회선 — 25% 할인 (공식 원문 12/8)`);
-  if(!single&&cb.dist==='베이스'){/* P-015 12/16 몽키 실측: 베이스 = 총액결합 표(베이스 월정액 구간) */const T=DISC.combo&&DISC.combo.KT;const t=T&&T.tables[cb.net==='슬림'?'슬림':'일반'];const sum=fee;const row=t?t.find(x=>sum>=x[0]&&(x[1]==null||sum<x[1])):null;const amt=row?row[2]:0;w.push(`${R.name} 베이스 회선: 25% 대신 총액결합 할인 ${won(amt)} (베이스 월정액 ${won(fee)} 구간 · 인터넷 ${cb.net==='슬림'?'슬림':'베이직 이상'} — 몽키 12/16 확인). 가족 중 77,000원 미만 회선이 있으면 구간이 올라갈 수 있어 몽키 확인`);return{amt:Math.max(0,Math.min(amt,fee*(1-dc))),w}}
-  if(fee<R.min){w.push(`${R.name}: 월정액 ${won(fee)}은 25% 대상 요금제가 아닙니다 (77,000원 이상) — 이 회선은 총액결합 쪽으로 계산`);return{amt:0,w}}
+  if(!single&&/^(베이스|미만)/.test(cb.dist||'')){/* P-015b 12/16 몽키 실측: 베이스·77,000 미만 회선 = 총액결합 표 */const T=DISC.combo&&DISC.combo.KT;const t=T&&T.tables[cb.net==='슬림'?'슬림':'일반'];const sum=fee+(+cb.other||0);const nT=1+(+cb.otherN||0);const row=t?t.find(x=>sum>=x[0]&&(x[1]==null||sum<x[1])):null;const tot=row?row[2]:0;const ctb=/기여/.test(cb.dist);const amt=ctb?r10(tot*fee/sum):r10(tot/nT);const who=cb.dist.startsWith('베이스')?'베이스 회선':'77,000원 미만 회선';w.push(`${R.name} ${who}: 25% 대신 총액결합 ${won(tot)} (베이스 + 77,000원 미만 회선 월정액 합 ${won(sum)} 구간)을 ${ctb?'월정액 비율대로(기여도할인)':nT+'회선 똑같이(동일할인)'} 나눔 → ${won(amt)} · 몽키 12/16 실측과 같은 계산`);if(cb.dist.startsWith('미만')&&!(+cb.other))w.push('77,000원 미만 회선: 「총액에 같이 들어가는 다른 회선 월정액 합」에 베이스 회선 월정액을 넣어야 맞습니다');if(cb.dist.startsWith('미만')&&fee>=R.min)w.push(`${R.name}: 이 요금제(${won(fee)})는 77,000원 이상이라 25% 대상입니다 — 「2번째 이후 회선 (25%)」을 고르세요`);return{amt:Math.max(0,Math.min(amt,fee*(1-dc))),w}}
+  if(fee<R.min){w.push(`${R.name}: 월정액 ${won(fee)}은 25% 대상이 아닙니다 (77,000원 이상) — 휴대폰 할인 나누기에서 「77,000원 미만 회선」을 고르세요`);return{amt:0,w}}
   let amt=r10(fee*R.rate/100);
   if(!single&&cb.dist==='청소년'){if(fee>=80000){amt+=R.teen;w.push(`${R.name} 청소년 추가 ${won(R.teen)}: ${R.teenCond}`)}else w.push(`${R.name}: 청소년 추가 할인은 8만원 이상 5G 요금제부터 — 이 요금제는 대상 아님`)}
   if(!single)w.push(`${R.name}: 이 회선을 「2번째 이후」로 계산 — 가족 중 한 회선(베이스)은 25% 대신 총액결합을 받습니다`);
@@ -1645,7 +1645,7 @@ function compute(c){
  r.keepM=keepM;r.total=r.m1*keepM+r.m2*(c.term-keepM)+c.pre+(c.preCash||0);
  return r}
 function ctxFromUI(over){const car=S.carrier;const c={car,jtype:S.jtype,method:S.method,term:S.term,buga:S.bugaMode!=='none',bugaPick:S.bugaMode==='pick'?Object.assign({},S.bugaPick):null,model:$('model').value,stor:storOf(car,$('model').value)?$('stor').value:undefined,plan:planById(car,$('plan').value),plan2:planById(car,$('plan2').value),dealer:S.dealer,picked:!!S.picked,manual:$('manual').value,pre:S.preMode==='마진'?0:(+$('pre').value||0),preCash:S.preMode==='마진'?(+$('pre').value||0):0,used:+$('used').value||0,save:$('svOn').value?{name:$('svName').value.trim().slice(0,30),amt:Math.max(0,+$('svAmt').value||0),term:+$('svTerm').value||36,rate:$('svRate').value===''?null:+$('svRate').value,pt:Math.max(0,+$('svPt').value||0)}:null,proxy:+$('proxy').value||0,disc:+$('disc').value||0,wf:$('wfOn').value,lgFam:$('lgFam').value==='1',lgPrem:$('lgPrem').value==='1',dual:$('dualOn').checked,mil:$('milOn').value==='1',insFee:+$('insFee').value||0,insName:$('insName').value.trim().slice(0,40),usim:$('usim').value,open:$('open').value||today(),
- mgOv:S.mgOv!=null?S.mgOv:(MY.supAuto&&MY.mg!==''&&MY.mg!=null&&!isNaN(+MY.mg)?+MY.mg:null),mgSrc:S.mgOv==null&&MY.supAuto&&MY.mg!==''&&MY.mg!=null?'내 설정':'',prefDealer:(MY.dealerFix||{})[car]||'',combo:$('cbOn').value?{car,k:$('cbOn').value,n:+$('cbN').value||1,net:$('cbNet').value,dist:$('cbDist').value,other:+$('cbOther').value||0,years:+$('cbYears').value||0}:null,
+ mgOv:S.mgOv!=null?S.mgOv:(MY.supAuto&&MY.mg!==''&&MY.mg!=null&&!isNaN(+MY.mg)?+MY.mg:null),mgSrc:S.mgOv==null&&MY.supAuto&&MY.mg!==''&&MY.mg!=null?'내 설정':'',prefDealer:(MY.dealerFix||{})[car]||'',combo:$('cbOn').value?{car,k:$('cbOn').value,n:+$('cbN').value||1,net:$('cbNet').value,dist:$('cbDist').value,other:+$('cbOther').value||0,otherN:+(($('cbOtherN')||{}).value)||0,years:+$('cbYears').value||0}:null,
  card:$('cdCard').value?{car,name:$('cdCard').value,opt:$('cdOpt').value,spend:+$('cdTier').value||0,man:+$('cdMan').value||0,promo:$('cdPromo').checked,fix:($('cdCard').value==='__man'||$('cdFixOn').checked)?(+$('cdFix').value||0):null,fixName:$('cdFixName').value.trim()}:null};return Object.assign(c,over||{})}
 
 /* ---------- 무선 상담 화면 ---------- */
@@ -1667,6 +1667,7 @@ function fillCombo(keep){const car=S.carrier;const L=[['1',DISC&&DISC.combo&&DIS
  $('cbBox').classList.toggle('hide',!R);if(!R)return;
  const show=(net,n,dist,other,yrs)=>{$('cbNetW').classList.toggle('hide',!net);$('cbN').parentElement.classList.toggle('hide',!n);$('cbDistW').classList.toggle('hide',!dist);$('cbOtherW').classList.toggle('hide',!other);$('cbYearsW').classList.toggle('hide',!yrs)};
  if(R.maxN){opts('cbN',Array.from({length:R.maxN},(_,i)=>[i+1,(i+1)+'회선']),keep);if(!keep||!$('cbN').value)$('cbN').value='2'}
+ {const l=$('cbOtherW').querySelector('label');if(l)l.textContent='다른 가족 휴대폰 월정액 합 (원, 선택약정 전)';const x=$('cbOtherNW');if(x)x.classList.add('hide')}
  const kind=k==='1'?'base':k==='2'?(R.kind||'c2'):(R.kind||'kt_wireless');
  if(kind==='sk_tv'){opts('cbDist',[['신규','신규 결합 — 휴대폰 1,100원 (TV 1,100원 별도)'],['기존','2016.8.5 이전 기존 결합 — 휴대폰 2,200원']],keep);return show(0,0,1,0,0)}
  if(kind==='years'){$('cbYearsL').textContent='가족 휴대폰 + 인터넷 가입연수 합 (년, 개월 버림)';return show(0,0,0,0,1)}
@@ -1676,7 +1677,7 @@ function fillCombo(keep){const car=S.carrier;const L=[['1',DISC&&DISC.combo&&DIS
  if(kind==='sk_cable'){opts('cbNet',[['33000이상','케이블 인터넷 월 33,000원 이상'],['33000미만','케이블 인터넷 월 33,000원 미만']],keep);opts('cbDist',[['같게','회선마다 같게'],['몰아주기','이 회선에 몰아주기']],keep);return show(1,1,1,0,0)}
  if(kind==='kt_fixed'){opts('cbNet',[['있음','KT 인터넷 함께'],['없음','없음']],keep);return show(1,0,0,0,0)}
  if(kind==='lg_fam'){opts('cbDist',[['같게','회선마다 같게'],['몰아주기','대표 한 명에게 몰아주기']],keep);$('cbYearsL').textContent='가족 U+ 사용기간 합 (년) — 15년↑ 가구 11,000 · 30년↑ 22,000';return show(0,1,1,0,1)}
- if(kind==='c2'&&car==='KT'){opts('cbNet',[['있음','KT 인터넷 함께'],['없음','없음']],keep);opts('cbDist',[['추가','2번째 이후 회선 (25%)'],['청소년','2번째 이후 · 청소년 자녀 (+5,500)'],['베이스','베이스 회선 (총액결합 금액)']],keep);return show(1,1,1,0,0)}
+ if(kind==='c2'&&car==='KT'){opts('cbNet',[['있음','KT 인터넷 함께'],['없음','없음']],keep);opts('cbDist',[['추가','2번째 이후 회선 (25%)'],['청소년','2번째 이후 · 청소년 자녀 (+5,500)'],['베이스','베이스 회선 — 총액결합 · 동일할인'],['베이스기여','베이스 회선 — 총액결합 · 기여도할인'],['미만','77,000원 미만 회선 — 총액결합 · 동일할인'],['미만기여','77,000원 미만 회선 — 총액결합 · 기여도할인']],keep);$('cbOtherW').querySelector('label').textContent='총액에 같이 들어가는 다른 회선 월정액 합 (베이스·77,000원 미만 가족, 이 회선 제외 · 선택약정 전)';$('cbOtherNW').classList.remove('hide');return show(1,1,1,1,0)}
  if(kind==='c2'){opts('cbDist',[['같게','회선마다 같게'],['몰아주기','대표 한 명에게 몰아주기']],keep);return show(0,1,1,0,0)}
  if(car==='SK'){opts('cbNet',[['없음','없음 (휴대폰만)']].concat(R.nets.map(x=>[x,x])),keep);opts('cbDist',[['같게','회선마다 같게'],['몰아주기','이 회선에 몰아주기']],keep)}
  if(car==='KT'){opts('cbNet',[['없음','없음'],['일반','프리미엄·에센스·베이직'],['슬림','슬림']],keep);opts('cbDist',[['같게','회선마다 같게'],['기여도','월정액 비율대로'],['몰아주기','이 회선에 몰아주기']],keep)}
@@ -1719,7 +1720,7 @@ SEGS();
 ['cdCard','cdOpt'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='cdCard')$('cdPromo').checked=false;fillCard(true);run()}));
 $('cdPromo').addEventListener('change',()=>{fillCard(true);run()});$('cdFixOn').addEventListener('change',()=>{fillCard(true);run()});['cdFix','cdFixName'].forEach(i=>$(i).addEventListener('input',run));
 ['svOn','svTerm','wfOn','milOn','usim','lgFam','lgPrem','dualOn','stor'].forEach(i=>$(i).addEventListener('change',run));
-['svAmt','svRate','svPt','svName','model','plan','plan2','open','manual','disc','insFee','insName','pre','used','proxy','cbOther','cbYears','cdTier','cdMan'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='model'){S.dealer=null;S.picked=false;fillStor()}run()}));
+['svAmt','svRate','svPt','svName','model','plan','plan2','open','manual','disc','insFee','insName','pre','used','proxy','cbOther','cbOtherN','cbYears','cdTier','cdMan'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='model'){S.dealer=null;S.picked=false;fillStor()}run()}));
 $('planQ').addEventListener('input',()=>{fillPlans();run()});
 $('modelQ').addEventListener('input',()=>{const b=$('model').value;fillModels();if($('model').value!==b){S.dealer=null;S.picked=false;fillStor()}run()});
 /* 12/10 대표 「마진 칸을 고쳐도 안 바뀐다」 — 칸을 벗어나야만 반영되고, 바꾸면 그 모델 설정이 모두에게 저장되던 것을 고침: 치는 즉시 이번 상담에만 적용, 저장은 버튼으로 */
@@ -2151,10 +2152,10 @@ function wCalc(){const car=WS.car,D0=WIRED[car]||{net:[],tv:[]};const net=D0.net
   else
   mem.forEach((m,i)=>{let amt=0;if(memRule&&typeof comboDisc==='function'){let dist=WS.dist==='eq'?'같게':WS.dist==='same'?'같게':'몰아주기';
     if(car==='KT'&&ck==='1')dist=WS.dist==='eq'?'기여도':WS.dist==='same'?'같게':'몰아주기';
-    if(car==='KT'&&ck==='2')dist=i===0?'베이스':'추가';
+    var ktO=null,ktN=0;if(car==='KT'&&ck==='2'){dist=i===0?'베이스':(fees[i]<77000?'미만':'추가');if(WS.dist==='eq'&&dist!=='추가')dist+='기여';ktO=0;fees.forEach((f,j)=>{if(j!==i&&(j===0||f<77000)){ktO+=f;ktN++}})}
     if(ck==='tv')dist=WS.tvp==='기존'?'기존':'신규';
     const nn=ck==='2s'?1:n;if(ck==='2s'&&i>0){r.mem.push({m,fee:fees[i],amt:0});return}
-    const c={car,method:'',combo:{car,k:RK[ck]||ck,n:nn,net:netK,dist,other:sum-fees[i],years:+WS.years||0}};
+    const c={car,method:'',combo:{car,k:RK[ck]||ck,n:nn,net:netK,dist,other:ktO!=null?ktO:sum-fees[i],otherN:ktN,years:+WS.years||0}};
     try{const o=comboDisc(c,fees[i],wMemPlan(m));amt=o.amt||0;(o.w||[]).forEach(w=>{if(!r.warn.includes(w))r.warn.push(w)})}catch(e){amt=0}
     if(WS.dist==='pick'&&ck!=='tv'&&!(car==='LG'&&ck==='1')&&!(car==='KT'&&(ck==='2'||ck==='4')))amt=i===Math.min(WS.pick,n-1)?amt:0}
    r.mem.push({m,fee:fees[i],amt})});
