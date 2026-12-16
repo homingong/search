@@ -852,7 +852,7 @@ body.bkPrint #bkBar,body.bkPrint #bkMain{display:none!important}body.bkPrint .bk
 #paFoot #paMsg:empty{display:none}
 #paBox .paPg{margin-bottom:120px}
 @media (max-width:700px){#paFoot .btn{flex:1 1 30%;padding:0 6px!important;font-size:14px!important}}
-@media print{#paFoot,#paRunW,#paRunT{display:none!important}.paPg.hasRun{zoom:.83}}
+@media print{#paFoot,#paRunW,#paRunT{display:none!important}.paPg.hasRun:not(.ms){zoom:.83}}
 .paPg .run{border:2px solid #eb4079;border-radius:2.5mm;padding:2.5mm 3.5mm;margin:2.5mm 0;font-size:9.5pt;line-height:1.35}
 .paPg .run h2{margin:0 0 1.5mm;font-size:12pt}
 .paPg .run h2 span{font-size:9pt;font-weight:400;color:#555;margin-left:2mm}
@@ -893,7 +893,99 @@ body.bkPrint #bkBar,body.bkPrint #bkMain{display:none!important}body.bkPrint .bk
 .bgRow .bgI{font-size:13px!important;line-height:1.55}
 #opBg .opBd .note,#opBg .opBd>p{font-size:13px!important;color:#777}
 .bgRow .bgAdd{font-size:14px!important;font-weight:600;padding:6px 12px!important;border-radius:8px;white-space:nowrap}
+.mkBig .kpi:has(#kP){display:none!important}
 #bgQ{height:44px!important;font-size:16px!important;border-radius:22px!important;padding:0 18px!important;border:1px solid #ccc!important}
+</style><style id="paMkCss">
+.paPg.ms{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:8pt;line-height:1.35;color:#222;padding:7mm 8mm 6mm;letter-spacing:-.1px}
+.paPg.ms *{box-sizing:border-box}
+.ms .msHd{display:grid;grid-template-columns:30mm 1fr 30mm;align-items:center;padding:0 1mm 2mm;border-bottom:1px solid #e6e6e6;margin-bottom:2.5mm}
+.ms .msCar{font-weight:900;font-size:13pt;letter-spacing:-.5px}
+.ms .msCar.SK{color:#ea002c}.ms .msCar.KT{color:#111}.ms .msCar.LG{color:#e6007e}
+.ms .msTi{text-align:center;font-size:10.5pt;font-weight:500}
+.ms .msBr{text-align:right;font-weight:800;color:#eb4079;font-size:9pt}
+.ms .msDev{border:1px solid #e6e6e6;border-radius:2mm;padding:2.5mm 3.5mm;display:grid;grid-template-columns:56mm minmax(0,1fr);gap:4mm}
+.ms .msPh{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ms .msPhIn{display:flex;align-items:center;gap:3mm}
+.ms .msSw{display:flex;flex-direction:column;gap:1.5mm}
+.ms .msSw img,.ms .msSw i{width:8mm;height:11mm;object-fit:cover;border:1px solid #ddd;border-radius:1mm;display:block;background:#eee}
+.ms .msSw .on{border:1.5px solid #eb4079}
+.ms .msBig{width:38mm;max-height:50mm;object-fit:contain}
+.ms .msCn{margin-top:2mm;font-size:7.5pt;color:#444}
+.ms .msDev h1{font-size:13pt;font-weight:700;margin:0 0 1.5mm;border:0;padding:0}
+.ms .msSp{width:100%;border-collapse:collapse;table-layout:fixed}
+.ms .msSp td{border:0;padding:0;font-size:7.3pt;line-height:1.4;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.ms .msSp td:first-child{width:21mm;font-weight:700;color:#222}
+.ms .msSp td:last-child{border-left:1px solid #ccc;padding-left:2mm;color:#333}
+.ms .msSp tr.g td{border-top:1px solid #999;padding-top:.8mm}
+.ms .msSp tr.g td:last-child{border-left:1px solid #ccc}
+.ms .msSp .gy{color:#999}
+.ms .msFe{display:grid;grid-template-columns:repeat(4,1fr);gap:.6mm 3mm;border-top:1px solid #999;padding-top:1.2mm;margin-top:.8mm;font-size:7.5pt}
+.ms .msFe b{color:#1c62d6;font-weight:700;margin-right:1mm}
+.ms .msCols{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #e6e6e6;border-radius:2mm;margin-top:2.5mm;overflow:hidden}
+.ms .msCol{padding:2mm 2.5mm 0;display:flex;flex-direction:column;min-width:0}
+.ms .msCol+.msCol{border-left:1px solid #e6e6e6}
+.ms .msCol h2{font-size:9pt;font-weight:500;margin:0 0 1.5mm;border:0;padding:0;display:flex;align-items:center;gap:1mm}
+.ms .bd{display:inline-flex;width:3.6mm;height:3.6mm;border-radius:50%;color:#fff;font-size:6pt;font-weight:700;align-items:center;justify-content:center;font-style:normal}
+.ms .bd.a{background:#f0503c}.ms .bd.b{background:#3b6fe0}.ms .bd.c{background:#2fb344}
+.ms .msTab{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1mm;margin-bottom:1.2mm}
+.ms .msTab span{text-align:center;border:1px solid #ccc;border-radius:1.2mm;padding:.6mm 0;font-size:7.5pt;color:#444;background:#f3f3f3}
+.ms .msTab span.on{background:#333;color:#fff;border-color:#333}
+.ms .rw{display:grid;grid-template-columns:17mm minmax(0,1fr);gap:1mm;align-items:center;margin-bottom:.7mm}
+.ms .rw>label{font-size:7.5pt!important;color:#333;line-height:1.2;word-break:keep-all;margin:0!important;padding:0!important;display:block!important;font-weight:400;align-self:center;min-height:0!important}
+.ms .rw>label.pk{color:#eb4079;font-weight:700}
+.ms .bx{border:1px solid #ddd;border-radius:1.2mm;background:#fff;padding:.4mm 1.6mm;min-height:5mm;display:flex;align-items:center;justify-content:space-between;gap:1mm;font-size:8pt}
+.ms .bx.r{justify-content:flex-end;font-weight:500}
+.ms .bx.gy{background:#e9e9e9;color:#999}
+.ms .bx small{font-size:5.8pt;color:#eb4079;font-weight:400;white-space:nowrap}
+.ms .bx small.g{color:#888}
+.ms .bx em{font-style:normal;color:#eb4079;font-size:7pt}
+.ms .rw .two{display:flex;flex-direction:column;gap:.8mm}
+.ms .msSum{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding:2.2mm .5mm 2mm;font-size:8pt}
+.ms .msSum b{font-size:10.5pt}
+.ms .msC .pk{color:#eb4079;font-weight:700}
+.ms .msC .ln{display:flex;justify-content:space-between;align-items:baseline}
+.ms .msC .ln b{color:#eb4079;font-size:10pt}
+.ms .msC .vat{font-size:6pt;color:#eb4079;margin-right:1mm}
+.ms .msC .ic{font-size:7.5pt;color:#333;margin:.6mm 0 1.2mm}
+.ms .msC .ic span{margin-right:1.6mm}
+.ms .msC .ex{font-size:7pt;color:#1c62d6;font-weight:600;margin-bottom:1mm}
+.ms .msC .sub{font-size:6.8pt;color:#666}
+.ms .msC hr{border:0;border-top:1px solid #e6e6e6;margin:1.5mm -2.5mm}
+.ms .msC .pr{display:flex;justify-content:space-between;align-items:baseline;padding:.8mm 0;border-bottom:1px dashed #e6e6e6;font-size:7.8pt}
+.ms .msC .pr b{font-size:9pt}
+.ms .msC .pr small{display:block;font-size:6.5pt;color:#888}
+.ms .msC .sv{font-size:7pt;color:#c2185b;margin-top:1mm}
+.ms .msC .tt{font-size:6.8pt;color:#555;margin-top:1mm;text-align:right}
+.ms .msC .bg{margin-top:auto;text-align:right;padding:2mm .5mm 2mm}
+.ms .msC .bg span{font-size:7pt;color:#eb4079;margin-right:1.5mm}
+.ms .msC .bg b{font-size:17pt;color:#eb4079;font-weight:700;letter-spacing:-.5px}
+.ms .msC .bg small{display:block;font-size:6.8pt;color:#666}
+.ms .msSep{border:1px solid #e6e6e6;border-radius:2mm;margin-top:2.5mm;padding:2mm 2.5mm}
+.ms .msSep h2{font-size:9pt;font-weight:500;margin:0 0 1.5mm;border:0;padding:0;display:flex;align-items:center;gap:1mm}
+.ms .msSep .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.ms .msSep .rw{grid-template-columns:15mm minmax(0,1fr);margin:0}
+.ms .msBot{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-top:2.5mm;background:#f4f4f4;border-radius:2mm;padding:2mm}
+.ms .msBot>div{background:#fff;border-radius:2mm;padding:2mm 2.8mm;min-height:24mm}
+.ms .msBot h3{font-size:8.5pt;margin:0 0 1.2mm;font-weight:700}
+.ms .msNt h3{color:#eb4079}
+.ms .msNt ul{margin:0;padding-left:3mm;font-size:6.8pt;color:#333;line-height:1.5}
+.ms .msNt li{margin:.2mm 0}
+.ms .msNt li em{font-style:normal;color:#eb4079;font-weight:600}
+.ms .msMemo h3{border-bottom:1px solid #e6e6e6;padding-bottom:1mm}
+.ms .msMemo .pr0{font-size:7.5pt;white-space:pre-wrap;margin-bottom:1mm}
+.ms .msMemo .pmo{border:0!important;padding:0!important;margin:0!important;font-size:7.5pt}
+.ms .msMemo .pmo b{display:none}
+.ms .msMemo .sg{display:block;height:0;margin:0;padding:0;overflow:hidden}
+.ms .msFt{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;gap:2mm;align-items:center;margin-top:2.5mm;font-size:8.5pt;font-weight:500}
+.ms .msFt span{border:1px solid #ddd;border-radius:4mm;text-align:center;padding:.8mm 2mm;font-weight:400}
+.ms .msDs{font-size:6.5pt;color:#999;margin-top:1.5mm}
+.ms .run{margin:2.5mm 0 0;font-size:7.8pt!important;padding:2mm 3mm!important}
+.ms .run h2{font-size:10pt!important;border:0!important;padding:0!important}
+.ms .run h2 span{font-size:7.5pt!important}
+.ms .run .rs small,.ms .run .rn{font-size:7pt!important}
+.ms .run .rar{font-size:12pt!important}
+.ms .run table.rt th{font-size:7pt!important}
+.ms .run table.rt td{padding:.6mm 1.5mm!important}
 </style></head>
 <body>
 <header>
@@ -3110,12 +3202,17 @@ function inject(r){var pg=$('paPg'),f=cur();if(!pg||!r||!f)return;var c=r.c,open
  +'<div class="rn">· 알뜰폰 요금: '+E(f.name)+' '+W(f.fee)+(f.pr?' − 요금 할인 프로모션 '+W(f.pr)+' = <b>'+W(f.m)+'</b> (프로모션 조건·기간은 가입 때 확인)':'')
  +'<br>· 청구서가 두 곳에서 따로 옵니다: <b>'+cn+'</b>(남은 할부금) + <b>'+E(mn)+'</b>(요금). 두 금액을 더한 것이 매달 내는 돈입니다.'
  +'<br>· <b>'+D(fin)+'까지 '+cn+' 유지</b> 후 이동해야 위약금이 없습니다.'+(early?' <b style="color:#c00">이동일이 유지기간보다 빠릅니다 — 위약금이 생길 수 있습니다.</b>':'')+'</div></div>';
+ if(pg.classList.contains('ms')){var cs=pg.querySelector('.msCols');if(cs)cs.insertAdjacentHTML('afterend',h);
+  var m2=pg.querySelector('.msM2');if(m2)m2.innerHTML='<span>'+D(mv)+'부터<small>알뜰런: '+(inst?cn+' 할부금 + ':'')+'알뜰폰 요금</small></span><b>'+W(alt)+'</b>';
+  var tt=pg.querySelector('.msTot');if(tt)tt.textContent=term+'개월 총 납부 예상 '+W(r.m1*m1+(inst?sk2:0)*n2+f.m*n2+(c.pre||0)+(c.preCash||0))+' (알뜰런 · '+cn+'+알뜰폰 합계 · 부가·보험 제외)';
+  var ul=pg.querySelector('.msNt ul');if(ul){[].forEach.call(ul.querySelectorAll('li'),function(x){if(/요금제 변경/.test(x.textContent))x.remove()});ul.insertAdjacentHTML('beforeend','<li><em>'+D(mv)+'</em> 이후 알뜰폰('+E(mn)+')으로 번호이동 — 알뜰런</li>')}
+  pg.classList.add('hasRun');return}
  var fb=pg.querySelector('.fin');if(fb)fb.insertAdjacentHTML('afterend',h);else{var sg=pg.querySelector('.sg');if(sg)sg.insertAdjacentHTML('beforebegin',h)}
  if(fb&&fb.children[2])fb.children[2].innerHTML='<span>'+D(mv)+'부터 월 청구금액<br><small>(알뜰런: '+(inst?cn+' 할부금 + ':'')+'알뜰폰 요금)</small></span><b>'+W(alt)+'</b>';
  var ab=pg.querySelectorAll('.ab > div');if(ab[1])[].forEach.call(ab[1].querySelectorAll('tr'),function(tr){var x=tr.children[2];if(x)x.style.display='none'});
  [].forEach.call(pg.querySelectorAll('.tot'),function(t){if(/개월 총 납부 예상/.test(t.textContent))t.innerHTML=term+'개월 총 납부 예상 '+W(r.m1*m1+(inst?sk2:0)*n2+f.m*n2+(c.pre||0)+(c.preCash||0))+' (알뜰런 · '+cn+'+알뜰폰 합계 · 부가·보험 제외)'});
  pg.classList.add('hasRun');var nt=pg.querySelector('.nt');if(nt)[].forEach.call(nt.querySelectorAll('div'),function(x){if(/요금제 변경/.test(x.textContent))x.remove()});if(nt)nt.insertAdjacentHTML('beforeend','<div>· '+D(mv)+' 이후 알뜰폰('+E(mn)+')으로 번호이동 — 알뜰런</div>')}
-function render(){var r=GL(),pg=$('paPg');if(!r||!pg||typeof paSheet!=='function')return;pg.classList.remove('hasRun');pg.innerHTML=paSheet(r);if(ON)inject(r);var m=$('paMemo');if(m)m.dispatchEvent(new Event('input'))}
+function render(){var r=GL(),pg=$('paPg');if(!r||!pg||typeof paSheet!=='function')return;pg.classList.remove('hasRun');pg.classList.add('ms');pg.innerHTML=paSheet(r);if(ON)inject(r);var m=$('paMemo');if(m)m.dispatchEvent(new Event('input'))}
 function fillPlans(){var s=$('paRunP');if(!s)return;var a=plans(ST.co);if(!a.find(function(x){return x[0]===ST.plan}))ST.plan=a.length?a[0][0]:'';
  s.innerHTML=a.map(function(x){var p=pr(ST.co,x[0]);return '<option value="'+E(x[0])+'"'+(x[0]===ST.plan?' selected':'')+'>'+E(x[0])+' · '+(p?W(x[1])+' → '+W(Math.max(0,x[1]-p)):W(x[1]))+(x[4]?' · '+E(x[4]):'')+'</option>'}).join('')}
 function note(){var n=$('paRunN'),r=GL();if(!n)return;var t='';if(r&&ST.mv){var d=day(new Date(ST.mv+'T00:00')),f=add(day(new Date(r.fin)),1);if(d<f)t='이동일이 유지기간('+D(day(new Date(r.fin)))+'까지)보다 빠릅니다 — 위약금이 생길 수 있어요.'}if(!cur())t=t||'알뜰폰 요금제를 골라 주세요.';n.textContent=t}
@@ -3142,6 +3239,85 @@ function build(){var bar=$('paBar'),box=$('paBox');if(!bar||!box||$('paRunT'))re
  sync();return true}
 window.paRun=function(on,co,plan){if(co){ST.co=co;var cs=$('paRunC');if(cs)cs.value=co;ST.plan=plan||'';fillPlans()}if(plan){ST.plan=plan;var ps=$('paRunP');if(ps)ps.value=plan}ON=!!on;sync();render();return cur()};
 if(!build()){var n=0,iv=setInterval(function(){if(build()||++n>100)clearInterval(iv)},100)}
+})();</script><script id="paMkJs">(function(){
+function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function W(n){return (n<0?'−':'')+Math.abs(Math.round(n||0)).toLocaleString('ko-KR')+'원'}
+function N(n){return n?'−'+W(n):'0원'}
+function F(d){return d?d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'):'—'}
+function K(d){return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function plI(id){var e=document.getElementById(id);if(!e)return {ic:'',ex:''};var sp=[].map.call(e.querySelectorAll('span:not(.note)'),function(x){return '<span>'+E(x.textContent)+'</span>'}).join('');var b=e.querySelector('b');return {ic:sp,ex:b?E(b.textContent):''}}
+function rw(l,v,o){o=o||{};return '<div class="rw"><label'+(o.pk?' class="pk"':'')+'>'+l+'</label>'+(o.two?'<div class="two">'+v+'</div>':v)+'</div>'}
+function bx(v,o){o=o||{};return '<div class="bx'+(o.r===false?'':' r')+(o.gy?' gy':'')+'">'+(o.n?'<small'+(o.g?' class="g"':'')+'>'+o.n+'</small>':'')+'<span>'+v+'</span></div>'}
+function bl(v,o){o=o||{};o.r=false;return bx(v,o)}
+window.paSheet=function(r){var c=r.c,I=info(),mo=r.mo||{},s=SPECS[devOf(mo.code)],car=c.car;
+ var g=function(k){if(!s)return '';var x=s.spec.find(function(a){return a[0]===k});return x?x[1]:''};
+ var cols=s?((s.colors&&s.colors.length)?s.colors:(s.color?[{name:s.color,img:s.img}]:[])):[];var ci=Math.min(DEV_CI,Math.max(0,cols.length-1));var img=s?((cols[ci]&&cols[ci].img)||s.img):'';
+ var open=new Date(c.open),today=new Date();
+ var grp=[['제조사','모델명','출시일'],['OS 버전','CPU'],['RAM','내장메모리','외장메모리'],['배터리'],['무게','디스플레이','화면','카메라']];
+ var SP=grp.map(function(a){var rows=a.filter(function(k){return g(k)});return rows.map(function(k,i){var v=E(g(k));if(k==='카메라')v=v.replace(/(전면|후면)/g,'<span class="gy">$1</span>').replace(' / ','<br>');return '<tr'+(i===0?' class="g"':'')+'><td>'+k+'</td><td>'+v+'</td></tr>'}).join('')}).join('').replace('<tr class="g">','<tr>');
+ var FE=['NFC','충전타입','필름부착','USIM','AOD','페이기능','방진방수'].filter(function(k){return g(k)}).map(function(k){return '<div><b>'+k+'</b>'+E(g(k))+'</div>'}).join('');
+ var sw=cols.length>1?'<div class="msSw">'+cols.slice(0,5).map(function(x,i){return x.img?'<img src="'+E(x.img)+'" class="'+(i===ci?'on':'')+'" alt="">':'<i class="'+(i===ci?'on':'')+'"></i>'}).join('')+'</div>':'';
+ var term=+c.term||0,fee=term?Math.max(0,r.im*term-r.P):0,mp=term?r.P/term:0,gong=c.method==='공시';
+ var jt=c.jtype==='010'?0:c.jtype==='MNP'?1:2;
+ var svl=window.SVL?SVL():'라이트할부카드';
+ var A='<div class="msTab">'+['신규가입','번호이동','기기변경'].map(function(t,i){return '<span'+(i===jt?' class="on"':'')+'>'+t+'</span>'}).join('')+'</div>'
+  +rw('출고가',bx(W(r.price)))
+  +rw('공통지원',gong?bx(N(r.gs)):bx('0원',{gy:1}))
+  +rw('추가지원',bx(N(r.sup)))
+  +rw('중고폰할인',bx(N(c.used)))
+  +rw(E(svl),bl(r.sv?E(r.sv.name):'미적용')+(r.sv?bx(N(r.sv.amt),{n:E(window.SVN?SVN(r.sv):'')}):''),{two:1})
+  +rw('수납금',bx(W(c.pre)))
+  +rw('할부',bl(term?term+'개월':'일시불'))
+  +rw('할부원금',bx(W(r.P)),{pk:1})
+  +(term?rw('할부수수료',bx(W(fee),{n:'(할부금리 연 '+r.rate+'%)'}))+rw('할부원금<br>+할부수수료',bx(W(r.P+fee)))+rw('월 할부금<br>+월 수수료',bx(W(mp)+'+'+W(r.im-mp))):'')
+  +(c.preCash?rw('매장 결제<br>(별도)',bx(W(c.preCash))):'')
+  +'<div class="msSum"><span>월 단말기 할부금</span><b>'+W(r.im)+'</b></div>';
+ var t1=r.m1-r.im,t2=r.m2-r.im,dcM=r.fee1*r.dc;
+ var B=rw('요금제',bl(E(c.plan?c.plan[1]:'')))
+  +rw('월정액',bx(W(r.fee1)))
+  +rw('선택약정',r.dc?bl('24개월 <em>(총 −'+W(dcM*24)+')</em>')+bx(N(dcM)):bl('미적용'),{pk:1,two:!!r.dc})
+  +rw(E(DUALN[car]||'듀얼번호'),r.dual?bx(W(r.dual)):bl('미적용'))
+  +rw('복지·군인 할인',r.wm1?bx(N(r.wm1)):bl('미적용'))
+  +rw('결합할인',bl(r.cb1?E(r.cbName||'결합'):'미적용')+(r.cb1?bx(N(r.cb1)):''),{two:!!r.cb1})
+  +rw('청구할인카드',bl(r.cd1?E(r.cdName||'제휴카드'):'미적용')+(r.cd1?bx(N(r.cd1),{n:'전월 실적 충족 시',g:1}):''),{two:!!r.cd1})
+  +(c.disc?rw('기타 할인',bx(N(c.disc))):'')
+  +'<div class="msSum"><span>월 납부 요금</span><b>'+W(t1)+'</b></div>';
+ var p1=plI('plInfo'),p2=plI('plInfo2');
+ var C='<div class="ln"><span class="pk">당월 예상금액</span><span><span class="vat">(VAT 포함)</span><b>'+W(r.cur)+'</b></span></div>'
+  +'<div class="sub">'+F(open)+' ~ '+F(r.curEnd)+' · '+r.curDays+'일 일할'+(r.usimFee?' · 유심 '+W(r.usimFee)+' 별도':'')+'</div>'
+  +'<div class="ic">'+p1.ic+'</div><hr>'
+  +'<div class="pk">지속 청구금액</div><div class="ic">'+p1.ic+'</div>'+(p1.ex?'<div class="ex">'+p1.ex+'</div>':'')
+  +'<div class="pr msM1"><span>'+F(r.fin)+'까지<small>요금제 유지기간 · '+E(c.plan?c.plan[1]:'')+'</small></span><b>'+W(r.m1)+'</b></div>'
+  +'<div class="pr msM2"><span>'+F(next(r.fin))+'부터<small>요금제 변경 후 · '+E(c.plan2?c.plan2[1]:'')+'</small></span><b>'+W(r.m2)+'</b></div>'
+  +(r.sv?'<div class="sv">'+E(svTx(r.sv))+'</div>':'')
+  +'<div class="tt msTot">'+term+'개월 총 납부 예상 '+W(r.total)+' (부가·보험 제외)</div>'
+  +'<div class="bg"><span>(VAT 포함)</span><b>'+W(r.m1)+'</b><small>유지기간 월 청구금액 = Ⓐ 월 할부금 + Ⓑ 월 요금</small></div>';
+ var bgN=r.bg.map(function(b){return b.name}).concat((r.cx||[]).map(function(b){return b.name}));
+ var bgS=r.bsum+(r.cx||[]).reduce(function(a,b){return a+(b.f||0)},0);
+ var SEP='<div class="msSep"><h2>별도청구금액 <i class="bd c">C</i> <span style="font-size:7pt;color:#888">월 청구금액에 넣지 않음</span></h2><div class="g3">'
+  +rw('USIM',bl(r.usimFee?(c.usim==='esim'?'eSIM ':'USIM ')+W(r.usimFee):'미적용'))
+  +rw('휴대폰보험',bl(r.ins?E(c.insName||'보험')+' · 월 '+W(r.ins):'미적용'))
+  +rw('부가서비스',bl(bgN.length?E(bgN.join(', '))+' · 월 '+W(bgS)+(r.bunk.length?'+α':''):'미적용'))+'</div></div>';
+ var ev=r.events.filter(function(e){return !e.info}).map(function(e){return '<li><em>'+F(e.d)+'</em> '+E(e.text.replace(' 안내',''))+'</li>'}).join('');
+ var NT='<ul><li><em>'+F(r.fin)+'</em>까지 요금제·회선 유지 — 이전에 정지/해지/명의변경하면 할인반환금(위약금)이 생길 수 있습니다.</li>'+ev
+  +'<li>개통 후 통화품질 불량·단말 불량 외 사유로는 개통철회가 불가합니다.</li>'
+  +'<li>단말 불량은 <em>'+F(add(open,13))+'</em>까지(개통일 포함 14일) 서비스센터 불량판정서 지참 시 교환 가능합니다. 아이폰은 Apple 공식 AS센터 판정 기준.</li>'
+  +(r.cd1?'<li>청구할인카드 할인은 카드 전월 실적을 채운 달에만 적용됩니다.</li>':'')
+  +'<li>'+E(r.basis)+' 기준 상담 예상 금액이며, 실제 청구액은 통신사 청구서 기준입니다(일할 계산 등으로 달라질 수 있음).</li></ul>';
+ var pr=I.prom&&I.prom!=='없음'?'<div class="pr0"><b>약속</b> '+E(I.prom)+'</div>':'';
+ return '<div class="msHd"><div class="msCar '+car+'">'+E(CNAME[car])+'</div><div class="msTi">'+K(today)+' 청춘대길 구매 안내서</div><div class="msBr">청춘대길</div></div>'
+  +'<div class="msDev"><div class="msPh"><div class="msPhIn">'+sw+(img?'<img class="msBig" src="'+E(img)+'" alt="">':'')+'</div><div class="msCn">'+E(I.color||(cols[ci]&&cols[ci].name)||'')+'</div></div>'
+  +'<div><h1>'+E((s&&s.title)||mo.pet||'')+'</h1><table class="msSp">'+SP+'</table>'+(FE?'<div class="msFe">'+FE+'</div>':'')+'</div></div>'
+  +'<div class="msCols"><div class="msCol"><h2>단말구매내역 <i class="bd a">A</i></h2>'+A+'</div><div class="msCol"><h2>요금내역 <i class="bd b">B</i></h2>'+B+'</div><div class="msCol msC"><h2>최종청구금액 <i class="bd a">A</i>+<i class="bd b">B</i></h2>'+C+'</div></div>'
+  +SEP
+  +'<div class="msBot"><div class="msNt"><h3>⚠ 구매 시 유의할 점</h3>'+NT+'</div><div class="msMemo"><h3>📝 MEMO</h3>'+pr+'<div class="sg"></div></div></div>'
+  +'<div class="msFt">상담일<span>'+E(nowTx())+'</span>개통일<span>'+F(open)+'</span>상담사<span>'+E((I.store+' '+I.who).trim())+'</span></div>'
+  +'<div class="msDs">* 본 구매 안내서는 개인정보를 포함하지 않으며, 구매 내역 확인을 위한 용도로 제공됩니다. 최종 금액은 개통 시 확정됩니다.</div>'};
+function fit(){var g=document.getElementById('paPg');if(!g||!g.classList.contains('ms'))return;g.style.zoom='';var h=g.scrollHeight,mx=297*96/25.4;g.style.zoom=h>mx?String(Math.floor(mx/h*100)/100):''}
+window.paFit=fit;window.addEventListener('beforeprint',fit);window.addEventListener('afterprint',function(){var g=document.getElementById('paPg');if(g)g.style.zoom=''});
+function mark(){var g=document.getElementById('paPg');if(g)g.classList.add('ms')}
+mark();
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
