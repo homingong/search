@@ -1487,7 +1487,7 @@ function combo2Disc(c,fee,plan){const R=DISC.combo2&&DISC.combo2[c.car];const cb
   const n=Math.min(Math.max(1,+cb.n||1),R.maxN);const dc=c.method==='선약'?0.25:0;const r10=x=>Math.round(x/10)*10;
   if(!cb.net||cb.net==='없음'){w.push(`${R.name}: KT 인터넷과 함께 결합해야 합니다`);return{amt:0,w}}
   const single=n<2;if(single)w.push(`프리미엄 싱글결합 (휴대폰 1회선): 인터넷 베이직 이상 + 월정액 77,000원 이상 1회선 — 25% 할인 (공식 원문 12/8)`);
-  if(!single&&cb.dist==='베이스'){w.push(`${R.name}: 베이스 회선은 25% 대상이 아닙니다 — 결합할인을 「총액결합할인」으로 바꿔 계산하세요 (77,000원 미만 회선도 총액결합 쪽)`);return{amt:0,w}}
+  if(!single&&cb.dist==='베이스'){/* P-015 12/16 몽키 실측: 베이스 = 총액결합 표(베이스 월정액 구간) */const T=DISC.combo&&DISC.combo.KT;const t=T&&T.tables[cb.net==='슬림'?'슬림':'일반'];const sum=fee;const row=t?t.find(x=>sum>=x[0]&&(x[1]==null||sum<x[1])):null;const amt=row?row[2]:0;w.push(`${R.name} 베이스 회선: 25% 대신 총액결합 할인 ${won(amt)} (베이스 월정액 ${won(fee)} 구간 · 인터넷 ${cb.net==='슬림'?'슬림':'베이직 이상'} — 몽키 12/16 확인). 가족 중 77,000원 미만 회선이 있으면 구간이 올라갈 수 있어 몽키 확인`);return{amt:Math.max(0,Math.min(amt,fee*(1-dc))),w}}
   if(fee<R.min){w.push(`${R.name}: 월정액 ${won(fee)}은 25% 대상 요금제가 아닙니다 (77,000원 이상) — 이 회선은 총액결합 쪽으로 계산`);return{amt:0,w}}
   let amt=r10(fee*R.rate/100);
   if(!single&&cb.dist==='청소년'){if(fee>=80000){amt+=R.teen;w.push(`${R.name} 청소년 추가 ${won(R.teen)}: ${R.teenCond}`)}else w.push(`${R.name}: 청소년 추가 할인은 8만원 이상 5G 요금제부터 — 이 요금제는 대상 아님`)}
@@ -1676,7 +1676,7 @@ function fillCombo(keep){const car=S.carrier;const L=[['1',DISC&&DISC.combo&&DIS
  if(kind==='sk_cable'){opts('cbNet',[['33000이상','케이블 인터넷 월 33,000원 이상'],['33000미만','케이블 인터넷 월 33,000원 미만']],keep);opts('cbDist',[['같게','회선마다 같게'],['몰아주기','이 회선에 몰아주기']],keep);return show(1,1,1,0,0)}
  if(kind==='kt_fixed'){opts('cbNet',[['있음','KT 인터넷 함께'],['없음','없음']],keep);return show(1,0,0,0,0)}
  if(kind==='lg_fam'){opts('cbDist',[['같게','회선마다 같게'],['몰아주기','대표 한 명에게 몰아주기']],keep);$('cbYearsL').textContent='가족 U+ 사용기간 합 (년) — 15년↑ 가구 11,000 · 30년↑ 22,000';return show(0,1,1,0,1)}
- if(kind==='c2'&&car==='KT'){opts('cbNet',[['있음','KT 인터넷 함께'],['없음','없음']],keep);opts('cbDist',[['추가','2번째 이후 회선 (25%)'],['청소년','2번째 이후 · 청소년 자녀 (+5,500)'],['베이스','베이스 회선 (총액결합 쪽)']],keep);return show(1,1,1,0,0)}
+ if(kind==='c2'&&car==='KT'){opts('cbNet',[['있음','KT 인터넷 함께'],['없음','없음']],keep);opts('cbDist',[['추가','2번째 이후 회선 (25%)'],['청소년','2번째 이후 · 청소년 자녀 (+5,500)'],['베이스','베이스 회선 (총액결합 금액)']],keep);return show(1,1,1,0,0)}
  if(kind==='c2'){opts('cbDist',[['같게','회선마다 같게'],['몰아주기','대표 한 명에게 몰아주기']],keep);return show(0,1,1,0,0)}
  if(car==='SK'){opts('cbNet',[['없음','없음 (휴대폰만)']].concat(R.nets.map(x=>[x,x])),keep);opts('cbDist',[['같게','회선마다 같게'],['몰아주기','이 회선에 몰아주기']],keep)}
  if(car==='KT'){opts('cbNet',[['없음','없음'],['일반','프리미엄·에센스·베이직'],['슬림','슬림']],keep);opts('cbDist',[['같게','회선마다 같게'],['기여도','월정액 비율대로'],['몰아주기','이 회선에 몰아주기']],keep)}
