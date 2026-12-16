@@ -1009,6 +1009,31 @@ header .tabs button[data-t="v"],header .tabs button[data-t="f"]{display:none!imp
 .ms .run .rar{font-size:12pt!important}
 .ms .run table.rt th{font-size:7pt!important}
 .ms .run table.rt td{padding:.6mm 1.5mm!important}
+</style><meta name="planner-build" content="20261216134547"><style id="patchCss">
+#pnBtn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 10px;border:1px solid #eb4079;border-radius:12px;background:#fff;color:#eb4079;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+#pnBtn.new{background:#eb4079;color:#fff}
+#pnOv{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
+#pnOv.hide{display:none}
+#pnBox{background:#fff;border-radius:12px;max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);letter-spacing:-.2px}
+#pnHd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eee}
+#pnHd b{font-size:18px;color:#222}
+#pnBd{overflow:auto;padding:6px 18px 12px}
+.pnV{margin:12px 0 4px;font-size:15px;font-weight:700;color:#222;display:flex;align-items:baseline;gap:8px}
+.pnV small{font-weight:400;color:#888;font-size:12px}
+.pnV .nw{font-size:11px;background:#eb4079;color:#fff;border-radius:8px;padding:1px 7px}
+.pnI{border:1px solid #eee;border-radius:8px;padding:9px 12px;margin:6px 0}
+.pnI b{display:block;font-size:14px;color:#222;margin-bottom:3px}
+.pnI p{margin:0;font-size:13px;color:#444;line-height:1.5}
+.pnI p.how{color:#1c62d6;margin-top:4px}
+.pnOld{margin-top:10px}
+.pnOld summary{cursor:pointer;color:#666;font-size:13px}
+#pnFt{padding:12px 18px;border-top:1px solid #eee;text-align:right}
+#pnFt button{min-height:42px;padding:0 22px;border-radius:10px;border:0;background:#333;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+#pnX{border:2px solid #222;background:#fff;border-radius:18px;padding:4px 12px;font-weight:600;cursor:pointer}
+#pnBar{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2100;background:#eb4079;color:#fff;border-radius:24px;padding:8px 10px 8px 18px;box-shadow:0 4px 16px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;max-width:94vw}
+#pnBar button{border:0;border-radius:16px;padding:6px 14px;font-weight:700;cursor:pointer;background:#fff;color:#eb4079}
+#pnBar button.x{background:transparent;color:#fff;padding:6px 8px}
+@media print{#pnOv,#pnBtn,#pnBar{display:none!important}}
 </style></head>
 <body>
 <header>
@@ -3343,6 +3368,35 @@ function fit(){var g=document.getElementById('paPg');if(!g||!g.classList.contain
 window.paFit=fit;window.addEventListener('beforeprint',fit);window.addEventListener('afterprint',function(){var g=document.getElementById('paPg');if(g)g.style.zoom=''});
 function mark(){var g=document.getElementById('paPg');if(g)g.classList.add('ms')}
 mark();
+})();</script><script id="PATCHN" type="application/json">[{"v": "1.2", "date": "2026-12-16 13:40", "items": [{"t": "KT 프리미엄 가족결합 — 77,000원 미만 가족 회선이 있을 때", "d": "베이스 회선과 77,000원 미만 회선은 25% 대신 총액결합 할인을 나눠 받습니다. 몽키와 같은 금액이 나오도록 고쳤습니다.", "how": "무선 상담 › 결합할인 「프리미엄 가족결합」 › 휴대폰 할인 나누기에서 「베이스 회선」 또는 「77,000원 미만 회선」(동일할인/기여도할인)을 고르고, 「총액에 같이 들어가는 다른 회선 월정액 합」과 「그 회선 수」를 넣으세요. 유선 상담은 구성원 요금제로 자동 계산됩니다."}]}, {"v": "1.1", "date": "2026-12-16 13:24", "items": [{"t": "KT 프리미엄 가족결합 — 베이스 회선 할인 반영", "d": "베이스 회선 할인이 0원으로 나오던 오류를 고쳤습니다 (80·90·100 → 5,500원, 110·120 → 16,610원, 인터넷 베이직 이상 기준). 한티 류범진님 제보 감사합니다.", "how": "휴대폰 할인 나누기에서 「베이스 회선」을 고르면 됩니다."}]}, {"v": "1.0", "date": "2026-12-16", "items": [{"t": "시범운영 시작", "d": "구매 안내서를 몽키 구매 안내서 모양으로 바꿨습니다 · 알뜰런 안내(정규 통신사 → 알뜰폰 이동 시 청구 설명) · 알뜰폰 유심단독 요금 할인 프로모션 자동 반영 · 요금제·부가 선택 창 글씨 정리 · 「비교 상담」「맞춤 검색」 메뉴 정리.", "how": "틀린 금액은 결과 아래 「⚠ 몽키와 다름 신고」로 알려 주세요."}]}]</script>
+<script id="patchJs">(function(){
+var N=[];try{N=JSON.parse(document.getElementById('PATCHN').textContent)||[]}catch(e){}if(!N.length)return;
+var K='planner.seenVer',L=N[0].v;function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function seen(){try{return localStorage.getItem(K)||''}catch(e){return ''}}function mark(){try{localStorage.setItem(K,L)}catch(e){}var b=document.getElementById('pnBtn');if(b)b.classList.remove('new')}
+function vh(x,nw){return '<div class="pnV">v'+E(x.v)+' <small>'+E(x.date)+'</small>'+(nw?'<span class="nw">새 업데이트</span>':'')+'</div>'+x.items.map(function(i){return '<div class="pnI"><b>'+E(i.t)+'</b><p>'+E(i.d)+'</p>'+(i.how?'<p class="how">'+E(i.how)+'</p>':'')+'</div>'}).join('')}
+function build(){if(document.getElementById('pnOv'))return;var s0=seen(),fresh=N.filter(function(x){return !s0||cmp(x.v,s0)>0}),old=N.filter(function(x){return fresh.indexOf(x)<0});if(!fresh.length)fresh=[N[0]],old=N.slice(1);
+ var o=document.createElement('div');o.id='pnOv';o.className='hide';
+ o.innerHTML='<div id="pnBox"><div id="pnHd"><b>🔔 판매 플래너 업데이트 안내</b><button type="button" id="pnX">✕ 닫기</button></div><div id="pnBd">'+fresh.map(function(x){return vh(x,true)}).join('')+(old.length?'<details class="pnOld"><summary>지난 업데이트 보기</summary>'+old.map(function(x){return vh(x,false)}).join('')+'</details>':'')+'</div><div id="pnFt"><button type="button" id="pnOk">확인했습니다</button></div></div>';
+ document.body.appendChild(o);function close(){o.className='hide';mark();o.remove()}
+ document.getElementById('pnX').onclick=close;document.getElementById('pnOk').onclick=close;o.addEventListener('click',function(e){if(e.target===o)close()})}
+function cmp(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d}return 0}
+window.pnOpen=function(){build();document.getElementById('pnOv').className=''};
+function btn(){var h=document.querySelector('header .brand, header h1, header b, header');if(!h||document.getElementById('pnBtn'))return;var b=document.createElement('button');b.type='button';b.id='pnBtn';b.textContent='🔔 v'+L;b.title='업데이트 내역';if(seen()!==L)b.classList.add('new');b.onclick=window.pnOpen;
+ var t=document.querySelector('header .tabs');if(t&&t.parentNode)t.parentNode.insertBefore(b,t);else h.appendChild(b)}
+function start(){btn();if(seen()!==L&&!/[?&](role=customer|cust=1)/.test(location.search))setTimeout(window.pnOpen,600)}
+
+/* 12/16 대표: 「나는 알고 새로고침하지만 현장은 모른다」 → 열어 둔 화면이 새 버전·새 단가를 스스로 확인해 알림 */
+var B0='20261216134547',D0=null;
+function bar(msg){var b=document.getElementById('pnBar');if(!b){b=document.createElement('div');b.id='pnBar';document.body.appendChild(b)}
+ b.innerHTML='<span>🔔 '+E(msg)+'</span><button type="button" id="pnRe">지금 새로고침</button><button type="button" class="x" id="pnBx" title="나중에">✕</button>';
+ document.getElementById('pnRe').onclick=function(){location.reload()};document.getElementById('pnBx').onclick=function(){b.remove()}}
+async function check(){try{
+ var h=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();var m=/name="planner-build" content="(\d+)"/.exec(h);
+ if(m&&m[1]!==B0){var v=/"v":"([\d.]+)"/.exec(h);return bar('판매 플래너가 업데이트되었습니다'+(v?' (v'+v[1]+')':'')+' — 새로고침하면 바뀐 내용 안내가 나옵니다')}
+ var j=await (await fetch('pl.json?v='+Date.now(),{cache:'no-store'})).json();if(D0===null){D0=j.made||'';return}
+ if(j.made&&j.made!==D0)bar('새 단가가 공지되었습니다 ('+j.made+') — 새로고침해야 새 단가로 계산됩니다')}catch(e){}}
+if(/github\.io$|ccdgphone\.com$/.test(location.hostname)){setTimeout(check,20000);setInterval(check,5*60*1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();</script><script>
 (()=>{const R=window.PL_REMOTE||'./';
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
