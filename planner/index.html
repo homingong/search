@@ -1072,7 +1072,32 @@ select.cpHid{display:none!important}
 .cpW{position:relative}
 .cpSm{font:inherit;font-size:12px;padding:4px 9px;border-radius:7px;border:1px solid #d1d5db;background:#fff;cursor:pointer;margin-left:4px}
 @media (max-width:720px){.cpRow{grid-template-columns:44px 70px 1fr;}.cpIm{width:64px}.cpIm img{max-width:64px}.cpTi,.cpPr{grid-column:3;text-align:left}.cpTop,.cpTwo,.cpBt{grid-template-columns:1fr}}
-</style><meta name="planner-build" content="20261216214626"><style id="patchCss">
+</style><style id="scCss">
+.scOv{position:fixed;inset:0;background:rgba(17,24,39,.5);z-index:9995;display:flex;align-items:center;justify-content:center}
+.scW{background:#fff;border-radius:14px;width:min(1080px,97vw);height:min(720px,95vh);display:flex;flex-direction:column;overflow:hidden;font-size:13.5px;position:relative}
+.scHd{display:flex;align-items:center;justify-content:center;position:relative;padding:12px 44px;border-bottom:1px solid #e5e7eb;font-size:16px;font-weight:600}
+.scX{position:absolute;right:10px;top:7px;width:30px;height:30px;border-radius:50%;border:2px solid #111;background:#fff;font-size:15px;cursor:pointer}
+.scF{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 14px;border-bottom:1px solid #eee;background:#fafafa}
+.scF label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#4b5563}.scF input,.scF select{font:inherit;padding:7px 8px;border:1px solid #d1d5db;border-radius:7px}
+.scF input.bad{border-color:#e11d48;background:#fff1f2}
+.scPath{padding:7px 14px;font-size:12.5px;color:#374151;border-bottom:1px solid #eee}.scPath b{color:#be185d}
+.scTool{display:flex;gap:8px;padding:9px 14px;align-items:center;flex-wrap:wrap}
+.scTool .bt{font:inherit;padding:9px 14px;border-radius:9px;border:1px solid #d1d5db;background:#fff;cursor:pointer}.scTool .bt.pri{background:#e6007e;border-color:#e6007e;color:#fff;font-weight:600}
+.scTool label.ck{display:flex;gap:5px;align-items:center;font-size:12.5px;color:#374151}
+.scPg{flex:1;overflow:auto;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;align-content:start;background:#f3f4f6}
+.scP{background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.scP img{width:100%;height:220px;object-fit:contain;background:#f9fafb;border-radius:5px;cursor:zoom-in}
+.scP .n{font-size:12px;color:#6b7280;display:flex;justify-content:space-between}
+.scP .bs{display:flex;gap:4px;flex-wrap:wrap}.scP .bs button{font:inherit;font-size:12px;padding:4px 7px;border-radius:6px;border:1px solid #d1d5db;background:#fff;cursor:pointer}
+.scEmpty{grid-column:1/-1;text-align:center;color:#9ca3af;padding:60px 0;line-height:1.8}
+.scFt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #e5e7eb}
+.scFt .msg{flex:1;font-size:12.5px;color:#374151}.scFt .msg.err{color:#dc2626}.scFt .msg.ok{color:#15803d}
+.scFt button{font:inherit;padding:10px 22px;border-radius:20px;border:1px solid #d1d5db;background:#fff;cursor:pointer}.scFt button.dk{background:#1f2937;color:#fff;border-color:#1f2937}.scFt button:disabled{opacity:.45;cursor:default}
+.scCfg{padding:6px 14px;font-size:12px;color:#6b7280;border-top:1px dashed #e5e7eb}.scCfg input{font:inherit;font-size:12px;padding:4px 6px;border:1px solid #d1d5db;border-radius:5px;width:320px}
+body.staff .scCfg{display:none}
+.scBig{position:absolute;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:3;cursor:zoom-out}.scBig img{max-width:96%;max-height:96%}
+@media (max-width:760px){.scF{grid-template-columns:1fr 1fr}}
+</style><meta name="planner-build" content="20261218130510"><style id="patchCss">
 #pnBtn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 10px;border:1px solid #eb4079;border-radius:12px;background:#fff;color:#eb4079;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 #pnBtn.new{background:#eb4079;color:#fff}
 #pnOv{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -3613,7 +3638,101 @@ function sync(){[['cdCard','bill'],['svOn','lite']].forEach(([id,kind])=>{const 
 window.cpSync=sync;
 document.addEventListener('change',()=>setTimeout(sync,0),true);document.addEventListener('click',()=>setTimeout(sync,0),true);
 setTimeout(sync,0);setTimeout(sync,600);
-})();</script><script id="PATCHN" type="application/json">[{"v": "1.6", "date": "2026-12-16 22:10", "items": [{"t": "할부카드(라이트·슈퍼·장기할부) 결제금액을 카드 상세보기 안에서 바꾸기 — 몽키와 같게", "d": "전월 실적을 고르면 「할인 상세내역」(월 할인 = 기본할인 + 프로모션 × 개월 = 총액)이 나오고, 결제금액이 자동으로 들어갑니다. 결제금액 칸을 누르면 숫자판이 떠서 직접 바꿀 수 있습니다(결제 가능 금액: 카드 최소결제금액 ~ 출고가). 최소결제금액·할부이자도 함께 보입니다.", "how": "할부카드 칸 → 카드 선택 → 전월 실적 고르기 → 「결제금액 ▾」 눌러 숫자 입력 → 확인."}]}, {"v": "1.5", "date": "2026-12-16 21:50", "items": [{"t": "카드 선택 창·카드 상세보기에 카드 그림 추가 (몽키와 같은 그림)", "d": "청구할인카드·할부카드 76장 모두 몽키 목록과 같은 카드 그림이 이름 옆과 상세보기 위에 나옵니다. 고객에게 어떤 카드인지 바로 보여 줄 수 있습니다.", "how": "카드 칸을 눌러 목록을 열면 됩니다."}]}, {"v": "1.4", "date": "2026-12-16 21:30", "items": [{"t": "카드 고르기를 몽키처럼 팝업으로 — 청구할인카드 · 라이트할부(KT 슈퍼할부 · LG 장기할부) 카드", "d": "카드 칸을 누르면 몽키와 같은 「카드 선택」 창이 뜹니다(기본정렬 · 할인액높은순 · 프로모션순 · 이름순). 카드를 누르면 「카드 상세보기」에서 연회비, 자동이체, 발급방법(카드발급 QR · 이벤트 QR · 전화), 프로모션 · 기본혜택을 보고 전월 실적을 골라 확인하면 반영됩니다. 할부카드와 청구할인카드를 둘 다 고르면 같은 카드면 「한 장으로 둘 다」, 다른 카드면 「2장 발급(각각 신청 · 연회비 따로)」이라고 알려 줍니다.", "how": "고른 뒤에는 카드 칸 아래 「ⓘ 카드 정보 · 발급 안내」로 상세를 다시 볼 수 있습니다. QR을 누르면 크게 보여 고객이 휴대폰으로 찍을 수 있고, 「고객 안내문 복사」에는 고른 카드(2장이면 둘 다)의 연회비·신청 링크가 들어갑니다."}]}, {"v": "1.3", "date": "2026-12-16 20:30", "items": [{"t": "청구할인·할부 카드 발급 안내 추가 (몽키 카드 상세 기준)", "d": "카드를 고르면 연회비, 자동이체 필수 여부, 전용 단말기, 발급 방법(전화·QR·온라인)과 카드 신청 링크·이벤트 확인 링크가 함께 나옵니다. 프로모션 조건, 기본혜택, 전월실적 포함/미포함 내용도 펼쳐 볼 수 있습니다.", "how": "무선 상담 › 청구할인카드에서 카드를 고르면 아래 「💳 카드 발급 안내」가 열립니다. 「📱 신청 QR 보여주기」를 누르면 고객이 휴대폰 카메라로 찍어 바로 신청할 수 있고, 「고객 안내문 복사」로 연회비·신청 링크를 문자로 보낼 수 있습니다."}]}, {"v": "1.2", "date": "2026-12-16 13:40", "items": [{"t": "KT 프리미엄 가족결합 — 77,000원 미만 가족 회선이 있을 때", "d": "베이스 회선과 77,000원 미만 회선은 25% 대신 총액결합 할인을 나눠 받습니다. 몽키와 같은 금액이 나오도록 고쳤습니다.", "how": "무선 상담 › 결합할인 「프리미엄 가족결합」 › 휴대폰 할인 나누기에서 「베이스 회선」 또는 「77,000원 미만 회선」(동일할인/기여도할인)을 고르고, 「총액에 같이 들어가는 다른 회선 월정액 합」과 「그 회선 수」를 넣으세요. 유선 상담은 구성원 요금제로 자동 계산됩니다."}]}, {"v": "1.1", "date": "2026-12-16 13:24", "items": [{"t": "KT 프리미엄 가족결합 — 베이스 회선 할인 반영", "d": "베이스 회선 할인이 0원으로 나오던 오류를 고쳤습니다 (80·90·100 → 5,500원, 110·120 → 16,610원, 인터넷 베이직 이상 기준). 한티 류범진님 제보 감사합니다.", "how": "휴대폰 할인 나누기에서 「베이스 회선」을 고르면 됩니다."}]}, {"v": "1.0", "date": "2026-12-16", "items": [{"t": "시범운영 시작", "d": "구매 안내서를 몽키 구매 안내서 모양으로 바꿨습니다 · 알뜰런 안내(정규 통신사 → 알뜰폰 이동 시 청구 설명) · 알뜰폰 유심단독 요금 할인 프로모션 자동 반영 · 요금제·부가 선택 창 글씨 정리 · 「비교 상담」「맞춤 검색」 메뉴 정리.", "how": "틀린 금액은 결과 아래 「⚠ 몽키와 다름 신고」로 알려 주세요."}]}]</script>
+})();</script><script id="scJs">/* P-022 개통서류 스캔 → 매장 구글 드라이브 */
+(function(){const $=id=>document.getElementById(id);
+const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const JT=()=>{try{return S.jtype==='010'?'신규':S.jtype==='MNP'?'번호이동':'기기변경'}catch(err){return '기기변경'}};
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const cfg=()=>{if(window.__SCAN&&window.__SCAN.url)return window.__SCAN;try{const c=JSON.parse(localStorage.getItem('planner.scanApi')||'null');if(c&&c.url)return c}catch(err){}return null};
+const clean=x=>String(x||'').replace(/[\\/:*?"<>|]/g,'').trim();
+const digits=x=>String(x||'').replace(/\D/g,'');
+let pages=[],ov=null;   /* pages: {src:원본 canvas, rot, crop:bool, enh:bool, url} — 메모리에만 */
+function fileName(){const n=clean($('scName').value),p=digits($('scPhone').value),t=$('scType').value;return `${n}_${p}_${t}.pdf`}
+function pathTx(){const st=clean($('scStore').value)||'매장?',d=$('scDate').value||today(),n=clean($('scName').value)||'고객명';return `${st} / ${d} / ${n} / ${fileName()}`}
+/* ── 그림 손질: 종이 자동 자르기 · 문서 보정 ── */
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,2400/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('그림을 읽지 못했습니다'))};im.src=u})}
+function paperBox(c){/* 밝은 종이 영역(배경보다 밝음)의 테두리 상자 — 작게 줄여 계산 */
+ const W=200,H=Math.max(1,Math.round(c.height*W/c.width)),t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(c,0,0,W,H);
+ const d=g.getImageData(0,0,W,H).data,L=new Uint8Array(W*H);let hist=new Array(256).fill(0);
+ for(let i=0;i<W*H;i++){const v=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)|0;L[i]=v;hist[v]++}
+ let sum=0,sB=0,wB=0,mx=0,th=128;for(let i=0;i<256;i++)sum+=i*hist[i];for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=W*H-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,b=wB*wF*(mB-mF)*(mB-mF);if(b>mx){mx=b;th=i}}
+ const rows=[],cols=[];for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)if(L[y*W+x]>th)n++;rows.push(n/W)}for(let x=0;x<W;x++){let n=0;for(let y=0;y<H;y++)if(L[y*W+x]>th)n++;cols.push(n/H)}
+ const lim=.45;let y0=rows.findIndex(v=>v>lim),y1=H-1-[...rows].reverse().findIndex(v=>v>lim),x0=cols.findIndex(v=>v>lim),x1=W-1-[...cols].reverse().findIndex(v=>v>lim);
+ if(y0<0||x0<0||(x1-x0)<W*.35||(y1-y0)<H*.35)return null;
+ const k=c.width/W,b={x:Math.max(0,(x0-1)*k),y:Math.max(0,(y0-1)*k),w:Math.min(c.width,(x1-x0+3)*k),h:Math.min(c.height,(y1-y0+3)*k)};
+ if(b.w*b.h>c.width*c.height*.96)return null;return b}
+function render(p){const c=p.src;const b=p.crop?(p.box||null):null;let sw=b?b.w:c.width,sh=b?b.h:c.height;
+ const r=((p.rot%360)+360)%360,side=(r===90||r===270);const k=Math.min(1,1754/Math.max(sw,sh));const ow=Math.round((side?sh:sw)*k),oh=Math.round((side?sw:sh)*k);
+ const o=document.createElement('canvas');o.width=ow;o.height=oh;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,ow,oh);g.translate(ow/2,oh/2);g.rotate(r*Math.PI/180);
+ g.drawImage(c,b?b.x:0,b?b.y:0,sw,sh,-sw*k/2,-sh*k/2,sw*k,sh*k);
+ if(p.enh){g.setTransform(1,0,0,1,0,0);const im=g.getImageData(0,0,ow,oh),d=im.data;let lo=255,hi=0;const hs=new Array(256).fill(0);
+  for(let i=0;i<d.length;i+=16){const v=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)|0;hs[v]++}let n=0,tot=hs.reduce((a,b)=>a+b,0);for(let i=0;i<256;i++){n+=hs[i];if(n>tot*.02){lo=i;break}}n=0;for(let i=255;i>=0;i--){n+=hs[i];if(n>tot*.25){hi=i;break}}
+  const sc=255/Math.max(30,hi-lo);for(let i=0;i<d.length;i+=4){for(let j=0;j<3;j++){let v=(d[i+j]-lo)*sc;d[i+j]=v<0?0:v>255?255:v}}g.putImageData(im,0,0)}
+ return o}
+function refresh(p){const o=render(p);p.w=o.width;p.h=o.height;p.jpg=o.toDataURL('image/jpeg',.82)}
+/* ── PDF 만들기 (JPEG 쪽들을 A4 폭에 맞춰) ── */
+function b64ToBytes(b){const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function makePdf(){const enc=new TextEncoder();const parts=[];let len=0;const offs=[];const push=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+ push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const n=pages.length;const obj=(i,body)=>{offs[i]=len;push(`${i} 0 obj\n`);body();push('\nendobj\n')};
+ obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${pages.map((p,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));
+ pages.forEach((p,i)=>{const pw=595.28,ph=Math.round(pw*p.h/p.w*100)/100;const id=3+i*3;const im=b64ToBytes(p.jpg.split(',')[1]);
+  obj(id,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${id+1} 0 R >> >> /Contents ${id+2} 0 R >>`));
+  obj(id+1,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.length} >>\nstream\n`);push(im);push('\nendstream')});
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im${i} Do Q`;obj(id+2,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`))});
+ const xo=len,tot=3+n*3;let x=`xref\n0 ${tot}\n0000000000 65535 f \n`;for(let i=1;i<tot;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';push(x+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ const out=new Uint8Array(len);let o=0;parts.forEach(u=>{out.set(u,o);o+=u.length});return out}
+window.scMakePdf=makePdf;
+/* ── 화면 ── */
+function draw(){const g=ov.querySelector('.scPg');
+ if(!pages.length){g.innerHTML='<div class="scEmpty">📄 작성한 개통서류를 쪽마다 찍거나 스캔 파일을 고르세요<br><small>어두운 바닥에 종이를 놓고 위에서 찍으면 종이만 자동으로 잘립니다</small></div>'}
+ else g.innerHTML=pages.map((p,i)=>`<div class="scP"><div class="n"><b>${i+1}쪽</b><span>${p.crop&&p.box?'자동 자름':''}${p.enh?' · 보정':''}</span></div><img src="${p.jpg}" data-big="${i}" alt="">
+  <div class="bs"><button data-a="l" data-i="${i}">◀</button><button data-a="r" data-i="${i}">▶</button><button data-a="rot" data-i="${i}">⟳ 돌리기</button><button data-a="crop" data-i="${i}">${p.crop?'원래대로':'자르기'}</button><button data-a="enh" data-i="${i}">${p.enh?'보정 끄기':'보정'}</button><button data-a="del" data-i="${i}">✕ 빼기</button></div></div>`).join('');
+ check()}
+function check(){const nm=$('scName'),ph=$('scPhone');const okN=!!clean(nm.value),okP=digits(ph.value).length>=10;nm.classList.toggle('bad',!okN);ph.classList.toggle('bad',!okP);
+ ov.querySelector('.scPath').innerHTML=`저장 위치: 구글 드라이브 › <b>${e(pathTx())}</b>`;
+ const c=cfg(),sb=ov.querySelector('[data-save]');sb.disabled=!(okN&&okP&&pages.length&&c&&clean($('scStore').value));
+ const m=ov.querySelector('.msg');if(!m.dataset.lock){m.className='msg';m.textContent=!c?'드라이브 연결 전입니다 — 매장 드라이브 폴더가 정해지면 「드라이브에 저장」이 켜집니다 (지금은 미리보기까지)':!pages.length?'서류를 찍거나 파일을 골라 주세요':(!okN||!okP)?'고객명·전화번호를 넣어 주세요':`${pages.length}쪽 · 저장 준비됨`}}
+function close(){pages=[];if(ov){ov.remove();ov=null}}   /* 고객 서류 그림을 메모리에서 지움 */
+async function addFiles(fl){const m=ov.querySelector('.msg');m.dataset.lock='';for(const f of fl){if(!/^image\//.test(f.type)){m.className='msg err';m.textContent='그림 파일(JPG·PNG)만 넣을 수 있습니다 — 스캐너는 그림으로 저장해 주세요';m.dataset.lock='1';continue}
+  try{const c=await loadImg(f);const p={src:c,rot:0,crop:true,enh:true};p.box=paperBox(c);refresh(p);pages.push(p)}catch(err){m.className='msg err';m.textContent=err.message;m.dataset.lock='1'}}draw()}
+async function save(){const c=cfg();const m=ov.querySelector('.msg'),sb=ov.querySelector('[data-save]');sb.disabled=true;m.dataset.lock='1';m.className='msg';m.textContent='PDF 만드는 중…';
+ try{const pdf=makePdf();let b='';const CH=0x8000;for(let i=0;i<pdf.length;i+=CH)b+=String.fromCharCode.apply(null,pdf.subarray(i,i+CH));
+  const body={key:c.key||'',store:clean($('scStore').value),date:$('scDate').value||today(),customer:clean($('scName').value),phone:digits($('scPhone').value),type:$('scType').value,fileName:fileName(),pages:pages.length,who:($('myWho')||$('iWho')||{}).value||'',pdf:btoa(b)};
+  m.textContent=`드라이브로 보내는 중… (${Math.round(pdf.length/1024)}KB)`;
+  const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({ok:false,error:'답을 읽지 못함'}));
+  if(!j.ok)throw new Error(j.error||('HTTP '+r.status));
+  pages=[];draw();m.className='msg ok';m.textContent=`✅ 저장됨: ${j.path||pathTx()}`;sb.disabled=true}
+ catch(err){m.className='msg err';m.textContent='저장 못함: '+err.message+' — 다시 눌러 주세요';sb.disabled=false}}
+window.scOpen=function(){close();
+ const store=((($('iStore')||{}).value)||(($('myStore')||{}).value)||'').trim();
+ const stores=[...new Set([...(($('iStore')||{}).options||[]),...(($('myStore')||{}).options||[])].map(o=>(o.value||o.textContent||'').trim()).filter(x=>x&&!/고르|선택|^-/.test(x)))];if(store&&!stores.includes(store))stores.unshift(store);
+ const nm=(($('sjName')||{}).value||'').trim(),ph=(($('sjPhone')||{}).value||'').trim();
+ ov=document.createElement('div');ov.className='scOv';
+ ov.innerHTML=`<div class="scW"><div class="scHd">📷 개통서류 스캔 → 매장 드라이브 저장<button class="scX" data-x>✕</button></div>
+ <div class="scF"><label>고객명<input id="scName" value="${e(nm)}" autocomplete="off" placeholder="홍길동"></label><label>전화번호<input id="scPhone" value="${e(ph)}" inputmode="tel" autocomplete="off" placeholder="010-0000-0000"></label>
+ <label>판매유형<select id="scType">${['신규','번호이동','기기변경','유심기변','명의변경','유선'].map(t=>`<option${t===JT()?' selected':''}>${t}</option>`).join('')}</select></label>
+ <label>매장<select id="scStore"><option value="">매장 고르기</option>${stores.map(x=>`<option${x===store?' selected':''}>${e(x)}</option>`).join('')}</select></label><label>날짜 폴더<input id="scDate" type="date" value="${today()}"></label></div>
+ <div class="scPath"></div>
+ <div class="scTool"><label class="bt pri">📷 촬영<input type="file" accept="image/*" capture="environment" multiple hidden data-cam></label><label class="bt">🖼 파일에서 (스캐너 그림)<input type="file" accept="image/*" multiple hidden data-file></label>
+  <span style="color:#6b7280;font-size:12px">쪽 순서대로 넣어 주세요 · 그림은 이 화면에만 있고 저장 후·닫으면 지워집니다</span></div>
+ <div class="scPg"></div>
+ <div class="scFt"><div class="msg"></div><button data-prev>PDF 미리보기</button><button class="dk" data-save>☁ 드라이브에 저장</button></div>
+ <div class="scCfg">드라이브 연결(관리자): 주소 <input data-cu placeholder="https://script.google.com/macros/s/…/exec"> 키 <input data-ck style="width:120px" placeholder="키"> <button class="bt" data-cs style="padding:3px 8px">이 브라우저에 기억</button> <span data-cm></span></div></div>`;
+ document.body.appendChild(ov);draw();
+ ov.addEventListener('click',ev=>{const t=ev.target;if(t===ov||t.closest('[data-x]')){close();return}
+  const big=t.closest('[data-big]');if(big){const b=document.createElement('div');b.className='scBig';b.innerHTML=`<img src="${pages[+big.dataset.big].jpg}">`;b.onclick=()=>b.remove();ov.querySelector('.scW').appendChild(b);return}
+  const a=t.dataset.a;if(a){const i=+t.dataset.i,p=pages[i];
+   if(a==='l'&&i>0)[pages[i-1],pages[i]]=[pages[i],pages[i-1]];else if(a==='r'&&i<pages.length-1)[pages[i+1],pages[i]]=[pages[i],pages[i+1]];
+   else if(a==='rot'){p.rot+=90;refresh(p)}else if(a==='crop'){p.crop=!p.crop;refresh(p)}else if(a==='enh'){p.enh=!p.enh;refresh(p)}else if(a==='del')pages.splice(i,1);draw();return}
+  if(t.hasAttribute('data-save'))save();
+  if(t.hasAttribute('data-prev')&&pages.length){const u=URL.createObjectURL(new Blob([makePdf()],{type:'application/pdf'}));window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  if(t.hasAttribute('data-cs')){const u=ov.querySelector('[data-cu]').value.trim(),k=ov.querySelector('[data-ck]').value.trim();try{if(u)localStorage.setItem('planner.scanApi',JSON.stringify({url:u,key:k}));else localStorage.removeItem('planner.scanApi')}catch(err){}ov.querySelector('[data-cm]').textContent=u?'기억함':'지움';check()}});
+ ov.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=()=>{addFiles([...inp.files]);inp.value=''});
+ ['scName','scPhone','scType','scStore','scDate'].forEach(id=>$(id).addEventListener(id==='scStore'?'change':'input',()=>{ov.querySelector('.msg').dataset.lock='';check()}));$('scType').onchange=check;$('scDate').onchange=check};
+function addBtn(){const b=$('bSj');if(!b||$('bScan'))return;const n=document.createElement('button');n.className='btn';n.id='bScan';n.title='작성한 개통서류를 찍어서 매장 구글 드라이브에 저장';n.textContent='📷 개통서류 스캔';n.onclick=()=>scOpen();b.after(n)}
+addBtn();setTimeout(addBtn,800);
+})();</script><script id="PATCHN" type="application/json">[{"v": "1.7", "date": "2026-12-18 14:00", "items": [{"t": "📷 개통서류 스캔 (매장 구글 드라이브 연결 준비 중)", "d": "작성한 개통서류를 태블릿·폰 카메라로 찍거나 스캐너 그림을 골라 PDF 한 개로 묶습니다. 종이만 자동으로 잘리고 글자가 선명해지며, 돌리기·순서 바꾸기·빼기가 됩니다. 매장 드라이브에 「날짜 / 고객명 / 고객명_전화번호_판매유형.pdf」로 저장됩니다.", "how": "상담 결과 아래 「📷 개통서류 스캔」 → 고객명·전화번호 확인 → 📷 촬영으로 쪽마다 찍기 → 「드라이브에 저장」. 드라이브 연결 전에는 저장 단추가 꺼져 있고 미리보기만 됩니다. 서류 그림은 기기에 남지 않습니다."}]}, {"v": "1.6", "date": "2026-12-16 22:10", "items": [{"t": "할부카드(라이트·슈퍼·장기할부) 결제금액을 카드 상세보기 안에서 바꾸기 — 몽키와 같게", "d": "전월 실적을 고르면 「할인 상세내역」(월 할인 = 기본할인 + 프로모션 × 개월 = 총액)이 나오고, 결제금액이 자동으로 들어갑니다. 결제금액 칸을 누르면 숫자판이 떠서 직접 바꿀 수 있습니다(결제 가능 금액: 카드 최소결제금액 ~ 출고가). 최소결제금액·할부이자도 함께 보입니다.", "how": "할부카드 칸 → 카드 선택 → 전월 실적 고르기 → 「결제금액 ▾」 눌러 숫자 입력 → 확인."}]}, {"v": "1.5", "date": "2026-12-16 21:50", "items": [{"t": "카드 선택 창·카드 상세보기에 카드 그림 추가 (몽키와 같은 그림)", "d": "청구할인카드·할부카드 76장 모두 몽키 목록과 같은 카드 그림이 이름 옆과 상세보기 위에 나옵니다. 고객에게 어떤 카드인지 바로 보여 줄 수 있습니다.", "how": "카드 칸을 눌러 목록을 열면 됩니다."}]}, {"v": "1.4", "date": "2026-12-16 21:30", "items": [{"t": "카드 고르기를 몽키처럼 팝업으로 — 청구할인카드 · 라이트할부(KT 슈퍼할부 · LG 장기할부) 카드", "d": "카드 칸을 누르면 몽키와 같은 「카드 선택」 창이 뜹니다(기본정렬 · 할인액높은순 · 프로모션순 · 이름순). 카드를 누르면 「카드 상세보기」에서 연회비, 자동이체, 발급방법(카드발급 QR · 이벤트 QR · 전화), 프로모션 · 기본혜택을 보고 전월 실적을 골라 확인하면 반영됩니다. 할부카드와 청구할인카드를 둘 다 고르면 같은 카드면 「한 장으로 둘 다」, 다른 카드면 「2장 발급(각각 신청 · 연회비 따로)」이라고 알려 줍니다.", "how": "고른 뒤에는 카드 칸 아래 「ⓘ 카드 정보 · 발급 안내」로 상세를 다시 볼 수 있습니다. QR을 누르면 크게 보여 고객이 휴대폰으로 찍을 수 있고, 「고객 안내문 복사」에는 고른 카드(2장이면 둘 다)의 연회비·신청 링크가 들어갑니다."}]}, {"v": "1.3", "date": "2026-12-16 20:30", "items": [{"t": "청구할인·할부 카드 발급 안내 추가 (몽키 카드 상세 기준)", "d": "카드를 고르면 연회비, 자동이체 필수 여부, 전용 단말기, 발급 방법(전화·QR·온라인)과 카드 신청 링크·이벤트 확인 링크가 함께 나옵니다. 프로모션 조건, 기본혜택, 전월실적 포함/미포함 내용도 펼쳐 볼 수 있습니다.", "how": "무선 상담 › 청구할인카드에서 카드를 고르면 아래 「💳 카드 발급 안내」가 열립니다. 「📱 신청 QR 보여주기」를 누르면 고객이 휴대폰 카메라로 찍어 바로 신청할 수 있고, 「고객 안내문 복사」로 연회비·신청 링크를 문자로 보낼 수 있습니다."}]}, {"v": "1.2", "date": "2026-12-16 13:40", "items": [{"t": "KT 프리미엄 가족결합 — 77,000원 미만 가족 회선이 있을 때", "d": "베이스 회선과 77,000원 미만 회선은 25% 대신 총액결합 할인을 나눠 받습니다. 몽키와 같은 금액이 나오도록 고쳤습니다.", "how": "무선 상담 › 결합할인 「프리미엄 가족결합」 › 휴대폰 할인 나누기에서 「베이스 회선」 또는 「77,000원 미만 회선」(동일할인/기여도할인)을 고르고, 「총액에 같이 들어가는 다른 회선 월정액 합」과 「그 회선 수」를 넣으세요. 유선 상담은 구성원 요금제로 자동 계산됩니다."}]}, {"v": "1.1", "date": "2026-12-16 13:24", "items": [{"t": "KT 프리미엄 가족결합 — 베이스 회선 할인 반영", "d": "베이스 회선 할인이 0원으로 나오던 오류를 고쳤습니다 (80·90·100 → 5,500원, 110·120 → 16,610원, 인터넷 베이직 이상 기준). 한티 류범진님 제보 감사합니다.", "how": "휴대폰 할인 나누기에서 「베이스 회선」을 고르면 됩니다."}]}, {"v": "1.0", "date": "2026-12-16", "items": [{"t": "시범운영 시작", "d": "구매 안내서를 몽키 구매 안내서 모양으로 바꿨습니다 · 알뜰런 안내(정규 통신사 → 알뜰폰 이동 시 청구 설명) · 알뜰폰 유심단독 요금 할인 프로모션 자동 반영 · 요금제·부가 선택 창 글씨 정리 · 「비교 상담」「맞춤 검색」 메뉴 정리.", "how": "틀린 금액은 결과 아래 「⚠ 몽키와 다름 신고」로 알려 주세요."}]}]</script>
 <script id="patchJs">(function(){
 var N=[];try{N=JSON.parse(document.getElementById('PATCHN').textContent)||[]}catch(e){}if(!N.length)return;
 var K='planner.seenVer',L=N[0].v;function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -3631,7 +3750,7 @@ function btn(){var h=document.querySelector('header .brand, header h1, header b,
 function start(){btn();if(seen()!==L&&!/[?&](role=customer|cust=1)/.test(location.search))setTimeout(window.pnOpen,600)}
 
 /* 12/16 대표: 「나는 알고 새로고침하지만 현장은 모른다」 → 열어 둔 화면이 새 버전·새 단가를 스스로 확인해 알림 */
-var B0='20261216214626',D0=null;
+var B0='20261218130510',D0=null;
 function bar(msg){var b=document.getElementById('pnBar');if(!b){b=document.createElement('div');b.id='pnBar';document.body.appendChild(b)}
  b.innerHTML='<span>🔔 '+E(msg)+'</span><button type="button" id="pnRe">지금 새로고침</button><button type="button" class="x" id="pnBx" title="나중에">✕</button>';
  document.getElementById('pnRe').onclick=function(){location.reload()};document.getElementById('pnBx').onclick=function(){b.remove()}}
@@ -3657,7 +3776,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const p=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
    try{localStorage.setItem('planner.pw',pw)}catch(e){}
    const dEl=document.getElementById('D'),kEl=document.getElementById('KEEP');const d=JSON.parse(dEl.textContent);
-   if(p.fb){window.__FB=p.fb;delete p.fb}Object.keys(p).forEach(k=>{if(k!=='keep')d[k]=p[k]});dEl.textContent=JSON.stringify(d);
+   if(p.fb){window.__FB=p.fb;delete p.fb}if(p.scan){window.__SCAN=p.scan;delete p.scan}Object.keys(p).forEach(k=>{if(k!=='keep')d[k]=p[k]});dEl.textContent=JSON.stringify(d);
    if(p.keep)kEl.textContent=JSON.stringify(Object.assign(JSON.parse(kEl.textContent),p.keep));
    window.__PAGES_PL=meta;const s=document.createElement('script');s.textContent=document.getElementById('APP').textContent;document.body.appendChild(s);box.remove()}
   catch(e){try{localStorage.removeItem('planner.pw')}catch(x){}say(typed?'비밀번호가 맞지 않습니다. 이번 달 정책검색 번호를 넣어 주세요.':'이번 달 정책검색 비밀번호를 넣어 주세요.',true)}}
